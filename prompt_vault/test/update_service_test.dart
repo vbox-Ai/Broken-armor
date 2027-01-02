@@ -1,6 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prompt_vault/core/update/update_models.dart';
 import 'package:prompt_vault/core/update/update_service.dart';
+
+void unawaitedClose(HttpResponse res) {
+  res.close().then<void>((_) {}, onError: (Object _) {});
+}
 
 void main() {
   group('formatBytes', () {
@@ -200,6 +207,208 @@ void main() {
       expect(p.value, isNull);
       expect(p.done, isFalse);
       expect(p.filePath, '');
+    });
+  });
+
+  group('断点续传 download', () {
+    const RouteProbe direct = RouteProbe(
+      key: 'direct',
+      label: '直连',
+      prefix: '',
+      millis: 10,
+      bytes: 64,
+    );
+
+    File partFile(String version, int build) => File(
+        '${Directory.systemTemp.path}${Platform.pathSeparator}prompt-vault-$version+$build.apk');
+
+    List<int> payload(int size) {
+      final List<int> out = List<int>.filled(size, 0);
+      out[0] = 0x50; // 'P'
+      out[1] = 0x4B; // 'K'
+      for (int i = 2; i < size; i++) {
+        out[i] = (i * 31 + 7) & 0xFF;
+      }
+      return out;
+    }
+
+    UpdateInfo infoFor(String version, int build, int bytes, String url) => UpdateInfo(
+          version: version,
+          build: build,
+          tag: 'v$version+$build',
+          notes: '',
+          apkUrl: url,
+          apkBytes: bytes,
+          ipaUrl: '',
+          releaseUrl: '',
+        );
+
+    test('已有半包时发 Range、收 206 追加写入并完成', () async {
+      final List<int> data = payload(20000);
+      const String version = '9.9.1';
+      const int build = 91001;
+      final File file = partFile(version, build);
+      await file.writeAsBytes(data.sublist(0, 7000), flush: true);
+      addTearDown(() async {
+        if (await file.exists()) await file.delete();
+      });
+
+      final List<String?> ranges = <String?>[];
+      final HttpServer server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((HttpRequest req) {
+        final String? range = req.headers.value(HttpHeaders.rangeHeader);
+        ranges.add(range);
+        if (range != null && range.startsWith('bytes=')) {
+          final int start = int.parse(range.substring(6).split('-').first);
+          req.response.statusCode = HttpStatus.partialContent;
+          req.response.headers.set(
+            HttpHeaders.contentRangeHeader,
+            'bytes $start-${data.length - 1}/${data.length}',
+          );
+          req.response.add(data.sublist(start));
+        } else {
+          req.response.statusCode = HttpStatus.ok;
+          req.response.add(data);
+        }
+        unawaitedClose(req.response);
+      });
+
+      final UpdateInfo info = infoFor(
+        version,
+        build,
+        data.length,
+        'http://${InternetAddress.loopbackIPv4.address}:${server.port}/app.apk',
+      );
+      final List<DownloadProgress> events =
+          await UpdateService(timeout: const Duration(seconds: 5)).download(info, direct).toList();
+
+      expect(ranges.first, 'bytes=7000-');
+      expect(events.first.received, 7000, reason: '第一张快照就应带上已续传的字节');
+      expect(events.last.done, isTrue);
+      expect(events.last.failed, isFalse);
+      expect(events.last.received, data.length);
+      expect(events.last.filePath, file.path);
+      expect(await file.readAsBytes(), data);
+    });
+
+    test('线路不认 Range 回 200 时从头重写，不把整包拼在半包后面', () async {
+      final List<int> data = payload(12000);
+      const String version = '9.9.2';
+      const int build = 91002;
+      final File file = partFile(version, build);
+      await file.writeAsBytes(data.sublist(0, 5000), flush: true);
+      addTearDown(() async {
+        if (await file.exists()) await file.delete();
+      });
+
+      final HttpServer server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((HttpRequest req) {
+        // 故意忽略 Range，回 200 + 整包
+        req.response.statusCode = HttpStatus.ok;
+        req.response.add(data);
+        unawaitedClose(req.response);
+      });
+
+      final UpdateInfo info = infoFor(
+        version,
+        build,
+        data.length,
+        'http://${InternetAddress.loopbackIPv4.address}:${server.port}/app.apk',
+      );
+      final List<DownloadProgress> events =
+          await UpdateService(timeout: const Duration(seconds: 5)).download(info, direct).toList();
+
+      expect(events.last.done, isTrue);
+      expect(events.last.received, data.length);
+      expect(await file.length(), data.length);
+      expect(await file.readAsBytes(), data);
+    });
+
+    test('线路回 HTML 错误页时判失败并清掉垃圾文件', () async {
+      final List<int> html = utf8.encode('<html>502 Bad Gateway</html>');
+      const String version = '9.9.3';
+      const int build = 91003;
+      final File file = partFile(version, build);
+      addTearDown(() async {
+        if (await file.exists()) await file.delete();
+      });
+
+      final HttpServer server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((HttpRequest req) {
+        req.response.statusCode = HttpStatus.ok;
+        req.response.add(html);
+        unawaitedClose(req.response);
+      });
+
+      final UpdateInfo info = infoFor(
+        version,
+        build,
+        html.length,
+        'http://${InternetAddress.loopbackIPv4.address}:${server.port}/app.apk',
+      );
+      final List<DownloadProgress> events =
+          await UpdateService(timeout: const Duration(seconds: 5)).download(info, direct).toList();
+
+      expect(events.last.failed, isTrue);
+      expect(events.last.done, isFalse);
+      expect(await file.exists(), isFalse);
+    });
+
+    test('连接提前断开：保留已收字节并报失败，partialBytes 能读到半包', () async {
+      final List<int> data = payload(30000);
+      const String version = '9.9.4';
+      const int build = 91004;
+      final File file = partFile(version, build);
+      addTearDown(() async {
+        if (await file.exists()) await file.delete();
+      });
+
+      final HttpServer server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((HttpRequest req) async {
+        req.response.statusCode = HttpStatus.ok;
+        req.response.contentLength = data.length; // 声明整包长度
+        req.response.add(data.sublist(0, 8000)); // 只发一小段
+        await req.response.flush();
+        await req.response.close(); // 提前关连接
+      });
+
+      final UpdateInfo info = infoFor(
+        version,
+        build,
+        data.length,
+        'http://${InternetAddress.loopbackIPv4.address}:${server.port}/app.apk',
+      );
+      final UpdateService service = UpdateService(timeout: const Duration(seconds: 5));
+      final List<DownloadProgress> events = await service.download(info, direct).toList();
+
+      expect(events.last.failed, isTrue);
+      expect(events.last.done, isFalse);
+      expect(await file.exists(), isTrue);
+      final int len = await file.length();
+      expect(len, greaterThan(0));
+      expect(len, lessThan(data.length));
+      expect(await service.partialBytes(info), len);
+    });
+
+    test('本地已是完整包（且是 zip）时直接报完成，不发请求', () async {
+      final List<int> data = payload(2048);
+      const String version = '9.9.5';
+      const int build = 91005;
+      final File file = partFile(version, build);
+      await file.writeAsBytes(data, flush: true);
+      addTearDown(() async {
+        if (await file.exists()) await file.delete();
+      });
+      final UpdateInfo info = infoFor(version, build, data.length, 'http://127.0.0.1:1/never.apk');
+      final List<DownloadProgress> events =
+          await UpdateService(timeout: const Duration(milliseconds: 400)).download(info, direct).toList();
+      expect(events.single.done, isTrue);
+      expect(events.single.filePath, file.path);
+      expect(events.single.received, data.length);
     });
   });
 }

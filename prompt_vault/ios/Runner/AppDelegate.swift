@@ -10,6 +10,14 @@ import UIKit
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
+  /// 当前前台场景的 key window 的 rootViewController（present 用）。
+  private func topPresenter() -> UIViewController? {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
+    return scene?.windows.first(where: { $0.isKeyWindow })?.rootViewController
+      ?? scene?.windows.first?.rootViewController
+  }
+
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
@@ -20,7 +28,7 @@ import UIKit
       name: "prompt_vault/export",
       binaryMessenger: registrar.messenger()
     )
-    channel.setMethodCallHandler { call, result in
+    channel.setMethodCallHandler { [weak self] call, result in
       guard call.method == "saveFile" else {
         result(FlutterMethodNotImplemented)
         return
@@ -33,11 +41,7 @@ import UIKit
         result(false)
         return
       }
-      let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-      let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
-      let root = scene?.windows.first(where: { $0.isKeyWindow })?.rootViewController
-        ?? scene?.windows.first?.rootViewController
-      guard let presenter = root else {
+      guard let presenter = self?.topPresenter() else {
         result(false)
         return
       }
@@ -46,6 +50,49 @@ import UIKit
         asCopy: true
       )
       presenter.present(picker, animated: true) {
+        result(true)
+      }
+    }
+
+    // v1.9.4: share a downloaded package — UIActivityViewController
+    // (AirDrop / Save to Files / send to another app).
+    guard let shareRegistrar = engineBridge.pluginRegistry.registrar(forPlugin: "PromptVaultShare") else { return }
+    let shareChannel = FlutterMethodChannel(
+      name: "prompt_vault/share",
+      binaryMessenger: shareRegistrar.messenger()
+    )
+    shareChannel.setMethodCallHandler { [weak self] call, result in
+      guard call.method == "shareFile" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard
+        let args = call.arguments as? [String: Any],
+        let path = args["path"] as? String,
+        FileManager.default.fileExists(atPath: path)
+      else {
+        result(false)
+        return
+      }
+      guard let presenter = self?.topPresenter() else {
+        result(false)
+        return
+      }
+      let activity = UIActivityViewController(
+        activityItems: [URL(fileURLWithPath: path)],
+        applicationActivities: nil
+      )
+      if let pop = activity.popoverPresentationController {
+        pop.sourceView = presenter.view
+        pop.sourceRect = CGRect(
+          x: presenter.view.bounds.midX,
+          y: presenter.view.bounds.midY,
+          width: 0,
+          height: 0
+        )
+        pop.permittedArrowDirections = []
+      }
+      presenter.present(activity, animated: true) {
         result(true)
       }
     }

@@ -10,6 +10,7 @@ import '../../core/motion/spring.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/update/installer.dart';
+import '../../core/update/package_share.dart';
 import '../../core/update/update_models.dart';
 import '../../core/update/update_prefs.dart';
 import '../../core/update/update_service.dart';
@@ -45,7 +46,7 @@ class UpdateSheet extends StatefulWidget {
   State<UpdateSheet> createState() => _UpdateSheetState();
 }
 
-class _UpdateSheetState extends State<UpdateSheet> {
+class _UpdateSheetState extends State<UpdateSheet> with WidgetsBindingObserver {
   final UpdateService _service = UpdateService();
 
   List<RouteProbe> _probes = const <RouteProbe>[];
@@ -55,17 +56,53 @@ class _UpdateSheetState extends State<UpdateSheet> {
   StreamSubscription<DownloadProgress>? _sub;
   bool _installing = false;
 
+  /// 临时目录里上次没下完的同版本字节数：>0 时主键显示「继续下载（已 X）」。
+  int _resumeBytes = 0;
+
+  /// 刚被系统「安装未知应用」授权页弹走：回到前台且已授权就自动继续安装。
+  bool _awaitingPermission = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_checkPartial());
     unawaited(_probe());
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     final StreamSubscription<DownloadProgress>? sub = _sub;
     if (sub != null) unawaited(sub.cancel());
     super.dispose();
+  }
+
+  /// 看临时目录里有没有上次没下完的同版本安装包。
+  Future<void> _checkPartial() async {
+    final int have = await _service.partialBytes(widget.info);
+    if (!mounted) return;
+    if (have == _resumeBytes) return;
+    setState(() => _resumeBytes = have);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !_awaitingPermission) return;
+    unawaited(_retryAfterPermission());
+  }
+
+  /// 用户从「安装未知应用」设置页返回：已授权就把刚才的安装自动接着做完，不用再点一次。
+  Future<void> _retryAfterPermission() async {
+    final DownloadProgress? p = _progress;
+    if (p == null || !p.done) {
+      _awaitingPermission = false;
+      return;
+    }
+    final bool can = await ApkInstaller.canInstall();
+    if (!mounted || !can) return;
+    _awaitingPermission = false;
+    await _install(p);
   }
 
   Future<void> _probe() async {
@@ -92,15 +129,18 @@ class _UpdateSheetState extends State<UpdateSheet> {
   }
 
   bool get _canStart {
+    final DownloadProgress? p = _progress;
+    if (_installing || _downloading) return false;
+    // 已下完：主键只负责安装 / 打开下载页，不再受线路状态影响
+    if (p != null && p.done) return true;
     final RouteProbe? route = _route;
-    if (route == null || !route.ok || _installing) return false;
-    return !_downloading;
+    return route != null && route.ok;
   }
 
   String get _primaryLabel {
     final DownloadProgress? p = _progress;
     if (_installing) return '正在唤起安装…';
-    if (p != null && p.failed) return '重试';
+    if (p != null && p.failed) return _resumeBytes > 0 ? '继续下载' : '重试';
     if (p != null && p.done) return ApkInstaller.supported ? '安装' : '前往下载页';
     if (_downloading) {
       final double? value = p?.value;
@@ -109,7 +149,8 @@ class _UpdateSheetState extends State<UpdateSheet> {
     if (_probing) return '测速中…';
     if (!ApkInstaller.supported && widget.info.apkUrl.isEmpty) return '前往下载页';
     if (_route == null || !(_route?.ok ?? false)) return '暂无可用线路';
-    return '下载并安装';
+    if (_resumeBytes > 0) return '继续下载（已 ${formatBytes(_resumeBytes)}）';
+    return ApkInstaller.supported ? '下载并安装' : '下载安装包';
   }
 
   void _start() {
@@ -128,7 +169,12 @@ class _UpdateSheetState extends State<UpdateSheet> {
         _service.download(widget.info, route).listen(
       (DownloadProgress p) {
         if (!mounted) return;
-        setState(() => _progress = p);
+        setState(() {
+          _progress = p;
+          if (p.done) _resumeBytes = 0;
+          // 失败 / 完成都是流的最后一张快照：立刻放开 _sub，否则「重试 / 继续下载」会被挡住
+          if (p.done || p.failed) _sub = null;
+        });
         if (p.done) unawaited(_onDownloaded(p));
       },
       onError: (Object error) {
@@ -137,36 +183,97 @@ class _UpdateSheetState extends State<UpdateSheet> {
           _progress = DownloadProgress.failed('下载失败：$error', label: route.shortLabel);
           _sub = null;
         });
+        unawaited(_checkPartial());
       },
       onDone: () {
         if (!mounted) return;
         setState(() => _sub = null);
+        // 流收尾（sink 已 close）后再读一次磁盘，界面才能显示「继续下载（已 X）」
+        unawaited(_checkPartial());
       },
     );
     _sub = sub;
   }
 
-  Future<void> _onDownloaded(DownloadProgress p) async {
-    Haptics.instance.confirm();
-    if (!ApkInstaller.supported) {
-      await _openRelease();
+  /// 主键：已下完 → 安装 / 打开下载页；否则开始（或继续）下载。
+  void _primaryAction() {
+    final DownloadProgress? p = _progress;
+    if (p != null && p.done) {
+      if (ApkInstaller.supported) {
+        unawaited(_install(p));
+      } else {
+        unawaited(_openRelease());
+      }
       return;
     }
-    setState(() => _installing = true);
-    final bool ok = await ApkInstaller.install(p.filePath);
+    _start();
+  }
+
+  void _toast(String message) {
     if (!mounted) return;
-    setState(() => _installing = false);
-    if (ok) {
-      Navigator.of(context).maybePop();
-      return;
-    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('已下载到 ${p.filePath}，但未能唤起安装器'),
-        duration: const Duration(seconds: 4),
+        content: Text(message),
+        duration: const Duration(seconds: 5),
         behavior: SnackBarBehavior.floating,
       ),
     );
+  }
+
+  Future<void> _onDownloaded(DownloadProgress p) async {
+    Haptics.instance.confirm();
+    final String path = p.filePath;
+    if (path.isEmpty) {
+      _toast('下载完成但没拿到文件路径，请重试');
+      return;
+    }
+    if (!ApkInstaller.supported) {
+      // iOS / 桌面：下完直接把安装包交给系统分享面板（AirDrop / 存到「文件」/ 发出去）
+      final bool shared = await PackageShare.shareFile(
+        path,
+        mime: 'application/octet-stream',
+        title: '分享安装包',
+      );
+      if (!mounted) return;
+      if (!shared) _toast('下载完成：$path');
+      return;
+    }
+    await _install(p);
+  }
+
+  /// Android 直装。缺「安装未知应用」权限时原生会跳到授权页，回前台已授权就自动重试；
+  /// 其它失败（没安装器 / 文件不在 / 原生异常）自动退回系统分享面板。
+  Future<void> _install(DownloadProgress p) async {
+    if (_installing) return;
+    setState(() => _installing = true);
+    final InstallOutcome outcome = await ApkInstaller.installDetailed(p.filePath);
+    if (!mounted) return;
+    setState(() => _installing = false);
+    if (outcome == InstallOutcome.ok) {
+      _awaitingPermission = false;
+      Navigator.of(context).maybePop();
+      return;
+    }
+    if (outcome == InstallOutcome.needPermission) {
+      _awaitingPermission = true;
+      _toast('请在系统设置里打开「允许安装未知应用」，返回后会自动继续安装');
+      return;
+    }
+    final bool shared = await PackageShare.shareFile(p.filePath);
+    if (!mounted) return;
+    String why = '无法唤起系统安装器';
+    if (outcome == InstallOutcome.missing) why = '安装包文件不存在';
+    if (outcome == InstallOutcome.unsupported) why = '当前平台不支持直装';
+    _toast(shared ? '$why，已打开系统分享' : '$why（包在 ${p.filePath}）');
+  }
+
+  /// 手动分享已下载的安装包（进度块出现后底栏左键变成「分享安装包」）。
+  Future<void> _share() async {
+    final DownloadProgress? p = _progress;
+    if (p == null || !p.done) return;
+    final bool shared = await PackageShare.shareFile(p.filePath);
+    if (!mounted) return;
+    if (!shared) _toast('未能打开系统分享（包在 ${p.filePath}）');
   }
 
   Future<void> _openRelease() async {
@@ -211,9 +318,9 @@ class _UpdateSheetState extends State<UpdateSheet> {
             Expanded(
               flex: 2,
               child: GlassPillButton(
-                label: '稍后再说',
+                label: progress != null && progress.done ? '分享安装包' : '稍后再说',
                 height: 56 * s,
-                onTap: _skip,
+                onTap: progress != null && progress.done ? _share : _skip,
               ),
             ),
             SizedBox(width: 12 * s),
@@ -223,7 +330,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
                 label: _primaryLabel,
                 height: 56 * s,
                 icon: Icons.download_rounded,
-                onTap: _canStart ? _start : null,
+                onTap: _canStart ? _primaryAction : null,
               ),
             ),
           ],
@@ -304,7 +411,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
           SizedBox(height: 10 * s),
           _InfoLine(
             label: '平台',
-            value: ApkInstaller.supported ? 'Android · 直接安装' : 'iOS / 桌面 · 跳转下载页',
+            value: ApkInstaller.supported ? 'Android · 下载后直接安装 / 分享' : 'iOS / 桌面 · 下载后系统分享',
             t: t,
             s: s,
           ),
