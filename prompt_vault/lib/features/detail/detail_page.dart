@@ -107,7 +107,8 @@ class _DetailPageState extends State<DetailPage> {
       SnackBar(
         content: Text(message, maxLines: 3, overflow: TextOverflow.ellipsis),
         behavior: SnackBarBehavior.floating,
-        duration: Duration(seconds: retry == null ? 3 : 6),
+        // v1.9.2：失败提示（带「重试」）给 10 秒，够看清原因再点重试；之后自动消失。
+        duration: Duration(seconds: retry == null ? 3 : 10),
         action: retry == null
             ? null
             : SnackBarAction(label: '重试', onPressed: retry),

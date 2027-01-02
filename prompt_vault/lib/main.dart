@@ -41,6 +41,9 @@ Future<void> main() async {
   // 键名与 settings_page.dart 的 kSyncOnStart 一致。
   if (prefs.getBool('settings.syncOnStart') ?? true) {
     unawaited(repository.refreshNews());
+    // 远程刷新语料：仓库里新上传的提示词（manifest 里多出来的条目）会自动补进来。
+    // 与 feed 一样放到首帧之后静默进行，不阻塞冷启动。
+    unawaited(repository.refreshCatalog(remote: true));
   }
 
   runApp(

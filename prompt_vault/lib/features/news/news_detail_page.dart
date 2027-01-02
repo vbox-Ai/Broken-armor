@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
+import '../../core/translate/translator.dart';
 import '../../core/util/design_scale.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
@@ -16,10 +17,83 @@ import 'widgets/news_card.dart';
 /// 单条动态详情页：标题 + 摘要 + 标签 + 正文（正文内裸链接可直接点开）。
 ///
 /// 独立路由页（`/newsitem/<id>`），不挂在 [RootShell] 里，所以自建 Scaffold。
-class NewsDetailPage extends StatelessWidget {
+///
+/// v1.9.2：加「翻译正文」——头部右侧一枚翻译键，与提示词详情页同一套
+/// [TranslationController]（同一目标语言、同一套失败/部分成功提示，失败提示 10s 自动消失）。
+class NewsDetailPage extends StatefulWidget {
   const NewsDetailPage({super.key, required this.id});
 
   final String id;
+
+  @override
+  State<NewsDetailPage> createState() => _NewsDetailPageState();
+}
+
+class _NewsDetailPageState extends State<NewsDetailPage> {
+  bool _translating = false;
+  String? _translated;
+  String _translatedLang = '';
+
+  /// 顶部翻译键：第一次点翻成设置里的目标语言，再点回到原文。
+  Future<void> _toggleTranslate(String source) async {
+    if (_translating) return;
+    final TranslationController tc = TranslationController.instance;
+    if (_translated != null && _translatedLang == tc.langCode) {
+      setState(() {
+        _translated = null;
+        _translatedLang = '';
+      });
+      return;
+    }
+    setState(() => _translating = true);
+    try {
+      final String dst = await tc.translate(source);
+      if (!mounted) return;
+      final TranslateReport report = tc.lastReport;
+      setState(() {
+        _translated = dst;
+        _translatedLang = tc.langCode;
+        _translating = false;
+      });
+      if (report.partial) {
+        _toast(
+          '已翻译：${report.units - report.degraded}/${report.units} 段成功，'
+          '${report.degraded} 段通道繁忙保留原文（${report.reason}）',
+        );
+      }
+    } on TranslationException catch (exc) {
+      if (!mounted) return;
+      setState(() => _translating = false);
+      _toast(
+        '翻译失败：${exc.message}。已保留原文，可点重试',
+        retry: () => _toggleTranslate(source),
+      );
+    } catch (exc) {
+      if (!mounted) return;
+      setState(() => _translating = false);
+      _toast(
+        '翻译失败：$exc。已保留原文，可点重试',
+        retry: () => _toggleTranslate(source),
+      );
+    }
+  }
+
+  /// 统一的浮动提示；[retry] 非空时挂「重试」动作，提示 10 秒后自动消失。
+  void _toast(String message, {VoidCallback? retry}) {
+    if (!mounted) return;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(message, maxLines: 3, overflow: TextOverflow.ellipsis),
+        behavior: SnackBarBehavior.floating,
+        duration: Duration(seconds: retry == null ? 3 : 10),
+        action: retry == null
+            ? null
+            : SnackBarAction(label: '重试', onPressed: retry),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +105,7 @@ class NewsDetailPage extends StatelessWidget {
     // 不用 firstWhere + orElse：缺 id 时这里要返回「已不存在」态，而不是兜底造一条。
     NewsItem? found;
     for (final NewsItem n in repo.news) {
-      if (n.id == id) {
+      if (n.id == widget.id) {
         found = n;
         break;
       }
@@ -43,7 +117,7 @@ class NewsDetailPage extends StatelessWidget {
         appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
         body: AppErrorView(
           title: l.newsDetailNotFound,
-          message: id,
+          message: widget.id,
           retryLabel: l.commonRetry,
           onRetry: () => Navigator.of(context).maybePop(),
         ),
@@ -69,6 +143,7 @@ class NewsDetailPage extends StatelessWidget {
     };
     // 老数据没有 body：退回摘要，页脚照常显示外链状态。
     final String body = item.body.isEmpty ? item.summary : item.body;
+    final bool translatedOn = _translated != null;
 
     return Scaffold(
       backgroundColor: t.bg,
@@ -108,12 +183,38 @@ class NewsDetailPage extends StatelessWidget {
                                 color: accent,
                               ),
                             ],
+                            const Spacer(),
+                            // 翻译正文：点一下出译文，再点回原文。
+                            if (_translating)
+                              SizedBox(
+                                width: 42 * s,
+                                height: 42 * s,
+                                child: Center(
+                                  child: SizedBox(
+                                    width: 18 * s,
+                                    height: 18 * s,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2 * s,
+                                      color: t.mint,
+                                    ),
+                                  ),
+                                ),
+                              )
+                            else
+                              GlassIconButton(
+                                icon: Icons.translate_rounded,
+                                size: 42 * s,
+                                color: translatedOn ? t.mint : null,
+                                onTap: () => _toggleTranslate(body),
+                              ),
                           ],
                         ),
                         SizedBox(height: 18 * s),
                         Text(item.title, style: AppType.h2(s, t.ink)),
-                        SizedBox(height: 12 * s),
-                        Text(item.summary, style: AppType.body(s, t.dim)),
+                        if (!translatedOn) ...<Widget>[
+                          SizedBox(height: 12 * s),
+                          Text(item.summary, style: AppType.body(s, t.dim)),
+                        ],
                         if (item.tags.isNotEmpty) ...<Widget>[
                           SizedBox(height: 14 * s),
                           Wrap(
@@ -131,7 +232,8 @@ class NewsDetailPage extends StatelessWidget {
                           color: t.line.withValues(alpha: 0.6),
                         ),
                         SizedBox(height: 20 * s),
-                        NewsBody(body: body),
+                        // 译文态渲染译文正文；原文态渲染原文。
+                        NewsBody(body: translatedOn ? _translated! : body),
                       ],
                     ),
                   ),

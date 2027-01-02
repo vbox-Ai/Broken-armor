@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show HttpClient, HttpStatus;
 
 import 'package:flutter/services.dart' show AssetBundle;
 
@@ -40,10 +41,87 @@ abstract final class CatalogLoader {
   /// 批不宜太大：移动端同时持有过多待解码字节会让内存峰值变难看。
   static const int _batchSize = 64;
 
-  /// 读清单 + 正文。单条缺失只跳过该条，清单整体缺失返回 `null`。
+  /// 远程语料清单地址：与动态 feed 同一套三路（jsDelivr → raw → ghproxy 反代 raw）。
+  ///
+  /// v1.9.2 起语料支持「上传到仓库 → App 自动同步」：`refreshCatalog(remote: true)`
+  /// 拉的就是这份 manifest，把本地包里没有的条目标出来再去取正文。
+  static const List<String> remoteManifestUrls = <String>[
+    'https://cdn.jsdelivr.net/gh/vbox-Ai/Broken-armor@main/prompt_vault/assets/corpus/manifest.json',
+    'https://raw.githubusercontent.com/vbox-Ai/Broken-armor/main/prompt_vault/assets/corpus/manifest.json',
+    'https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/Broken-armor/main/prompt_vault/assets/corpus/manifest.json',
+  ];
+
+  /// 本地包里没有的条目去哪取正文：`<base><url-encoded file>`，与上表同序。
+  static const List<String> remoteFileBases = <String>[
+    'https://cdn.jsdelivr.net/gh/vbox-Ai/Broken-armor@main/prompt_vault/assets/corpus/',
+    'https://raw.githubusercontent.com/vbox-Ai/Broken-armor/main/prompt_vault/assets/corpus/',
+    'https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/Broken-armor/main/prompt_vault/assets/corpus/',
+  ];
+
+  /// 单次网络请求（连接 + 读完）的上限。
+  static const Duration remoteTimeout = Duration(seconds: 8);
+
+  /// 读清单 + 正文（只用打包进 App 的 asset）。
   static Future<CatalogSnapshot?> load(AssetBundle bundle) async {
     try {
       final String raw = await bundle.loadString(manifestPath);
+      return await _assemble(
+        raw,
+        (Map<String, dynamic> item, String file) => _readBody(bundle, file),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 远程刷新语料：以仓库里的 `manifest.json` 为准，把「本地没有 / 有变化」的条目补进来。
+  ///
+  /// 以后往仓库提交新的提示词文件（`corpus/` 或 `assets/corpus/`）→ CI 重写 manifest →
+  /// App 里点「立即同步」或下次启动，就能自动看到新条目，不必重新发版。
+  ///
+  /// * 已在内存里的条目（[existing]，按 slug 匹配且 sha256 一致）直接复用正文，不重读；
+  /// * 新增 / 变更条目：先去 CDN 按文件名取正文，取不到再退回打包 asset。
+  /// 网络失败 / 清单非法返回 null，调用方保留现有语料（不清空）。
+  static Future<CatalogSnapshot?> loadRemote({
+    List<PromptEntry> existing = const <PromptEntry>[],
+    AssetBundle? bundle,
+  }) async {
+    try {
+      final String raw = await _getTextAny(remoteManifestUrls);
+      if (raw.isEmpty) return null;
+      final Map<String, PromptEntry> known = <String, PromptEntry>{
+        for (final PromptEntry e in existing) e.slug: e,
+      };
+      return await _assemble(
+        raw,
+        (Map<String, dynamic> item, String file) async {
+          final PromptEntry? hit = known[_str(item['slug'])];
+          if (hit != null && hit.sha256 == _str(item['sha256']) && hit.body.isNotEmpty) {
+            return hit.body;
+          }
+          final String remote = await _getTextAny(<String>[
+            for (final String base in remoteFileBases)
+              '$base${Uri.encodeComponent(file)}',
+          ]);
+          if (remote.isNotEmpty) return remote;
+          if (bundle != null) {
+            final String local = await _readBody(bundle, file);
+            if (local.isNotEmpty) return local;
+          }
+          return '';
+        },
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 共用装配：解析 manifest → 逐条取正文（[readOne] 决定来源）→ 清洗成 [PromptEntry]。
+  static Future<CatalogSnapshot?> _assemble(
+    String raw,
+    Future<String> Function(Map<String, dynamic> item, String file) readOne,
+  ) async {
+    try {
       final Object? decoded = jsonDecode(raw);
       if (decoded is! Map<String, dynamic>) return null;
       final Object? list = decoded['entries'];
@@ -60,7 +138,7 @@ abstract final class CatalogLoader {
       }
       if (files.isEmpty) return null;
 
-      final List<String> bodies = await _readAll(bundle, files);
+      final List<String> bodies = await _readAll(files, items, readOne);
 
       final entries = <PromptEntry>[];
       for (int i = 0; i < files.length; i++) {
@@ -99,17 +177,18 @@ abstract final class CatalogLoader {
     }
   }
 
-  /// 按 `_batchSize` 分批并发读正文，返回与 `files` 等长、同序的正文列表。
+  /// 按 `_batchSize` 分批并发取正文，返回与 `files` 等长、同序的正文列表。
   static Future<List<String>> _readAll(
-    AssetBundle bundle,
     List<String> files,
+    List<Map<String, dynamic>> items,
+    Future<String> Function(Map<String, dynamic> item, String file) readOne,
   ) async {
     final out = List<String>.filled(files.length, '');
     for (int start = 0; start < files.length; start += _batchSize) {
       int end = start + _batchSize;
       if (end > files.length) end = files.length;
       final List<String> batch = await Future.wait(<Future<String>>[
-        for (int i = start; i < end; i++) _readBody(bundle, files[i]),
+        for (int i = start; i < end; i++) readOne(items[i], files[i]),
       ]);
       for (int k = 0; k < batch.length; k++) {
         out[start + k] = batch[k];
@@ -124,6 +203,37 @@ abstract final class CatalogLoader {
       return await bundle.loadString('$_dir/$file');
     } catch (_) {
       return '';
+    }
+  }
+
+  /// 依次尝试若干 URL，返回第一个非空响应；全失败返回空串。
+  static Future<String> _getTextAny(List<String> urls) async {
+    for (final String url in urls) {
+      final String text = await _getText(url);
+      if (text.isNotEmpty) return text;
+    }
+    return '';
+  }
+
+  /// 单次 GET → 文本；任何异常（超时、非 200、非法响应）都折成空串。
+  static Future<String> _getText(String url) async {
+    HttpClient? client;
+    try {
+      client = HttpClient()..connectionTimeout = remoteTimeout;
+      final HttpClientRequest request =
+          await client.getUrl(Uri.parse(url)).timeout(remoteTimeout);
+      request.headers.set('accept', '*/*');
+      final HttpClientResponse response =
+          await request.close().timeout(remoteTimeout);
+      if (response.statusCode != HttpStatus.ok) {
+        await response.drain<void>();
+        return '';
+      }
+      return await response.transform(utf8.decoder).join().timeout(remoteTimeout);
+    } catch (_) {
+      return '';
+    } finally {
+      client?.close(force: true);
     }
   }
 

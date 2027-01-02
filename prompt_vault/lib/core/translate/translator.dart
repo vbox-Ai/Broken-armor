@@ -249,6 +249,19 @@ class Translator {
 
   static const int _probeEvery = 25;
 
+  /// MyMemory 免费接口对连续请求很敏感（429）：相邻两次请求至少间隔 [_myMemoryGapMs]。
+  static const int _myMemoryGapMs = 260;
+
+  /// 连续这么多个单元在 MyMemory 都失败（多半是额度 / 限流），本轮剩余单元直接跳过它，
+  /// 不再每个都等三轮退避 —— 让整篇尽快落到「保留原文 + 提示」，而不是卡几分钟。
+  static const int _myMemoryBreakAt = 4;
+
+  /// 同一篇里同时进行的翻译单元数（输出顺序由结果下标保证，不受并发影响）。
+  static const int _maxParallelUnits = 3;
+
+  DateTime _lastMyMemoryAt = DateTime.fromMillisecondsSinceEpoch(0);
+  int _myMemoryFails = 0;
+
   /// 上一次整篇翻译的体检结果，详情页点完就直接读这个。
   TranslateReport _report = const TranslateReport();
 
@@ -298,27 +311,62 @@ class Translator {
   void clearCache() => _cache.clear();
 
   /// 翻译整篇正文（含 markdown）。
+  ///
+  /// v1.9.2：先整篇切成「围栏原样片段 + 待译单元（段落 / 带前缀单行）」，再用小并发池
+  /// （[_maxParallelUnits] = 3）一起翻，最后按原下标拼回 —— 长文不再一个单元一个单元
+  /// 串行等，速度约 ×3，同时输出顺序、行数、markdown 前缀与原来完全一致。
   Future<String> markdown(String text, TranslateLang target) async {
     _units = 0;
     _degraded = 0;
     _reason = '';
     _channels.clear();
+    _myMemoryFails = 0;
     if (text.trim().isEmpty) {
       _report = const TranslateReport();
       return text;
     }
-    final StringBuffer out = StringBuffer();
+
+    // 1) 规划：seq 里是 String（原样片段：围栏代码块、换行、空行）或 _UnitJob（待译）。
+    final List<Object> seq = <Object>[];
     int cursor = 0;
     for (final RegExpMatch m in _fenceRe.allMatches(text)) {
-      if (m.start > cursor) {
-        out.write(await _prose(text.substring(cursor, m.start), target));
-      }
-      out.write(m.group(0));
+      if (m.start > cursor) _planProse(text.substring(cursor, m.start), seq);
+      seq.add(m.group(0)!);
       cursor = m.end;
     }
-    if (cursor < text.length) {
-      out.write(await _prose(text.substring(cursor), target));
+    if (cursor < text.length) _planProse(text.substring(cursor), seq);
+
+    // 2) 并发翻译所有待译单元，结果按 job 下标存回。
+    final List<int> jobIndex = <int>[];
+    for (int i = 0; i < seq.length; i++) {
+      if (seq[i] is _UnitJob) jobIndex.add(i);
     }
+    final List<String> results = List<String>.filled(jobIndex.length, '');
+    int next = 0;
+    Future<void> worker() async {
+      while (next < jobIndex.length) {
+        final int k = next++;
+        final _UnitJob job = seq[jobIndex[k]] as _UnitJob;
+        results[k] = await _runJob(job, target);
+      }
+    }
+
+    final int workers = jobIndex.length <= 1 ? 1 : _maxParallelUnits;
+    await Future.wait(<Future<void>>[
+      for (int w = 0; w < workers; w++) worker(),
+    ]);
+
+    // 3) 按原顺序拼回。
+    final StringBuffer out = StringBuffer();
+    int k = 0;
+    for (final Object s in seq) {
+      if (s is _UnitJob) {
+        out.write(results[k++]);
+      } else {
+        out.write(s as String);
+      }
+    }
+
     _report = TranslateReport(
       units: _units,
       degraded: _degraded,
@@ -328,47 +376,66 @@ class Translator {
     return out.toString();
   }
 
-  /// 围栏之外的一段 markdown：逐行判定，连续普通行合并成一次请求。
-  Future<String> _prose(String block, TranslateLang target) async {
+  /// 把一段围栏之外的 markdown 规划成「字面片段 + 待译单元」。
+  ///
+  /// 与旧版 `_prose` 同一套切分规则：空行 / 带前缀行（`#`、`-`、`1.`、`>` …）各自成段，
+  /// 连续的普通行合并成一个段落单元（攒到 [maxChunk] 字切一次）。
+  static void _planProse(String block, List<Object> seq) {
     final List<String> lines = block.split('\n');
-    final List<String> out = <String>[];
     final List<String> buf = <String>[];
+    bool first = true;
 
-    Future<void> flush() async {
+    void emit(Object token) {
+      if (!first) seq.add('\n');
+      first = false;
+      seq.add(token);
+    }
+
+    void flush() {
       if (buf.isEmpty) return;
-      final String dst = await _unit(buf.join('\n'), target);
-      final List<String> got = dst.split('\n');
-      if (got.length == buf.length) {
-        for (int i = 0; i < buf.length; i++) {
-          out.add(_withPrefix(buf[i], got[i]));
-        }
-      } else if (buf.length == 1) {
-        out.add(_withPrefix(buf.single, dst));
-      } else {
-        // 服务端把行合并了：退回逐行，保住列表与段落边界。
-        for (final String line in buf) {
-          out.add(_withPrefix(line, await _unit(line, target)));
-        }
-      }
+      emit(_UnitJob(src: buf.join('\n'), prefix: null));
       buf.clear();
     }
 
     for (final String line in lines) {
       if (line.trim().isEmpty) {
-        await flush();
-        out.add(line);
+        flush();
+        emit(line);
         continue;
       }
       final String prefix = _prefixOf(line);
       if (prefix.isNotEmpty) {
-        await flush();
-        out.add(prefix + await _unit(line.substring(prefix.length), target));
+        flush();
+        emit(_UnitJob(src: line.substring(prefix.length), prefix: prefix));
         continue;
       }
       buf.add(line);
-      if (buf.join('\n').length >= maxChunk) await flush();
+      if (buf.join('\n').length >= maxChunk) flush();
     }
-    await flush();
+    flush();
+  }
+
+  /// 翻一个单元并还原 markdown 结构；服务端把多行合并时退回逐行翻。
+  Future<String> _runJob(_UnitJob job, TranslateLang target) async {
+    if (job.prefix != null) {
+      return job.prefix! + await _unit(job.src, target);
+    }
+    final List<String> lines = job.src.split('\n');
+    if (lines.length == 1) return _unit(job.src, target);
+    final String dst = await _unit(job.src, target);
+    final List<String> got = dst.split('\n');
+    if (got.length == lines.length) {
+      final List<String> fixed = <String>[];
+      for (int i = 0; i < lines.length; i++) {
+        fixed.add(_withPrefix(lines[i], got[i]));
+      }
+      return fixed.join('\n');
+    }
+    // 服务端把行合并了：退回逐行，保住列表与段落边界。
+    final List<String> out = <String>[];
+    for (final String line in lines) {
+      out.add(_withPrefix(line, await _unit(line, target)));
+    }
     return out.join('\n');
   }
 
@@ -402,20 +469,8 @@ class Translator {
       }
     }
     if (result == null) {
-      try {
-        result = await _viaMyMemory(text, target);
-        _channels.add('MyMemory');
-      } catch (exc) {
-        // 免费接口偶发 5xx / 瞬时超时，隔 250ms 再给一次机会；
-        // 真到额度用尽时这一枪也会失败，下面按「保留原文」处理。
-        try {
-          await Future<void>.delayed(const Duration(milliseconds: 250));
-          result = await _viaMyMemory(text, target);
-          _channels.add('MyMemory');
-        } catch (exc2) {
-          _reason = 'MyMemory ${_brief(exc2)}';
-        }
-      }
+      result = await _viaMyMemorySafe(text, target);
+      if (result != null) _channels.add('MyMemory');
     }
     if (result == null) {
       // 两条通道都不通：这一段原样留着，让别人翻好的段落照常显示。
@@ -482,6 +537,41 @@ class Translator {
     return Uri.parse('$_proxy${Uri.encodeComponent(direct.toString())}');
   }
 
+  /// MyMemory 的安全包装：每个单元最多试 [_myMemoryBackoffMs].length + 1 次（退避），
+  /// 连续 [_myMemoryBreakAt] 个单元失败就熔断本轮剩余单元（额度用尽 / 持续 429 时不空转）。
+  static const List<int> _myMemoryBackoffMs = <int>[250, 700, 1500];
+
+  Future<String?> _viaMyMemorySafe(String text, TranslateLang target) async {
+    if (_myMemoryFails >= _myMemoryBreakAt) return null;
+    Object? last;
+    for (int attempt = 0; attempt <= _myMemoryBackoffMs.length; attempt++) {
+      try {
+        final String out = await _viaMyMemory(text, target);
+        _myMemoryFails = 0;
+        return out;
+      } catch (exc) {
+        last = exc;
+      }
+      if (attempt < _myMemoryBackoffMs.length) {
+        await Future<void>.delayed(
+          Duration(milliseconds: _myMemoryBackoffMs[attempt]),
+        );
+      }
+    }
+    _myMemoryFails++;
+    _reason = 'MyMemory ${_brief(last ?? '失败')}';
+    return null;
+  }
+
+  /// 相邻两次 MyMemory 请求之间留 [_myMemoryGapMs]，避免并发单元瞬间打爆免费接口（429）。
+  Future<void> _paceMyMemory() async {
+    final int since = DateTime.now().difference(_lastMyMemoryAt).inMilliseconds;
+    if (since >= 0 && since < _myMemoryGapMs) {
+      await Future<void>.delayed(Duration(milliseconds: _myMemoryGapMs - since));
+    }
+    _lastMyMemoryAt = DateTime.now();
+  }
+
   Future<String> _viaMyMemory(String text, TranslateLang target) async {
     final String source = _cjkRe.hasMatch(text) ? 'zh-CN' : 'en';
     final StringBuffer sb = StringBuffer();
@@ -496,6 +586,7 @@ class Translator {
         'q': core,
         'langpair': '$source|${target.myMemory}',
       });
+      await _paceMyMemory();
       final String body = await _send(uri, null);
       sb.write(parseMyMemory(body));
       sb.write(piece.substring(core.length));
@@ -763,4 +854,13 @@ class TranslationController extends ChangeNotifier {
     _translator.clearCache();
     await _prefs?.remove(prefsCache);
   }
+}
+
+/// 一个待译单元：要么是带 markdown 前缀的单行（[prefix] 非空），要么是一段合并后的
+/// 普通段落（[prefix] 为空，[src] 可含多行）。
+class _UnitJob {
+  const _UnitJob({required this.src, required this.prefix});
+
+  final String src;
+  final String? prefix;
 }

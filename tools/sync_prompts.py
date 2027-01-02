@@ -201,6 +201,14 @@ def detect_tags(text: str) -> list[str]:
     return out or ["系统提示词"]
 
 
+def _tags_for(rel_parts: tuple[str, ...], text: str) -> list[str]:
+    """标签：常规规则 + 人工整理稿目录（`corpus/**底稿**`）额外打「底稿」，App 里搜「底稿」直达。"""
+    tags = detect_tags(text)
+    if any("底稿" in part for part in rel_parts) and "底稿" not in tags:
+        tags = ["底稿"] + tags[:2]
+    return tags
+
+
 def detect_language(body: str) -> str:
     cjk = len(re.findall(r"[\u3400-\u9fff]", body))
     return "zh" if cjk > 40 else "en"
@@ -452,7 +460,7 @@ def build_entries(
                 "title": clean_title(stem),
                 "summary": summarise(body),
                 "provider": detect_provider(rel_parts + (stem,), stem),
-                "tags": detect_tags(body[:4000]),
+                "tags": _tags_for(rel_parts, body[:4000]),
                 "sha256": digest,
                 "updatedAt": updated,
                 "language": detect_language(body),

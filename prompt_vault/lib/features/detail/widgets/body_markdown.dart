@@ -6,7 +6,12 @@ import '../../../core/util/design_scale.dart';
 import '../../../data/models.dart';
 
 /// 正文渲染：`#` 标题、`-` 列表、``` 代码块、`{{var}}` 变量芯片（§14.1 屏 06）。
-class BodyMarkdown extends StatelessWidget {
+///
+/// v1.9.2：**分批显示**。上游语料里有 600–700 KB 的超长系统提示词（claude-opus-5.6 等），
+/// 一口气把整篇拆成几千个 Text 塞进 Column 会卡死主线程（用户反馈「点进详情页整个 App
+/// 卡死」）。现在每次只解析/渲染前 [_firstChunk] 字（按行边界收口），底部放一个
+/// 「展开更多」按钮，点一次多放 [_step] 字，直到全文 —— 打开秒进，长文照样能看完。
+class BodyMarkdown extends StatefulWidget {
   const BodyMarkdown({
     super.key,
     required this.entry,
@@ -26,11 +31,84 @@ class BodyMarkdown extends StatelessWidget {
   static final RegExp _varPattern = RegExp(r'\{\{(\w+)\}\}');
 
   @override
+  State<BodyMarkdown> createState() => _BodyMarkdownState();
+}
+
+class _BodyMarkdownState extends State<BodyMarkdown> {
+  /// 首屏渲染的字数上限（按行边界收口）。
+  static const int _firstChunk = 6000;
+
+  /// 每次「展开更多」追加的字数。
+  static const int _step = 12000;
+
+  int _limit = _firstChunk;
+
+  @override
+  void didUpdateWidget(covariant BodyMarkdown oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 切换译文 / 换了一条提示词：折叠长度回到首屏档。
+    if (oldWidget.bodyOverride != widget.bodyOverride ||
+        oldWidget.entry.slug != widget.entry.slug) {
+      _limit = _firstChunk;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final s = context.s;
+    final String full = widget.bodyOverride ?? widget.entry.body;
+
+    String visible = full;
+    bool cut = false;
+    if (full.length > _limit) {
+      int at = full.lastIndexOf('\n', _limit);
+      if (at < _limit ~/ 2) at = _limit;
+      visible = full.substring(0, at);
+      cut = true;
+    }
+
+    final List<Widget> blocks = _buildBlocks(context, visible);
+    if (cut) {
+      final int shown = visible.length;
+      final int total = full.length;
+      blocks.add(
+        Padding(
+          padding: EdgeInsetsDirectional.only(top: 16 * s),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _limit += _step),
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsetsDirectional.symmetric(vertical: 14 * s),
+              decoration: BoxDecoration(
+                color: t.mint.withValues(alpha: t.isDark ? 0.10 : 0.08),
+                borderRadius: BorderRadius.circular(R.tile * s),
+                border: Border.all(color: t.mint.withValues(alpha: 0.35)),
+              ),
+              child: Text(
+                '展开更多（已显示 $shown / 共 $total 字）',
+                textAlign: TextAlign.center,
+                style: AppType.note(s, t.mint),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: blocks,
+    );
+  }
+
+  /// 把一段 markdown 切成块级 Widget；规则与旧版一致，只是输入是「可见前缀」。
+  List<Widget> _buildBlocks(BuildContext context, String source) {
+    final t = context.tokens;
+    final s = context.s;
     final blocks = <Widget>[];
-    final lines = (bodyOverride ?? entry.body).split('\n');
+    final lines = source.split('\n');
     var i = 0;
 
     while (i < lines.length) {
@@ -101,8 +179,8 @@ class BodyMarkdown extends StatelessWidget {
                       Expanded(
                         child: _Paragraph(
                           text: item,
-                          values: values,
-                          onVarTap: onVarTap,
+                          values: widget.values,
+                          onVarTap: widget.onVarTap,
                         ),
                       ),
                     ],
@@ -127,14 +205,11 @@ class BodyMarkdown extends StatelessWidget {
       }
       blocks.add(Padding(
         padding: EdgeInsetsDirectional.only(top: 10 * s),
-        child: _Paragraph(text: para.join('\n'), values: values, onVarTap: onVarTap),
+        child: _Paragraph(text: para.join('\n'), values: widget.values, onVarTap: widget.onVarTap),
       ));
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: blocks,
-    );
+    return blocks;
   }
 }
 

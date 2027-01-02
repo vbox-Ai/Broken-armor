@@ -100,32 +100,6 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  Future<void> _exportConfig() async {
-    final repo = RepoScope.read(context);
-    final l = AppL10n.of(context);
-    final payload = <String>[
-      'app=prompt_vault',
-      'version=$kAppVersion+$kAppBuild',
-      'entries=${repo.totalEntries}',
-      'providers=${repo.totalProviders}',
-      'corpus=${repo.corpusSize}',
-      'lastSync=${repo.lastSync}',
-      'locale=${LocaleScope.read(context).tag}',
-      'theme=${ThemeScope.read(context).mode.name}',
-      'fontScale=${FontScaleScope.read(context).percent}',
-    ].join('\n');
-    await copyWithFeedback(context, text: payload);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: context.tokens.bgSoft,
-        content: Text(l.commonCopied, style: AppType.note(context.s, context.tokens.mint)),
-        duration: const Duration(milliseconds: 1600),
-      ),
-    );
-  }
-
   void _clearUnread() {
     final repo = RepoScope.read(context);
     for (final NewsChannel ch in repo.channels) {
@@ -144,7 +118,8 @@ class _SettingsPageState extends State<SettingsPage> {
     Haptics.instance.select();
     final PromptRepository repo = RepoScope.read(context);
     setState(() => _syncing = true);
-    final bool catalog = await repo.refreshCatalog();
+    // 语料远程优先：仓库里新上传的提示词也会在这次同步里补进来。
+    final bool catalog = await repo.refreshCatalog(remote: true);
     final bool news = await repo.refreshNews();
     if (!mounted) return;
     setState(() => _syncing = false);
@@ -214,17 +189,11 @@ class _SettingsPageState extends State<SettingsPage> {
     return CustomScrollView(
       slivers: <Widget>[
         SliverToBoxAdapter(
+          // v1.9.2：顶部的「导出配置」按钮已按用户要求移除。
           child: PageHeader(
             title: l.settingsTitle,
             subtitle: versionLine,
             accent: t.violet,
-            trailing: GlassChip(
-              label: l.settingsExportConfig,
-              icon: Icons.ios_share_rounded,
-              color: t.violet,
-              height: 40 * s,
-              onTap: _exportConfig,
-            ),
           ),
         ),
 
@@ -479,11 +448,12 @@ class _SettingsPageState extends State<SettingsPage> {
                 onTap: () => _openUrl(telegramChannel),
               ),
               _Row(
-                title: l.communityJoinGroups,
+                title: 'QQ 交流群',
                 kind: _Kind.chevron,
                 height: 54 * s,
                 valueText: l.communityJoinGroupsSub,
                 accent: t.rose,
+                icon: Icons.forum_rounded,
                 onTap: () => showQqGroupSheet(context),
               ),
               _Row(
@@ -655,6 +625,10 @@ class _Row extends StatelessWidget {
             ),
           _Kind.chevron => Row(
               children: <Widget>[
+                if (icon != null) ...<Widget>[
+                  Icon(icon, size: 20 * s, color: color),
+                  SizedBox(width: 12 * s),
+                ],
                 Expanded(
                   child: Text(
                     title,

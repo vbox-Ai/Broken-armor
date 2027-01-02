@@ -115,13 +115,21 @@ class PromptRepository extends ChangeNotifier {
 
   // ── 语料同步（需求 #7）──────────────────────────────────────────────────
 
-  /// 从资源清单重载语料。
+  /// 重载语料。默认读打包进 App 的资源清单（离线可用）。
   ///
-  /// 返回 `false` 表示清单缺失或解析失败 —— 此时内存里的语料**原样保留**，
-  /// 不把用户手上能看的东西换成空列表。
-  Future<bool> refreshCatalog({AssetBundle? bundle}) async {
-    final CatalogSnapshot? snapshot =
-        await CatalogLoader.load(bundle ?? rootBundle);
+  /// [remote] 为 true 时先拉仓库里的最新 manifest（`CatalogLoader.loadRemote`）——
+  /// 本地没有 / 有变化的条目会从 CDN 取正文补进来，这样往仓库上传新提示词后，
+  /// 点「同步」或下次启动就能自动看到，不必重新发版；远程失败再回落本地清单。
+  /// 返回 `false` 表示两条路都没拿到可用快照 —— 此时内存里的语料**原样保留**。
+  Future<bool> refreshCatalog({AssetBundle? bundle, bool remote = false}) async {
+    CatalogSnapshot? snapshot;
+    if (remote) {
+      snapshot = await CatalogLoader.loadRemote(
+        existing: _entries,
+        bundle: bundle ?? rootBundle,
+      );
+    }
+    snapshot ??= await CatalogLoader.load(bundle ?? rootBundle);
     if (snapshot == null || snapshot.entries.isEmpty) return false;
     applyCatalog(snapshot);
     return true;

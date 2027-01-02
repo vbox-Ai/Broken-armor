@@ -37,7 +37,8 @@ class _HomePageState extends State<HomePage> {
     // 真同步：#7 的两个定时任务把语料 / 动态写进 assets，
     // 这里把两份清单各重读一遍。任一成功就算成功。
     final repo = RepoScope.read(context);
-    final bool catalog = await repo.refreshCatalog();
+    // 远程优先：仓库里新上传的提示词也会在这次同步里补进来。
+    final bool catalog = await repo.refreshCatalog(remote: true);
     final bool news = await repo.refreshNews();
     if (!mounted) return;
     setState(() => _syncing = false);
