@@ -12,6 +12,7 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/font_scale_controller.dart';
 import 'core/theme/theme_controller.dart';
 import 'data/repository.dart';
+import 'features/legal/terms_gate.dart';
 import 'features/shell/root_shell.dart';
 import 'l10n/gen/app_localizations.dart';
 
@@ -37,9 +38,14 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
+  /// 首次安装（或规范升版）后还没点「同意」：整屏盖使用规范，拒绝即退出。
+  late bool _needsTerms;
+
   @override
   void initState() {
     super.initState();
+    _needsTerms =
+        (widget.prefs.getInt(kTermsPrefsKey) ?? 0) < kTermsVersion;
     widget.localeController.addListener(_persistLocale);
     widget.fontScaleController.addListener(_persistFontScale);
   }
@@ -86,11 +92,35 @@ class _AppState extends State<App> {
                   // 全站字号：只换 textScaler，不动任何布局参数。
                   builder: (BuildContext bctx, Widget? child) {
                     final FontScaleController fsc = FontScaleScope.of(bctx);
+                    final Widget base = child ?? const SizedBox.shrink();
+                    // 规范未同意：盖在 Navigator 之上（所有路由 / 弹层都在它下面），
+                    // 点不到底下的界面，返回键也退不掉；同意后撤掉并落盘版本号。
+                    final Widget content = _needsTerms
+                        ? Stack(
+                            fit: StackFit.expand,
+                            children: <Widget>[
+                              base,
+                              Positioned.fill(
+                                child: PopScope(
+                                  canPop: false,
+                                  child: TermsGate(
+                                    prefs: widget.prefs,
+                                    onAccepted: () {
+                                      if (mounted) {
+                                        setState(() => _needsTerms = false);
+                                      }
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : base;
                     return MediaQuery(
                       data: MediaQuery.of(bctx).copyWith(
                         textScaler: TextScaler.linear(fsc.scale),
                       ),
-                      child: child ?? const SizedBox.shrink(),
+                      child: content,
                     );
                   },
                   locale: locale.locale,

@@ -7,6 +7,7 @@ import '../../core/app_version.dart';
 import '../../core/update/update_models.dart';
 import '../../core/update/update_prefs.dart';
 import '../../core/update/update_service.dart';
+import '../legal/terms_gate.dart' show kTermsPrefsKey, kTermsVersion;
 import 'update_sheet.dart';
 
 /// 启动与设置页共用的更新入口（需求 #11）：
@@ -26,6 +27,8 @@ abstract final class UpdateGate {
     if (!force && !armed) return;
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
+      // 还没同意使用规范（被规范弹窗挡着）：先不查更新，别在它底下偷偷弹更新弹层。
+      if (!force && (prefs.getInt(kTermsPrefsKey) ?? 0) < kTermsVersion) return;
       final int now = DateTime.now().millisecondsSinceEpoch;
       if (!force) {
         final int last = prefs.getInt(UpdatePrefs.lastCheck) ?? 0;
