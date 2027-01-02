@@ -55,22 +55,24 @@ jobs:
           set -uo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # build 流水线的 bump job 随时会往 main 推版本提交；sync-news 与它并行时
-          # 直接 push 会被 fetch first 拒掉（run 53222357285 就这样丢过一次 feed）。
-          # 这里改成：push 失败就 rebase 到最新 main 再推，最多 5 次。
+          if [ -z "$(git status --porcelain -- prompt_vault/assets/news/feed.json)" ]; then
+            echo "动态源无变化，跳过提交"
+            exit 0
+          fi
+          git add prompt_vault/assets/news/feed.json
+          git commit -m "chore(news): 定时同步动态源 [skip ci]"
+          # build 流水线的 bump、sync-corpus 都可能并行往 main 推提交，直接 push 会被
+          # fetch first 拒掉。commit 只做一次（循环外），push 失败就 rebase 到最新 main
+          # 再推，最多 5 次。
+          # 注意：判空 / 提交不能写进循环——upstream run 53262279839 撞过这个坑：第一次
+          # 被拒后工作树已干净，第二轮判空为真直接 exit 0，把提交丢在半路。
           for attempt in 1 2 3 4 5; do
-            if [ -z "$(git status --porcelain -- prompt_vault/assets/news/feed.json)" ]; then
-              echo "动态源无变化，跳过提交"
-              exit 0
-            fi
-            git add prompt_vault/assets/news/feed.json
-            git commit -m "chore(news): 定时同步动态源 [skip ci]" >/dev/null 2>&1 || true
             if git push; then
               echo "feed 已推送（第 ${attempt} 次尝试）"
               exit 0
             fi
-            echo "push 被拒（main 刚被 build 的 bump 推过），rebase 后重试：第 ${attempt} 次"
-            git pull --rebase origin main || true
+            echo "push 被拒（main 刚被 bump / sync-corpus 推过），rebase 后重试：第 ${attempt} 次"
+            git pull --rebase origin main || { git rebase --abort || true; }
             sleep 5
           done
           echo "::error::feed push 连续 5 次被拒，放弃本轮"

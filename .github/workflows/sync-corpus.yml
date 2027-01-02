@@ -45,21 +45,23 @@ jobs:
           set -uo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # build 流水线的 bump 随时会往 main 推版本提交；直接 push 会被拒（fetch first）。
-          # push 失败就 rebase 到最新 main 再推，最多 5 次。
+          if [ -z "$(git status --porcelain -- prompt_vault/assets/corpus)" ]; then
+            echo "语料无变化，跳过提交"
+            exit 0
+          fi
+          git add prompt_vault/assets/corpus
+          git commit -m "chore(corpus): 定时同步提示词平台语料 [skip ci]"
+          # build 流水线的 bump、sync-news 都可能并行往 main 推提交，直接 push 会被
+          # fetch first 拒掉。commit 只做一次（循环外），push 失败就 rebase 到最新 main
+          # 再推，最多 5 次。判空 / 提交不能写进循环：第一次被拒后工作树已干净，
+          # 下一轮判空为真会 exit 0 把提交丢在半路。
           for attempt in 1 2 3 4 5; do
-            if [ -z "$(git status --porcelain -- prompt_vault/assets/corpus)" ]; then
-              echo "语料无变化，跳过提交"
-              exit 0
-            fi
-            git add prompt_vault/assets/corpus
-            git commit -m "chore(corpus): 定时同步提示词平台语料 [skip ci]" >/dev/null 2>&1 || true
             if git push; then
               echo "语料已推送（第 ${attempt} 次尝试）"
               exit 0
             fi
-            echo "push 被拒（main 刚被 bump 推过），rebase 后重试：第 ${attempt} 次"
-            git pull --rebase origin main || true
+            echo "push 被拒（main 刚被 bump / sync-news 推过），rebase 后重试：第 ${attempt} 次"
+            git pull --rebase origin main || { git rebase --abort || true; }
             sleep 5
           done
           echo "::error::corpus push 连续 5 次被拒，放弃本轮"
