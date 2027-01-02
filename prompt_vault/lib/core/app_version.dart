@@ -8,7 +8,7 @@ library;
 const String kAppVersion = '1.3.0';
 
 /// build 号，与 pubspec `+N` 同源。
-const int kAppBuild = 64;
+const int kAppBuild = 65;
 
 /// `1.3.0 (build 46)`
 String get appVersionLabel => '$kAppVersion (build $kAppBuild)';
