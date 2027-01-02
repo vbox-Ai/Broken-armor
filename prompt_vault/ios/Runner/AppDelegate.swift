@@ -14,7 +14,8 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
     // v1.9.3: prompt export — hand a zip to the system "Save to Files" document picker.
-    let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PromptVaultExport")
+    // registrar(forPlugin:) returns an optional (any FlutterPluginRegistrar)? -> unwrap first.
+    guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PromptVaultExport") else { return }
     let channel = FlutterMethodChannel(
       name: "prompt_vault/export",
       binaryMessenger: registrar.messenger()
