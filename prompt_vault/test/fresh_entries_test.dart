@@ -18,16 +18,17 @@ PromptEntry _entry(String slug, {String updatedAt = '2027-01-02', String pushedA
 
 void main() {
   group('首页最近更新（按 pushedAt 分批）', () {
-    test('同一天里后推的一批成为最近更新', () {
+    test('后推的排在最近更新最前，稍早一批也留在列表里', () {
       final PromptRepository repo = PromptRepository(entries: <PromptEntry>[
         _entry('old-1', pushedAt: '2027-01-02 00:00'),
         _entry('old-2', pushedAt: '2027-01-02 00:00'),
         _entry('new-1', pushedAt: '2027-01-02 18:11'),
         _entry('new-2', pushedAt: '2027-01-02 18:11'),
+        _entry('hot-1', pushedAt: '2027-01-02 18:14'),
       ]);
       expect(
         repo.freshEntries.map((PromptEntry e) => e.slug).toList(),
-        <String>['new-1', 'new-2'],
+        <String>['hot-1', 'new-1', 'new-2', 'old-1', 'old-2'],
       );
     });
 
@@ -39,6 +40,7 @@ void main() {
       final List<PromptEntry> fresh = PromptRepository(entries: many).freshEntries;
       expect(fresh.length, 12);
       expect(fresh.first.slug, 'n0');
+      expect(fresh.last.slug, 'n11');
       expect(
         PromptRepository(entries: <PromptEntry>[
           _entry('a', pushedAt: '2027-01-02 18:11'),
@@ -53,7 +55,8 @@ void main() {
         _entry('a', updatedAt: '2027-01-01'),
         _entry('b', updatedAt: '2027-01-02'),
       ]);
-      expect(repo.freshEntries.single.slug, 'b');
+      expect(repo.freshEntries.first.slug, 'b');
+      expect(repo.freshEntries.length, 2);
     });
 
     test('仓库导入的条目归在同一个 provider 分类', () {

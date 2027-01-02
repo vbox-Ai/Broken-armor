@@ -164,13 +164,13 @@ class PromptRepository extends ChangeNotifier {
   /// 首页「最近更新」最多展示的条数。
   static const int freshLimit = 12;
 
-  /// 语料里真正「新」的那一批（v1.9.5）：按 `pushedAt`（清单记录的实际入库时间，
-  /// 精确到分钟）取最新的一批 —— 往仓库推一批提示词（人工整理稿 / 上游更新），
-  /// 它们共享同一个 pushedAt，就会成为这一批出现在首页「最近更新」里。
+  /// 首页「最近更新」：按 `pushedAt`（清单记录的实际入库 / 变更时间，精确到分钟）
+  /// 倒序取最近 [freshLimit] 条 —— 往仓库推一批提示词（人工整理稿 / 上游更新）后，
+  /// 它们带的是最新时间戳，自然排在最前；稍早推送的一批（比如刚导入的「仓库导入」）
+  /// 也仍在列表前列，不会被同一天的上游旧件挤掉。同一分钟内入库的保持语料原序。
   ///
   /// 旧清单没有 `pushedAt` 的条目退回到 `updatedAt`（日期）比较；
-  /// 全库同属一批说明没分过批次，返回空表，首页那一栏整块不渲染。
-  /// 最多 [freshLimit] 条，按语料原序。
+  /// 全库只有一个时间戳（没分过批次）或没有任何时间 → 返回空表，首页那一栏不渲染。
   List<PromptEntry> get freshEntries {
     if (_entries.isEmpty) return const <PromptEntry>[];
     String stampOf(PromptEntry e) {
@@ -179,20 +179,24 @@ class PromptRepository extends ChangeNotifier {
       return '${e.updatedAt} 00:00';
     }
 
-    String newest = stampOf(_entries.first);
+    final List<PromptEntry> stamped = <PromptEntry>[];
+    final Set<String> distinct = <String>{};
     for (final PromptEntry e in _entries) {
       final String stamp = stampOf(e);
-      if (stamp.compareTo(newest) > 0) newest = stamp;
+      if (stamp.isEmpty) continue;
+      stamped.add(e);
+      distinct.add(stamp);
     }
-    if (newest.isEmpty) return const <PromptEntry>[];
-    final List<PromptEntry> batch = _entries
-        .where((PromptEntry e) => stampOf(e) == newest)
-        .toList(growable: false);
-    // 全部条目都属于最新一批 → 没有可比对的旧条目，也就算不上「更新」。
-    if (batch.length >= _entries.length) return const <PromptEntry>[];
-    return batch.length <= freshLimit
-        ? batch
-        : batch.sublist(0, freshLimit).toList(growable: false);
+    // 全库同属一批（或没有任何时间）→ 没有可比对的旧条目，也就算不上「更新」。
+    if (distinct.length < 2) return const <PromptEntry>[];
+    final List<int> order = List<int>.generate(stamped.length, (int i) => i);
+    order.sort((int a, int b) {
+      final int c = stampOf(stamped[b]).compareTo(stampOf(stamped[a]));
+      return c != 0 ? c : a.compareTo(b);
+    });
+    return <PromptEntry>[
+      for (final int i in order.take(freshLimit)) stamped[i],
+    ];
   }
 
   PromptEntry? bySlug(String slug) {
