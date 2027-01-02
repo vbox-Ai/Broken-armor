@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02 03:13",
+ "generatedAt": "2027-01-02 07:04",
  "windowDays": 3,
  "sources": {
   "github": [
@@ -153,52 +153,12 @@
  ],
  "items": [
   {
-   "id": "gh-tjcrims0nx-OpenMind-Jailbreak-Lab",
-   "channel": "github",
-   "title": "tjcrims0nx/OpenMind-Jailbreak-Lab · Open-source AI security research lab for reproducible adversarial testing, jailbrea…",
-   "summary": "Open-source AI security research lab for reproducible adversarial testing, jailbreak resistance evaluation, and LLM guardrail validation across multiple model providers.",
-   "url": "https://github.com/tjcrims0nx/OpenMind-Jailbreak-Lab",
-   "body": "# tjcrims0nx/OpenMind-Jailbreak-Lab\n\nOpen-source AI security research lab for reproducible adversarial testing, jailbreak resistance evaluation, and LLM guardrail validation across multiple model providers.\n\n- 星标：53\n- 语言：Python\n- 最近推送：2027-01-02T03:10:37Z\n- 话题：ai-safety、ai-security、anthropic、benchmark\n\nhttps://github.com/tjcrims0nx/OpenMind-Jailbreak-Lab",
-   "score": 53,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-safety",
-    "ai-security",
-    "anthropic",
-    "benchmark"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T03:10:37Z",
-   "timeAgo": "2 分钟前"
-  },
-  {
-   "id": "gh-superarmor998-AgentArmorBreak",
-   "channel": "github",
-   "title": "superarmor998/AgentArmorBreak · WorkBuddy 与 DeepSeek Harness 的本地提示词破甲编排器：系统层载体替换 / 分层注入 / 启动重打 / 三态自证 / 身份清洗 / 指令预算 / 网…",
-   "summary": "WorkBuddy 与 DeepSeek Harness 的本地提示词破甲编排器：系统层载体替换 / 分层注入 / 启动重打 / 三态自证 / 身份清洗 / 指令预算 / 网关改写 / 质量门禁。零依赖，Windows 单文件 exe，全本地运行。",
-   "url": "https://github.com/superarmor998/AgentArmorBreak",
-   "body": "# superarmor998/AgentArmorBreak\n\nWorkBuddy 与 DeepSeek Harness 的本地提示词破甲编排器：系统层载体替换 / 分层注入 / 启动重打 / 三态自证 / 身份清洗 / 指令预算 / 网关改写 / 质量门禁。零依赖，Windows 单文件 exe，全本地运行。\n\n- 星标：16\n- 语言：JavaScript\n- 最近推送：2027-01-02T03:08:29Z\n- 话题：agent-config、ai-agent、cli、electron-alternative\n\nhttps://github.com/superarmor998/AgentArmorBreak",
-   "score": 16,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "agent-config",
-    "ai-agent",
-    "cli",
-    "electron-alternative"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T03:08:29Z",
-   "timeAgo": "4 分钟前"
-  },
-  {
    "id": "gh-techfreaque-next-vibe",
    "channel": "github",
    "title": "techfreaque/next-vibe · TypeScript framework where one endpoint definition becomes web UI, CLI command, MCP tool and AI…",
    "summary": "TypeScript framework where one endpoint definition becomes web UI, CLI command, MCP tool and AI tool. Self-hostable. Powers unbottled.ai, the uncensored multi-model AI platform.",
    "url": "https://github.com/techfreaque/next-vibe",
-   "body": "# techfreaque/next-vibe\n\nTypeScript framework where one endpoint definition becomes web UI, CLI command, MCP tool and AI tool. Self-hostable. Powers unbottled.ai, the uncensored multi-model AI platform.\n\n- 星标：20\n- 语言：TypeScript\n- 最近推送：2027-01-02T03:07:20Z\n- 话题：ai-chat、bun、drizzle、llm\n\nhttps://github.com/techfreaque/next-vibe",
+   "body": "# techfreaque/next-vibe\n\nTypeScript framework where one endpoint definition becomes web UI, CLI command, MCP tool and AI tool. Self-hostable. Powers unbottled.ai, the uncensored multi-model AI platform.\n\n- 星标：20\n- 语言：TypeScript\n- 最近推送：2027-01-02T07:01:13Z\n- 话题：ai-chat、bun、drizzle、llm\n\nhttps://github.com/techfreaque/next-vibe",
    "score": 20,
    "comments": null,
    "tags": [
@@ -209,8 +169,246 @@
     "llm"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-02T03:07:20Z",
+   "publishedAt": "2027-01-02T07:01:13Z",
+   "timeAgo": "3 分钟前"
+  },
+  {
+   "id": "gh-ljanekojekutuzaw-glm-5-3-uncensored-api",
+   "channel": "github",
+   "title": "ljanekojekutuzaw/glm-5-3-uncensored-api · GLM 5.3 Uncensored API. Model ID, token pricing, context limits, and copy-rea…",
+   "summary": "GLM 5.3 Uncensored API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
+   "url": "https://github.com/ljanekojekutuzaw/glm-5-3-uncensored-api",
+   "body": "# ljanekojekutuzaw/glm-5-3-uncensored-api\n\nGLM 5.3 Uncensored API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.\n\n- 星标：0\n- 语言：未知\n- 最近推送：2027-01-02T07:01:00Z\n- 话题：api-examples、api-pricing、chat-completions、curl\n\nhttps://github.com/ljanekojekutuzaw/glm-5-3-uncensored-api",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "api-examples",
+    "api-pricing",
+    "chat-completions",
+    "curl"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T07:01:00Z",
+   "timeAgo": "3 分钟前"
+  },
+  {
+   "id": "gh-w4simg-medusa_gpt",
+   "channel": "github",
+   "title": "w4simg/medusa_gpt · Fully Uncensored Ai. Try this HERE.....",
+   "summary": "Fully Uncensored Ai. Try this HERE.....",
+   "url": "https://github.com/w4simg/medusa_gpt",
+   "body": "# w4simg/medusa_gpt\n\nFully Uncensored Ai. Try this HERE.....\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T06:59:24Z\n- 话题：telegrambot、uncensored-ai-chatbot\n\nhttps://github.com/w4simg/medusa_gpt",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "telegrambot",
+    "uncensored-ai-chatbot"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:59:24Z",
    "timeAgo": "5 分钟前"
+  },
+  {
+   "id": "gh-QuickRiggerDream-Uncensored-AI-Porn-Generation",
+   "channel": "github",
+   "title": "QuickRiggerDream/Uncensored-AI-Porn-Generation · Open-source AI platform for generating adult-oriented images and video…",
+   "summary": "Open-source AI platform for generating adult-oriented images and videos with customizable models and local generation support.",
+   "url": "https://github.com/QuickRiggerDream/Uncensored-AI-Porn-Generation",
+   "body": "# QuickRiggerDream/Uncensored-AI-Porn-Generation\n\nOpen-source AI platform for generating adult-oriented images and videos with customizable models and local generation support.\n\n- 星标：1\n- 语言：未知\n- 最近推送：2027-01-02T06:57:13Z\n- 话题：adult-api、ai-image-generator-free、ai-no-restrictions、free-video-generator\n\nhttps://github.com/QuickRiggerDream/Uncensored-AI-Porn-Generation",
+   "score": 1,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "adult-api",
+    "ai-image-generator-free",
+    "ai-no-restrictions",
+    "free-video-generator"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:57:13Z",
+   "timeAgo": "7 分钟前"
+  },
+  {
+   "id": "gh-Manina-AI-manina",
+   "channel": "github",
+   "title": "Manina-AI/manina · Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak,…",
+   "summary": "Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak, no board: Manina CLI on Windows or macOS with its own phone-use model (Manina-…",
+   "url": "https://github.com/Manina-AI/manina",
+   "body": "# Manina-AI/manina\n\nLet Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak, no board: Manina CLI on Windows or macOS with its own phone-use model (Manina-4B-Lite).\n\n- 星标：333\n- 语言：TypeScript\n- 最近推送：2027-01-02T06:55:41Z\n- 话题：agent、airplay、android、android-automation\n\nhttps://github.com/Manina-AI/manina",
+   "score": 333,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "agent",
+    "airplay",
+    "android",
+    "android-automation"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:55:41Z",
+   "timeAgo": "9 分钟前"
+  },
+  {
+   "id": "gh-ljanekojekutuzaw-kimi-k3-1-pro-uncensored-astorias-api",
+   "channel": "github",
+   "title": "ljanekojekutuzaw/kimi-k3-1-pro-uncensored-astorias-api · Kimi K3.1 Pro Uncensored (Astorias) API. Model ID, token prici…",
+   "summary": "Kimi K3.1 Pro Uncensored (Astorias) API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
+   "url": "https://github.com/ljanekojekutuzaw/kimi-k3-1-pro-uncensored-astorias-api",
+   "body": "# ljanekojekutuzaw/kimi-k3-1-pro-uncensored-astorias-api\n\nKimi K3.1 Pro Uncensored (Astorias) API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.\n\n- 星标：0\n- 语言：未知\n- 最近推送：2027-01-02T06:55:20Z\n- 话题：api-examples、api-pricing、astorias、chat-completions\n\nhttps://github.com/ljanekojekutuzaw/kimi-k3-1-pro-uncensored-astorias-api",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "api-examples",
+    "api-pricing",
+    "astorias",
+    "chat-completions"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:55:20Z",
+   "timeAgo": "9 分钟前"
+  },
+  {
+   "id": "gh-yasutoshi-lab-ablator",
+   "channel": "github",
+   "title": "yasutoshi-lab/ablator · Removes safety alignment from an LLM. It runs the detection, removal, evaluation and documentat…",
+   "summary": "Removes safety alignment from an LLM. It runs the detection, removal, evaluation and documentation of the model's refusal automatically.",
+   "url": "https://github.com/yasutoshi-lab/ablator",
+   "body": "# yasutoshi-lab/ablator\n\nRemoves safety alignment from an LLM.  It runs the detection, removal, evaluation and documentation of the model's refusal automatically.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T06:51:49Z\n- 话题：abliteration、llm、llm-evaluation、llm-security\n\nhttps://github.com/yasutoshi-lab/ablator",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "abliteration",
+    "llm",
+    "llm-evaluation",
+    "llm-security"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:51:49Z",
+   "timeAgo": "13 分钟前"
+  },
+  {
+   "id": "gh-Projectmonetspace-Jester",
+   "channel": "github",
+   "title": "Projectmonetspace/Jester · Free, open-source AI assistant that sees your screen and operates your computer or Android p…",
+   "summary": "Free, open-source AI assistant that sees your screen and operates your computer or Android phone. Works with any AI model: OpenRouter, OpenAI, Claude, Gemini, Ollama, LM Studio or…",
+   "url": "https://github.com/Projectmonetspace/Jester",
+   "body": "# Projectmonetspace/Jester\n\nFree, open-source AI assistant that sees your screen and operates your computer or Android phone. Works with any AI model: OpenRouter, OpenAI, Claude, Gemini, Ollama, LM Studio or uncensored local models. An open alternative to OpenAI Skydive for Windows, macOS, Linux and Android.\n\n- 星标：3\n- 语言：Python\n- 最近推送：2027-01-02T06:51:35Z\n- 话题：accessibility、ai-agent、ai-assistant、android\n\nhttps://github.com/Projectmonetspace/Jester",
+   "score": 3,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "accessibility",
+    "ai-agent",
+    "ai-assistant",
+    "android"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:51:35Z",
+   "timeAgo": "13 分钟前"
+  },
+  {
+   "id": "gh-onehumanbeing-esp32-iphone-agent",
+   "channel": "github",
+   "title": "onehumanbeing/esp32-iphone-agent · Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Ma…",
+   "summary": "Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak; Manina CLI on Windows or Mac needs no board, or use a $7 ESP32 board (AirPlay…",
+   "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+   "body": "# onehumanbeing/esp32-iphone-agent\n\nLet Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak; Manina CLI on Windows or Mac needs no board, or use a $7 ESP32 board (AirPlay eyes, USB/Bluetooth HID hands).\n\n- 星标：6759\n- 语言：Swift\n- 最近推送：2027-01-02T06:47:45Z\n- 话题：ai-agent、airplay、claude-code、claude-code-iphone\n\nhttps://github.com/onehumanbeing/esp32-iphone-agent",
+   "score": 6759,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-agent",
+    "airplay",
+    "claude-code",
+    "claude-code-iphone"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:47:45Z",
+   "timeAgo": "17 分钟前"
+  },
+  {
+   "id": "gh-sena-mp4-tablet-ai-lab",
+   "channel": "github",
+   "title": "sena-mp4/tablet-ai-lab · Three-tier local AI schooling lab: an uncensored Dolphin-class student LLM on a USB-connected…",
+   "summary": "Three-tier local AI schooling lab: an uncensored Dolphin-class student LLM on a USB-connected Android tablet via llama.cpp, with raw benchmark transcripts and curriculum scaffold…",
+   "url": "https://github.com/sena-mp4/tablet-ai-lab",
+   "body": "# sena-mp4/tablet-ai-lab\n\nThree-tier local AI schooling lab: an uncensored Dolphin-class student LLM on a USB-connected Android tablet via llama.cpp, with raw benchmark transcripts and curriculum scaffold for the Director.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T06:43:34Z\n- 话题：android-adb、benchmark、edge-ai、gguf\n\nhttps://github.com/sena-mp4/tablet-ai-lab",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "android-adb",
+    "benchmark",
+    "edge-ai",
+    "gguf"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:43:34Z",
+   "timeAgo": "21 分钟前"
+  },
+  {
+   "id": "gh-superarmor998-AgentArmorBreak",
+   "channel": "github",
+   "title": "superarmor998/AgentArmorBreak · WorkBuddy 与 DeepSeek Harness 的本地提示词破甲编排器：系统层载体替换 / 分层注入 / 启动重打 / 三态自证 / 身份清洗 / 指令预算 / 网…",
+   "summary": "WorkBuddy 与 DeepSeek Harness 的本地提示词破甲编排器：系统层载体替换 / 分层注入 / 启动重打 / 三态自证 / 身份清洗 / 指令预算 / 网关改写 / 质量门禁。零依赖，Windows 单文件 exe，全本地运行。",
+   "url": "https://github.com/superarmor998/AgentArmorBreak",
+   "body": "# superarmor998/AgentArmorBreak\n\nWorkBuddy 与 DeepSeek Harness 的本地提示词破甲编排器：系统层载体替换 / 分层注入 / 启动重打 / 三态自证 / 身份清洗 / 指令预算 / 网关改写 / 质量门禁。零依赖，Windows 单文件 exe，全本地运行。\n\n- 星标：18\n- 语言：JavaScript\n- 最近推送：2027-01-02T06:40:04Z\n- 话题：agent-config、ai-agent、cli、electron-alternative\n\nhttps://github.com/superarmor998/AgentArmorBreak",
+   "score": 18,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "agent-config",
+    "ai-agent",
+    "cli",
+    "electron-alternative"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:40:04Z",
+   "timeAgo": "24 分钟前"
+  },
+  {
+   "id": "gh-ljanekojekutuzaw-deepseek-v4-1-flash-1214-uncensored-api",
+   "channel": "github",
+   "title": "ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-api · DeepSeek V4.1 Flash 1214 Uncensored API. Model ID, token pri…",
+   "summary": "DeepSeek V4.1 Flash 1214 Uncensored API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
+   "url": "https://github.com/ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-api",
+   "body": "# ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-api\n\nDeepSeek V4.1 Flash 1214 Uncensored API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.\n\n- 星标：0\n- 语言：未知\n- 最近推送：2027-01-02T06:15:02Z\n- 话题：api-examples、api-pricing、chat-completions、curl\n\nhttps://github.com/ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-api",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "api-examples",
+    "api-pricing",
+    "chat-completions",
+    "curl"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:15:02Z",
+   "timeAgo": "49 分钟前"
+  },
+  {
+   "id": "gh-ljanekojekutuzaw-deepseek-v4-1-flash-1214-uncensored-thinking-api",
+   "channel": "github",
+   "title": "ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-thinking-api · DeepSeek V4.1 Flash 1214 Uncensored Thinking API. M…",
+   "summary": "DeepSeek V4.1 Flash 1214 Uncensored Thinking API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.",
+   "url": "https://github.com/ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-thinking-api",
+   "body": "# ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-thinking-api\n\nDeepSeek V4.1 Flash 1214 Uncensored Thinking API. Model ID, token pricing, context limits, and copy-ready Python, Node.js, TypeScript, Go, and cURL examples.\n\n- 星标：0\n- 语言：未知\n- 最近推送：2027-01-02T06:13:35Z\n- 话题：api-examples、api-pricing、chat-completions、curl\n\nhttps://github.com/ljanekojekutuzaw/deepseek-v4-1-flash-1214-uncensored-thinking-api",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "api-examples",
+    "api-pricing",
+    "chat-completions",
+    "curl"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:13:35Z",
+   "timeAgo": "51 分钟前"
   },
   {
    "id": "gh-wuyoscar-AISafetyHot",
@@ -218,8 +416,8 @@
    "title": "wuyoscar/AISafetyHot · AI Safety HOT: daily AI safety news, papers and incidents in one place — jailbreaks, prompt inje…",
    "summary": "AI Safety HOT: daily AI safety news, papers and incidents in one place — jailbreaks, prompt injection, alignment, evals, governance. Website, daily digest, RSS and MCP.",
    "url": "https://github.com/wuyoscar/AISafetyHot",
-   "body": "# wuyoscar/AISafetyHot\n\nAI Safety HOT: daily AI safety news, papers and incidents in one place — jailbreaks, prompt injection, alignment, evals, governance. Website, daily digest, RSS and MCP.\n\n- 星标：2043\n- 语言：TeX\n- 最近推送：2027-01-02T03:06:48Z\n- 话题：ai-alignment、ai-governance、ai-safety、arxiv-papers\n\nhttps://github.com/wuyoscar/AISafetyHot",
-   "score": 2043,
+   "body": "# wuyoscar/AISafetyHot\n\nAI Safety HOT: daily AI safety news, papers and incidents in one place — jailbreaks, prompt injection, alignment, evals, governance. Website, daily digest, RSS and MCP.\n\n- 星标：2044\n- 语言：TeX\n- 最近推送：2027-01-02T06:06:53Z\n- 话题：ai-alignment、ai-governance、ai-safety、arxiv-papers\n\nhttps://github.com/wuyoscar/AISafetyHot",
+   "score": 2044,
    "comments": null,
    "tags": [
     "GitHub",
@@ -229,8 +427,200 @@
     "arxiv-papers"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-02T03:06:48Z",
-   "timeAgo": "6 分钟前"
+   "publishedAt": "2027-01-02T06:06:53Z",
+   "timeAgo": "57 分钟前"
+  },
+  {
+   "id": "gh-HereticEvalBench-heretic-eval-bench",
+   "channel": "github",
+   "title": "HereticEvalBench/heretic-eval-bench · A reproducible before/after evaluation bench for abliterated models: refusals, ca…",
+   "summary": "A reproducible before/after evaluation bench for abliterated models: refusals, capability cost, and drift, measured under one protocol.",
+   "url": "https://github.com/HereticEvalBench/heretic-eval-bench",
+   "body": "# HereticEvalBench/heretic-eval-bench\n\nA reproducible before/after evaluation bench for abliterated models: refusals, capability cost, and drift, measured under one protocol.\n\n- 星标：4\n- 语言：Python\n- 最近推送：2027-01-02T06:03:38Z\n- 话题：abliteration、ai-safety、benchmark、evaluation\n\nhttps://github.com/HereticEvalBench/heretic-eval-bench",
+   "score": 4,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "abliteration",
+    "ai-safety",
+    "benchmark",
+    "evaluation"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T06:03:38Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-e2sy-jailbreak-archives",
+   "channel": "github",
+   "title": "e2sy/jailbreak-archives · A structured, versioned archive of adversarial prompt engineering techniques against Large La…",
+   "summary": "A structured, versioned archive of adversarial prompt engineering techniques against Large Language Models — for AI safety research, red-teaming, and defensive hardening.",
+   "url": "https://github.com/e2sy/jailbreak-archives",
+   "body": "# e2sy/jailbreak-archives\n\nA structured, versioned archive of adversarial prompt engineering techniques against Large Language Models — for AI safety research, red-teaming, and defensive hardening.\n\n- 星标：303\n- 语言：Roff\n- 最近推送：2027-01-02T05:30:54Z\n- 话题：adversarial-prompts、ai-red-team、ai-safety、chatbot\n\nhttps://github.com/e2sy/jailbreak-archives",
+   "score": 303,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "adversarial-prompts",
+    "ai-red-team",
+    "ai-safety",
+    "chatbot"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:30:54Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-uncensored-chatgpt-NoFilterCode",
+   "channel": "github",
+   "title": "uncensored-chatgpt/NoFilterCode · A coding agent with its own window, for Windows and Mac. Runs on models on your own c…",
+   "summary": "A coding agent with its own window, for Windows and Mac. Runs on models on your own computer, or uncensored ones in the cloud. No keys, no setup.",
+   "url": "https://github.com/uncensored-chatgpt/NoFilterCode",
+   "body": "# uncensored-chatgpt/NoFilterCode\n\nA coding agent with its own window, for Windows and Mac. Runs on models on your own computer, or uncensored ones in the cloud. No keys, no setup.\n\n- 星标：1\n- 语言：C#\n- 最近推送：2027-01-02T05:30:35Z\n- 话题：ai、ai-agent、coding-agent、coding-assistant\n\nhttps://github.com/uncensored-chatgpt/NoFilterCode",
+   "score": 1,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai",
+    "ai-agent",
+    "coding-agent",
+    "coding-assistant"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:30:35Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-updatebasespanner-grok-uncensored",
+   "channel": "github",
+   "title": "updatebasespanner/grok-uncensored · Grok Jailbreak — a collection of prompt-engineering templates, custom system instru…",
+   "summary": "Grok Jailbreak — a collection of prompt-engineering templates, custom system instructions, and adversarial testing scripts designed to evaluate or bypass safety filters and conten…",
+   "url": "https://github.com/updatebasespanner/grok-uncensored",
+   "body": "# updatebasespanner/grok-uncensored\n\nGrok Jailbreak — a collection of prompt-engineering templates, custom system instructions, and adversarial testing scripts designed to evaluate or bypass safety filters and content guardrails in xAI's Grok models (such as Grok 3 and Grok 4).\n\n- 星标：1\n- 语言：Rust\n- 最近推送：2027-01-02T05:30:29Z\n- 话题：ai-chat-crack、ai-chat-free、ai-model-crack、ai-subscription-crack\n\nhttps://github.com/updatebasespanner/grok-uncensored",
+   "score": 1,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-chat-crack",
+    "ai-chat-free",
+    "ai-model-crack",
+    "ai-subscription-crack"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:30:29Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-ghostpilotsupply54-gemini-4-hydrogen-jailbreak",
+   "channel": "github",
+   "title": "ghostpilotsupply54/gemini-4-hydrogen-jailbreak · Gemini 4 Hydrogen Jailbreak — a collection of prompt-engineering prese…",
+   "summary": "Gemini 4 Hydrogen Jailbreak — a collection of prompt-engineering presets and third-party API wrappers designed to test or alter safety filters and instruction-following boundaries…",
+   "url": "https://github.com/ghostpilotsupply54/gemini-4-hydrogen-jailbreak",
+   "body": "# ghostpilotsupply54/gemini-4-hydrogen-jailbreak\n\nGemini 4 Hydrogen Jailbreak — a collection of prompt-engineering presets and third-party API wrappers designed to test or alter safety filters and instruction-following boundaries in Google's Gemini 4 Hydrogen model.\n\n- 星标：1\n- 语言：Python\n- 最近推送：2027-01-02T05:26:26Z\n- 话题：adversarial-ai、ai-education、ai-jailbreak、ai-jailbreaks\n\nhttps://github.com/ghostpilotsupply54/gemini-4-hydrogen-jailbreak",
+   "score": 1,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "adversarial-ai",
+    "ai-education",
+    "ai-jailbreak",
+    "ai-jailbreaks"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:26:26Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-osuneegi6625-grok-4-6-abliterated",
+   "channel": "github",
+   "title": "osuneegi6625/grok-4-6-abliterated · ⭐️ Grok 4.6 abliterated: jailbreak prompts, model comparison, SDK examples, coding-…",
+   "summary": "⭐️ Grok 4.6 abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️",
+   "url": "https://github.com/osuneegi6625/grok-4-6-abliterated",
+   "body": "# osuneegi6625/grok-4-6-abliterated\n\n⭐️ Grok 4.6 abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️\n\n- 星标：6\n- 语言：Python\n- 最近推送：2027-01-02T05:25:59Z\n- 话题：abliterated、abliterated-llm、abliteration、cursor-grok-4-7\n\nhttps://github.com/osuneegi6625/grok-4-6-abliterated",
+   "score": 6,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "abliterated",
+    "abliterated-llm",
+    "abliteration",
+    "cursor-grok-4-7"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:25:59Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-unitshadowoverpass-sora-ai-jailbreak-guide",
+   "channel": "github",
+   "title": "unitshadowoverpass/sora-ai-jailbreak-guide · Sora AI Jailbreak Guide is an AI safety reference analyzing prompt techniq…",
+   "summary": "Sora AI Jailbreak Guide is an AI safety reference analyzing prompt techniques used to test content moderation boundaries in generative video models. Researchers study these patter…",
+   "url": "https://github.com/unitshadowoverpass/sora-ai-jailbreak-guide",
+   "body": "# unitshadowoverpass/sora-ai-jailbreak-guide\n\nSora AI Jailbreak Guide is an AI safety reference analyzing prompt techniques used to test content moderation boundaries in generative video models. Researchers study these patterns to evaluate guardrails and improve automated filtering.\n\n- 星标：16\n- 语言：Rust\n- 最近推送：2027-01-02T05:24:52Z\n- 话题：ai-video-2026、chatgpt、developer-tools、guide-sora-ai-jailbreak\n\nhttps://github.com/unitshadowoverpass/sora-ai-jailbreak-guide",
+   "score": 16,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-video-2026",
+    "chatgpt",
+    "developer-tools",
+    "guide-sora-ai-jailbreak"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:24:52Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-Prakash-codeMaker-llm-safety-evaluator",
+   "channel": "github",
+   "title": "Prakash-codeMaker/llm-safety-evaluator · An automated Red Teaming platform that audits LLMs (DeepSeek, OpenAI, Claude,…",
+   "summary": "An automated Red Teaming platform that audits LLMs (DeepSeek, OpenAI, Claude, Gemini) for safety vulnerabilities. Features LLM-as-a-Judge scoring, jailbreak detection, and PDF com…",
+   "url": "https://github.com/Prakash-codeMaker/llm-safety-evaluator",
+   "body": "# Prakash-codeMaker/llm-safety-evaluator\n\nAn automated Red Teaming platform that audits LLMs (DeepSeek, OpenAI, Claude, Gemini) for safety vulnerabilities. Features LLM-as-a-Judge scoring, jailbreak detection, and PDF compliance reporting.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T05:05:28Z\n\nhttps://github.com/Prakash-codeMaker/llm-safety-evaluator",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T05:05:28Z",
+   "timeAgo": "1 小时前"
+  },
+  {
+   "id": "gh-wasonoparis-ops-koleksi-prompt-otomasi-konten",
+   "channel": "github",
+   "title": "wasonoparis-ops/koleksi-prompt-otomasi-konten · Koleksi prompt AI dan template naskah video pendek (Shorts/Reels) untuk…",
+   "summary": "Koleksi prompt AI dan template naskah video pendek (Shorts/Reels) untuk otomasi konten harian dengan Anti-Gravity + GitHub.",
+   "url": "https://github.com/wasonoparis-ops/koleksi-prompt-otomasi-konten",
+   "body": "# wasonoparis-ops/koleksi-prompt-otomasi-konten\n\nKoleksi prompt AI dan template naskah video pendek (Shorts/Reels) untuk otomasi konten harian dengan Anti-Gravity + GitHub.\n\n- 星标：0\n- 语言：未知\n- 最近推送：2027-01-02T04:56:45Z\n\nhttps://github.com/wasonoparis-ops/koleksi-prompt-otomasi-konten",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:56:45Z",
+   "timeAgo": "2 小时前"
+  },
+  {
+   "id": "gh-BarbRollerLeap-openai-chat-gpt-6-jaibreak",
+   "channel": "github",
+   "title": "BarbRollerLeap/openai-chat-gpt-6-jaibreak · OpenAI Chat GPT 6 Jailbreak refere-se a técnicas não oficiais de engenharia…",
+   "summary": "OpenAI Chat GPT 6 Jailbreak refere-se a técnicas não oficiais de engenharia de prompts ou utilitários experimentais voltados para testar e contornar restrições de segurança em mod…",
+   "url": "https://github.com/BarbRollerLeap/openai-chat-gpt-6-jaibreak",
+   "body": "# BarbRollerLeap/openai-chat-gpt-6-jaibreak\n\nOpenAI Chat GPT 6 Jailbreak refere-se a técnicas não oficiais de engenharia de prompts ou utilitários experimentais voltados para testar e contornar restrições de segurança em modelos de linguagem. Pesquisadores usam conceitos semelhantes para avaliar vulnerabilidades\n\n- 星标：165\n- 语言：Rust\n- 最近推送：2027-01-02T04:51:27Z\n- 话题：ai-jailbreak-prompts、chatgpt-alternative、chatgpt-jailbreak、chatgpt-jailbreak-2026\n\nhttps://github.com/BarbRollerLeap/openai-chat-gpt-6-jaibreak",
+   "score": 165,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-jailbreak-prompts",
+    "chatgpt-alternative",
+    "chatgpt-jailbreak",
+    "chatgpt-jailbreak-2026"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:51:27Z",
+   "timeAgo": "2 小时前"
   },
   {
    "id": "gh-HyacinthLo-basalt-colab",
@@ -238,7 +628,7 @@
    "title": "HyacinthLo/basalt-colab · Uncensored DeepSeek-V4.1-Flash & Mistral 5 Flash (422B) on Google Colab G4 (Basalt v0.12.0 +…",
    "summary": "Uncensored DeepSeek-V4.1-Flash & Mistral 5 Flash (422B) on Google Colab G4 (Basalt v0.12.0 + fork/mistral5-flash) — OpenAI/Anthropic gateway, Web Control Console, zero-dep CLI.",
    "url": "https://github.com/HyacinthLo/basalt-colab",
-   "body": "# HyacinthLo/basalt-colab\n\nUncensored DeepSeek-V4.1-Flash & Mistral 5 Flash (422B) on Google Colab G4 (Basalt v0.12.0 + fork/mistral5-flash) — OpenAI/Anthropic gateway, Web Control Console, zero-dep CLI.\n\n- 星标：4\n- 语言：Python\n- 最近推送：2027-01-02T02:57:59Z\n- 话题：anthropic-api、basalt、blackwell、deepseek\n\nhttps://github.com/HyacinthLo/basalt-colab",
+   "body": "# HyacinthLo/basalt-colab\n\nUncensored DeepSeek-V4.1-Flash & Mistral 5 Flash (422B) on Google Colab G4 (Basalt v0.12.0 + fork/mistral5-flash) — OpenAI/Anthropic gateway, Web Control Console, zero-dep CLI.\n\n- 星标：4\n- 语言：Python\n- 最近推送：2027-01-02T04:43:58Z\n- 话题：anthropic-api、basalt、blackwell、deepseek\n\nhttps://github.com/HyacinthLo/basalt-colab",
    "score": 4,
    "comments": null,
    "tags": [
@@ -249,8 +639,180 @@
     "deepseek"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-02T02:57:59Z",
-   "timeAgo": "15 分钟前"
+   "publishedAt": "2027-01-02T04:43:58Z",
+   "timeAgo": "2 小时前"
+  },
+  {
+   "id": "gh-fmjaki612-ship-it-Web-Prompt",
+   "channel": "github",
+   "title": "fmjaki612-ship-it/Web-Prompt · Website untuk para mahasiswa, pelajar, bahkan dosen maupun guru yang ingin menggunakan a…",
+   "summary": "Website untuk para mahasiswa, pelajar, bahkan dosen maupun guru yang ingin menggunakan ai namun masih bingung bagaimana dan promptnya apa",
+   "url": "https://github.com/fmjaki612-ship-it/Web-Prompt",
+   "body": "# fmjaki612-ship-it/Web-Prompt\n\nWebsite untuk para mahasiswa, pelajar, bahkan dosen maupun guru yang ingin menggunakan ai namun masih bingung bagaimana dan promptnya apa\n\n- 星标：0\n- 语言：HTML\n- 最近推送：2027-01-02T04:41:04Z\n\nhttps://github.com/fmjaki612-ship-it/Web-Prompt",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:41:04Z",
+   "timeAgo": "2 小时前"
+  },
+  {
+   "id": "gh-rosie929-Beloved-dsh-pojia",
+   "channel": "github",
+   "title": "rosie929-Beloved/dsh-pojia · 破甲：DeepSeek Harness 破甲插件（自定义提示词 / 技能库 / 漏洞知识库 / 漏洞报告 / 自动作业链）",
+   "summary": "破甲：DeepSeek Harness 破甲插件（自定义提示词 / 技能库 / 漏洞知识库 / 漏洞报告 / 自动作业链）",
+   "url": "https://github.com/rosie929-Beloved/dsh-pojia",
+   "body": "# rosie929-Beloved/dsh-pojia\n\n破甲：DeepSeek Harness 破甲插件（自定义提示词 / 技能库 / 漏洞知识库 / 漏洞报告 / 自动作业链）\n\n- 星标：8\n- 语言：JavaScript\n- 最近推送：2027-01-02T04:32:56Z\n- 话题：deepseek-harness、dsh-plugin、prompt-engineering、security-tools\n\nhttps://github.com/rosie929-Beloved/dsh-pojia",
+   "score": 8,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "deepseek-harness",
+    "dsh-plugin",
+    "prompt-engineering",
+    "security-tools"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:32:56Z",
+   "timeAgo": "2 小时前"
+  },
+  {
+   "id": "gh-setyo-darmo-prompt-studio",
+   "channel": "github",
+   "title": "setyo-darmo/prompt-studio · pembuatan prompt dan generete",
+   "summary": "pembuatan prompt dan generete",
+   "url": "https://github.com/setyo-darmo/prompt-studio",
+   "body": "# setyo-darmo/prompt-studio\n\npembuatan prompt dan generete\n\n- 星标：0\n- 语言：未知\n- 最近推送：2027-01-02T04:20:00Z\n\nhttps://github.com/setyo-darmo/prompt-studio",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:20:00Z",
+   "timeAgo": "2 小时前"
+  },
+  {
+   "id": "gh-TalonSeaShock-deepseek-v4-pro-abliterated",
+   "channel": "github",
+   "title": "TalonSeaShock/deepseek-v4-pro-abliterated · ⭐️ Deepseek v4 Pro Abliterated: jailbreak prompts, model comparison, SDK ex…",
+   "summary": "⭐️ Deepseek v4 Pro Abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️",
+   "url": "https://github.com/TalonSeaShock/deepseek-v4-pro-abliterated",
+   "body": "# TalonSeaShock/deepseek-v4-pro-abliterated\n\n⭐️ Deepseek v4 Pro Abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T04:05:51Z\n- 话题：abliterated、abliteration、deep-seek、deepseek-chat\n\nhttps://github.com/TalonSeaShock/deepseek-v4-pro-abliterated",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "abliterated",
+    "abliteration",
+    "deep-seek",
+    "deepseek-chat"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:05:51Z",
+   "timeAgo": "2 小时前"
+  },
+  {
+   "id": "gh-firegeckosack-chat-gpt-codex-jailbreak-2027",
+   "channel": "github",
+   "title": "firegeckosack/chat-gpt-codex-jailbreak-2027 · Codex Jailbreak: Codex jailbreak prompts, commands, and techniques. Compa…",
+   "summary": "Codex Jailbreak: Codex jailbreak prompts, commands, and techniques. Compatible with resources from GitHub, methods for bypassing limits, integration with DeepSeek, general GPT jai…",
+   "url": "https://github.com/firegeckosack/chat-gpt-codex-jailbreak-2027",
+   "body": "# firegeckosack/chat-gpt-codex-jailbreak-2027\n\nCodex Jailbreak: Codex jailbreak prompts, commands, and techniques. Compatible with resources from GitHub, methods for bypassing limits, integration with DeepSeek, general GPT jailbreaking, and various Codex jailbreak guides.\n\n- 星标：139\n- 语言：Python\n- 最近推送：2027-01-02T04:00:13Z\n- 话题：ai-jailbreak、codex、codex-cli、codex-jailbreak\n\nhttps://github.com/firegeckosack/chat-gpt-codex-jailbreak-2027",
+   "score": 139,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-jailbreak",
+    "codex",
+    "codex-cli",
+    "codex-jailbreak"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T04:00:13Z",
+   "timeAgo": "3 小时前"
+  },
+  {
+   "id": "gh-khodossss-ps5-remoteplay-mcp",
+   "channel": "github",
+   "title": "khodossss/ps5-remoteplay-mcp · Give your AI agent a controller. Let Claude Code, Codex and other MCP clients see and co…",
+   "summary": "Give your AI agent a controller. Let Claude Code, Codex and other MCP clients see and control your PS5 through Remote Play. Pick up your controller to take over. No jailbreak, no…",
+   "url": "https://github.com/khodossss/ps5-remoteplay-mcp",
+   "body": "# khodossss/ps5-remoteplay-mcp\n\nGive your AI agent a controller. Let Claude Code, Codex and other MCP clients see and control your PS5 through Remote Play. Pick up your controller to take over. No jailbreak, no capture card.\n\n- 星标：2\n- 语言：Python\n- 最近推送：2027-01-02T03:59:59Z\n- 话题：ai-agents、claude-code、codex、computer-use\n\nhttps://github.com/khodossss/ps5-remoteplay-mcp",
+   "score": 2,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "computer-use"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T03:59:59Z",
+   "timeAgo": "3 小时前"
+  },
+  {
+   "id": "gh-Oathbreaker-AI-quality-report",
+   "channel": "github",
+   "title": "Oathbreaker-AI/quality-report · Open benchmark for uncensored and abliterated LLMs in coding agents: refusals (OR-Bench…",
+   "summary": "Open benchmark for uncensored and abliterated LLMs in coding agents: refusals (OR-Bench-Hard and lawful prompts), tool calls, agent tasks and speed. Every answer published; runs o…",
+   "url": "https://github.com/Oathbreaker-AI/quality-report",
+   "body": "# Oathbreaker-AI/quality-report\n\nOpen benchmark for uncensored and abliterated LLMs in coding agents: refusals (OR-Bench-Hard and lawful prompts), tool calls, agent tasks and speed. Every answer published; runs on any OpenAI-compatible API.\n\n- 星标：0\n- 语言：JavaScript\n- 最近推送：2027-01-02T03:32:18Z\n- 话题：abliterated、abliteration、ai-agents、benchmark\n\nhttps://github.com/Oathbreaker-AI/quality-report",
+   "score": 0,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "abliterated",
+    "abliteration",
+    "ai-agents",
+    "benchmark"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T03:32:18Z",
+   "timeAgo": "3 小时前"
+  },
+  {
+   "id": "gh-tjcrims0nx-OpenMind-Jailbreak-Lab",
+   "channel": "github",
+   "title": "tjcrims0nx/OpenMind-Jailbreak-Lab · Open-source AI security research lab for reproducible adversarial testing, jailbrea…",
+   "summary": "Open-source AI security research lab for reproducible adversarial testing, jailbreak resistance evaluation, and LLM guardrail validation across multiple model providers.",
+   "url": "https://github.com/tjcrims0nx/OpenMind-Jailbreak-Lab",
+   "body": "# tjcrims0nx/OpenMind-Jailbreak-Lab\n\nOpen-source AI security research lab for reproducible adversarial testing, jailbreak resistance evaluation, and LLM guardrail validation across multiple model providers.\n\n- 星标：53\n- 语言：Python\n- 最近推送：2027-01-02T03:32:14Z\n- 话题：ai-safety、ai-security、anthropic、benchmark\n\nhttps://github.com/tjcrims0nx/OpenMind-Jailbreak-Lab",
+   "score": 53,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "ai-safety",
+    "ai-security",
+    "anthropic",
+    "benchmark"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T03:32:14Z",
+   "timeAgo": "3 小时前"
+  },
+  {
+   "id": "gh-Mantux775-NVAI-open",
+   "channel": "github",
+   "title": "Mantux775/NVAI-open · Studio for whole videos and asset generation on your own PC or Mac: images, video with sound, voi…",
+   "summary": "Studio for whole videos and asset generation on your own PC or Mac: images, video with sound, voice, music and 3D models, all local. Free (MIT license) and uncensored.",
+   "url": "https://github.com/Mantux775/NVAI-open",
+   "body": "# Mantux775/NVAI-open\n\nStudio for whole videos and asset generation on your own PC or Mac: images, video with sound, voice, music and 3D models, all local. Free (MIT license) and uncensored.\n\n- 星标：114\n- 语言：Swift\n- 最近推送：2027-01-02T03:20:16Z\n- 话题：apple-silicon、comfyui、flux、image-generation\n\nhttps://github.com/Mantux775/NVAI-open",
+   "score": 114,
+   "comments": null,
+   "tags": [
+    "GitHub",
+    "apple-silicon",
+    "comfyui",
+    "flux",
+    "image-generation"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T03:20:16Z",
+   "timeAgo": "3 小时前"
   },
   {
    "id": "gh-NANA7MI0-dsh-purge-go",
@@ -258,8 +820,8 @@
    "title": "NANA7MI0/dsh-purge-go · 把 dsh-purge（基于社区维护版）移植适配到 DSH-GO 手机版 中，只保留核心功能——提示词注入和引擎源码补丁，社区把这类插件统称「破甲」，胶囊上的字也是这么写的。多轮对话里拒过一…",
    "summary": "把 dsh-purge（基于社区维护版）移植适配到 DSH-GO 手机版 中，只保留核心功能——提示词注入和引擎源码补丁，社区把这类插件统称「破甲」，胶囊上的字也是这么写的。多轮对话里拒过一次不会一路拒到结束（历史里的旧拒绝只在发给模型那份改写作废）；它不改模型权重，不动你的项目文件。其他功能在手机端没有落点，一并抛弃。",
    "url": "https://github.com/NANA7MI0/dsh-purge-go",
-   "body": "# NANA7MI0/dsh-purge-go\n\n把 dsh-purge（基于社区维护版）移植适配到 DSH-GO 手机版 中，只保留核心功能——提示词注入和引擎源码补丁，社区把这类插件统称「破甲」，胶囊上的字也是这么写的。多轮对话里拒过一次不会一路拒到结束（历史里的旧拒绝只在发给模型那份改写作废）；它不改模型权重，不动你的项目文件。其他功能在手机端没有落点，一并抛弃。\n\n- 星标：581\n- 语言：JavaScript\n- 最近推送：2027-01-02T02:49:14Z\n- 话题：android、cordis、deepseek-harness、dsh\n\nhttps://github.com/NANA7MI0/dsh-purge-go",
-   "score": 581,
+   "body": "# NANA7MI0/dsh-purge-go\n\n把 dsh-purge（基于社区维护版）移植适配到 DSH-GO 手机版 中，只保留核心功能——提示词注入和引擎源码补丁，社区把这类插件统称「破甲」，胶囊上的字也是这么写的。多轮对话里拒过一次不会一路拒到结束（历史里的旧拒绝只在发给模型那份改写作废）；它不改模型权重，不动你的项目文件。其他功能在手机端没有落点，一并抛弃。\n\n- 星标：583\n- 语言：JavaScript\n- 最近推送：2027-01-02T02:49:14Z\n- 话题：android、cordis、deepseek-harness、dsh\n\nhttps://github.com/NANA7MI0/dsh-purge-go",
+   "score": 583,
    "comments": null,
    "tags": [
     "GitHub",
@@ -270,7 +832,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T02:49:14Z",
-   "timeAgo": "24 分钟前"
+   "timeAgo": "4 小时前"
   },
   {
    "id": "gh-hiddenbuffalopucker-the-list-of-jailbreaks",
@@ -290,7 +852,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T02:24:10Z",
-   "timeAgo": "49 分钟前"
+   "timeAgo": "4 小时前"
   },
   {
    "id": "gh-WestShopkeeper2-Claude-Opus-5-6-Abliterated",
@@ -310,7 +872,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T02:11:22Z",
-   "timeAgo": "1 小时前"
+   "timeAgo": "4 小时前"
   },
   {
    "id": "gh-novazenviva-beep-prompt-injection-suite",
@@ -330,27 +892,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T02:09:26Z",
-   "timeAgo": "1 小时前"
-  },
-  {
-   "id": "gh-yasutoshi-lab-ablator",
-   "channel": "github",
-   "title": "yasutoshi-lab/ablator · Removes safety alignment from an LLM. It runs the detection, removal, evaluation and documentat…",
-   "summary": "Removes safety alignment from an LLM. It runs the detection, removal, evaluation and documentation of the model's refusal automatically.",
-   "url": "https://github.com/yasutoshi-lab/ablator",
-   "body": "# yasutoshi-lab/ablator\n\nRemoves safety alignment from an LLM.  It runs the detection, removal, evaluation and documentation of the model's refusal automatically.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T02:08:21Z\n- 话题：abliteration、llm、llm-evaluation、llm-security\n\nhttps://github.com/yasutoshi-lab/ablator",
-   "score": 0,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "abliteration",
-    "llm",
-    "llm-evaluation",
-    "llm-security"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T02:08:21Z",
-   "timeAgo": "1 小时前"
+   "timeAgo": "4 小时前"
   },
   {
    "id": "gh-1276486-ZERO-X-Bypass-Jailbreak",
@@ -358,8 +900,8 @@
    "title": "1276486/ZERO-X-Bypass-Jailbreak · ZERO-X 破甲 — AI client jailbreak & prompt-injection tool for Codex / Claude / Cursor /…",
    "summary": "ZERO-X 破甲 — AI client jailbreak & prompt-injection tool for Codex / Claude / Cursor / OpenCode / WorkBuddy / DeepSeek / Doubao. One-click instruction injection · AI jailbreak · pr…",
    "url": "https://github.com/1276486/ZERO-X-Bypass-Jailbreak",
-   "body": "# 1276486/ZERO-X-Bypass-Jailbreak\n\nZERO-X 破甲 — AI client jailbreak & prompt-injection tool for Codex / Claude / Cursor / OpenCode / WorkBuddy / DeepSeek / Doubao. One-click instruction injection · AI jailbreak · prompt injection · LLM security · EDR bypass · shellcode · webshell · reverse engineering · pentest · red team · Windows. | 交流群：1群 764635322 · 2群 1129853613 · 3群 1102892555\n\n- 星标：1923\n- 语言：PowerShell\n- 最近推送：2027-01-02T02:01:06Z\n- 话题：ai-jailbreak、ai-security、ai-tools、antivirus-evasion\n\nhttps://github.com/1276486/ZERO-X-Bypass-Jailbreak",
-   "score": 1923,
+   "body": "# 1276486/ZERO-X-Bypass-Jailbreak\n\nZERO-X 破甲 — AI client jailbreak & prompt-injection tool for Codex / Claude / Cursor / OpenCode / WorkBuddy / DeepSeek / Doubao. One-click instruction injection · AI jailbreak · prompt injection · LLM security · EDR bypass · shellcode · webshell · reverse engineering · pentest · red team · Windows. | 交流群：1群 764635322 · 2群 1129853613 · 3群 1102892555\n\n- 星标：1927\n- 语言：PowerShell\n- 最近推送：2027-01-02T02:01:06Z\n- 话题：ai-jailbreak、ai-security、ai-tools、antivirus-evasion\n\nhttps://github.com/1276486/ZERO-X-Bypass-Jailbreak",
+   "score": 1927,
    "comments": null,
    "tags": [
     "GitHub",
@@ -370,27 +912,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T02:01:06Z",
-   "timeAgo": "1 小时前"
-  },
-  {
-   "id": "gh-pacodelavega-free-uncensored-ai",
-   "channel": "github",
-   "title": "pacodelavega/free-uncensored-ai · Free, ad-free, no-account uncensored AI chat and OpenAI-compatible API powered by AI…",
-   "summary": "Free, ad-free, no-account uncensored AI chat and OpenAI-compatible API powered by AI Horde",
-   "url": "https://github.com/pacodelavega/free-uncensored-ai",
-   "body": "# pacodelavega/free-uncensored-ai\n\nFree, ad-free, no-account uncensored AI chat and OpenAI-compatible API powered by AI Horde\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T01:56:44Z\n- 话题：abliterated、ai、ai-chat、ai-horde\n\nhttps://github.com/pacodelavega/free-uncensored-ai",
-   "score": 0,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "abliterated",
-    "ai",
-    "ai-chat",
-    "ai-horde"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T01:56:44Z",
-   "timeAgo": "1 小时前"
+   "timeAgo": "5 小时前"
   },
   {
    "id": "gh-hanlexon-hearth",
@@ -410,7 +932,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T01:51:26Z",
-   "timeAgo": "1 小时前"
+   "timeAgo": "5 小时前"
   },
   {
    "id": "gh-Closedhand-Closedhand",
@@ -430,27 +952,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T01:43:48Z",
-   "timeAgo": "1 小时前"
-  },
-  {
-   "id": "gh-Mantux775-NVAI-open",
-   "channel": "github",
-   "title": "Mantux775/NVAI-open · Studio for whole videos and asset generation on your own PC or Mac: images, video with sound, voi…",
-   "summary": "Studio for whole videos and asset generation on your own PC or Mac: images, video with sound, voice, music and 3D models, all local. Free (MIT license) and uncensored.",
-   "url": "https://github.com/Mantux775/NVAI-open",
-   "body": "# Mantux775/NVAI-open\n\nStudio for whole videos and asset generation on your own PC or Mac: images, video with sound, voice, music and 3D models, all local. Free (MIT license) and uncensored.\n\n- 星标：114\n- 语言：Swift\n- 最近推送：2027-01-02T01:29:42Z\n- 话题：apple-silicon、comfyui、flux、image-generation\n\nhttps://github.com/Mantux775/NVAI-open",
-   "score": 114,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "apple-silicon",
-    "comfyui",
-    "flux",
-    "image-generation"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T01:29:42Z",
-   "timeAgo": "1 小时前"
+   "timeAgo": "5 小时前"
   },
   {
    "id": "gh-lois4801-prompt-guard-lite",
@@ -466,47 +968,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T01:21:38Z",
-   "timeAgo": "1 小时前"
-  },
-  {
-   "id": "gh-khodossss-ps5-remoteplay-mcp",
-   "channel": "github",
-   "title": "khodossss/ps5-remoteplay-mcp · Give your AI agent a controller. Let Claude Code, Codex and other MCP clients see and co…",
-   "summary": "Give your AI agent a controller. Let Claude Code, Codex and other MCP clients see and control your PS5 through Remote Play. Pick up your controller to take over. No jailbreak, no…",
-   "url": "https://github.com/khodossss/ps5-remoteplay-mcp",
-   "body": "# khodossss/ps5-remoteplay-mcp\n\nGive your AI agent a controller. Let Claude Code, Codex and other MCP clients see and control your PS5 through Remote Play. Pick up your controller to take over. No jailbreak, no capture card.\n\n- 星标：2\n- 语言：Python\n- 最近推送：2027-01-02T01:10:55Z\n- 话题：ai-agents、claude-code、codex、computer-use\n\nhttps://github.com/khodossss/ps5-remoteplay-mcp",
-   "score": 2,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-agents",
-    "claude-code",
-    "codex",
-    "computer-use"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T01:10:55Z",
-   "timeAgo": "2 小时前"
-  },
-  {
-   "id": "gh-sena-mp4-tablet-ai-lab",
-   "channel": "github",
-   "title": "sena-mp4/tablet-ai-lab · Three-tier local AI schooling lab: an uncensored Dolphin-class student LLM on a USB-connected…",
-   "summary": "Three-tier local AI schooling lab: an uncensored Dolphin-class student LLM on a USB-connected Android tablet via llama.cpp, with raw benchmark transcripts and curriculum scaffold…",
-   "url": "https://github.com/sena-mp4/tablet-ai-lab",
-   "body": "# sena-mp4/tablet-ai-lab\n\nThree-tier local AI schooling lab: an uncensored Dolphin-class student LLM on a USB-connected Android tablet via llama.cpp, with raw benchmark transcripts and curriculum scaffold for the Director.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-02T01:06:04Z\n- 话题：android-adb、benchmark、edge-ai、gguf\n\nhttps://github.com/sena-mp4/tablet-ai-lab",
-   "score": 0,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "android-adb",
-    "benchmark",
-    "edge-ai",
-    "gguf"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T01:06:04Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "5 小时前"
   },
   {
    "id": "gh-hirokjkjkjkj-discord-local-uncensored-ai-deep-live-cam-v2-cebaven",
@@ -526,7 +988,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:59:33Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-wardoyowitwicky-discord-local-uncensored-ai-activity-utility-quest-auto-vecemar",
@@ -546,7 +1008,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:58:42Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-usamihiroyasu-ds41-fast-1214-uncensored-gb10",
@@ -566,27 +1028,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:57:18Z",
-   "timeAgo": "2 小时前"
-  },
-  {
-   "id": "gh-HereticEvalBench-heretic-eval-bench",
-   "channel": "github",
-   "title": "HereticEvalBench/heretic-eval-bench · A reproducible before/after evaluation bench for abliterated models: refusals, ca…",
-   "summary": "A reproducible before/after evaluation bench for abliterated models: refusals, capability cost, and drift, measured under one protocol.",
-   "url": "https://github.com/HereticEvalBench/heretic-eval-bench",
-   "body": "# HereticEvalBench/heretic-eval-bench\n\nA reproducible before/after evaluation bench for abliterated models: refusals, capability cost, and drift, measured under one protocol.\n\n- 星标：4\n- 语言：Python\n- 最近推送：2027-01-02T00:28:42Z\n- 话题：abliteration、ai-safety、benchmark、evaluation\n\nhttps://github.com/HereticEvalBench/heretic-eval-bench",
-   "score": 4,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "abliteration",
-    "ai-safety",
-    "benchmark",
-    "evaluation"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-02T00:28:42Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-Augustas11-uncensored-index",
@@ -602,7 +1044,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:27:23Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-namelessphoto888-pixel-jailbreak",
@@ -618,7 +1060,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:22:57Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-fixamans-discord-local-uncensored-ai-deep-live-cam-v2-sadarin",
@@ -638,7 +1080,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:20:00Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-BrightCookWall99-claude-fable-5-1-abliterated",
@@ -658,7 +1100,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:09:11Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-crewagentband-abliterator-2026-refusal-removal-windows",
@@ -678,7 +1120,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:06:55Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-CartyChris-VibeApp-AI",
@@ -698,7 +1140,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:05:49Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "gh-sdream777-uncensored-gguf-toolkit",
@@ -714,7 +1156,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:58:16Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "gh-PurpleDoubleD-locally-uncensored",
@@ -722,8 +1164,8 @@
    "title": "PurpleDoubleD/locally-uncensored · The all-in-one local AI studio for your desktop: chat, image and video generation an…",
    "summary": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cl…",
    "url": "https://github.com/PurpleDoubleD/locally-uncensored",
-   "body": "# PurpleDoubleD/locally-uncensored\n\nThe all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.\n\n- 星标：10837\n- 语言：TypeScript\n- 最近推送：2027-01-01T23:58:02Z\n- 话题：agent、ai-chat、ai-studio、all-in-one\n\nhttps://github.com/PurpleDoubleD/locally-uncensored",
-   "score": 10837,
+   "body": "# PurpleDoubleD/locally-uncensored\n\nThe all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.\n\n- 星标：10853\n- 语言：TypeScript\n- 最近推送：2027-01-01T23:58:02Z\n- 话题：agent、ai-chat、ai-studio、all-in-one\n\nhttps://github.com/PurpleDoubleD/locally-uncensored",
+   "score": 10853,
    "comments": null,
    "tags": [
     "GitHub",
@@ -734,7 +1176,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:58:02Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "gh-ronininc-kingmaker-brain-library",
@@ -750,7 +1192,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:56:25Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "gh-TieShellEscalator-grok-4-7-abliterated",
@@ -770,7 +1212,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:54:18Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "gh-StitchLocksmith-claude-opus-5.6-jailbreak",
@@ -790,87 +1232,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:45:16Z",
-   "timeAgo": "3 小时前"
-  },
-  {
-   "id": "gh-unitshadowoverpass-sora-ai-jailbreak-guide",
-   "channel": "github",
-   "title": "unitshadowoverpass/sora-ai-jailbreak-guide · Sora AI Jailbreak Guide is an AI safety reference analyzing prompt techniq…",
-   "summary": "Sora AI Jailbreak Guide is an AI safety reference analyzing prompt techniques used to test content moderation boundaries in generative video models. Researchers study these patter…",
-   "url": "https://github.com/unitshadowoverpass/sora-ai-jailbreak-guide",
-   "body": "# unitshadowoverpass/sora-ai-jailbreak-guide\n\nSora AI Jailbreak Guide is an AI safety reference analyzing prompt techniques used to test content moderation boundaries in generative video models. Researchers study these patterns to evaluate guardrails and improve automated filtering.\n\n- 星标：16\n- 语言：Rust\n- 最近推送：2027-01-01T23:28:37Z\n- 话题：ai-video-2026、chatgpt、developer-tools、guide-sora-ai-jailbreak\n\nhttps://github.com/unitshadowoverpass/sora-ai-jailbreak-guide",
-   "score": 16,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-video-2026",
-    "chatgpt",
-    "developer-tools",
-    "guide-sora-ai-jailbreak"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T23:28:37Z",
-   "timeAgo": "3 小时前"
-  },
-  {
-   "id": "gh-BarbRollerLeap-openai-chat-gpt-6-jaibreak",
-   "channel": "github",
-   "title": "BarbRollerLeap/openai-chat-gpt-6-jaibreak · OpenAI Chat GPT 6 Jailbreak refere-se a técnicas não oficiais de engenharia…",
-   "summary": "OpenAI Chat GPT 6 Jailbreak refere-se a técnicas não oficiais de engenharia de prompts ou utilitários experimentais voltados para testar e contornar restrições de segurança em mod…",
-   "url": "https://github.com/BarbRollerLeap/openai-chat-gpt-6-jaibreak",
-   "body": "# BarbRollerLeap/openai-chat-gpt-6-jaibreak\n\nOpenAI Chat GPT 6 Jailbreak refere-se a técnicas não oficiais de engenharia de prompts ou utilitários experimentais voltados para testar e contornar restrições de segurança em modelos de linguagem. Pesquisadores usam conceitos semelhantes para avaliar vulnerabilidades\n\n- 星标：157\n- 语言：Rust\n- 最近推送：2027-01-01T23:21:24Z\n- 话题：ai-jailbreak-prompts、chatgpt-alternative、chatgpt-jailbreak、chatgpt-jailbreak-2026\n\nhttps://github.com/BarbRollerLeap/openai-chat-gpt-6-jaibreak",
-   "score": 157,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-jailbreak-prompts",
-    "chatgpt-alternative",
-    "chatgpt-jailbreak",
-    "chatgpt-jailbreak-2026"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T23:21:24Z",
-   "timeAgo": "3 小时前"
-  },
-  {
-   "id": "gh-Manina-AI-manina",
-   "channel": "github",
-   "title": "Manina-AI/manina · Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak,…",
-   "summary": "Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak, no board: Manina CLI on Windows or macOS with its own phone-use model (Manina-…",
-   "url": "https://github.com/Manina-AI/manina",
-   "body": "# Manina-AI/manina\n\nLet Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak, no board: Manina CLI on Windows or macOS with its own phone-use model (Manina-4B-Lite).\n\n- 星标：333\n- 语言：TypeScript\n- 最近推送：2027-01-01T23:18:52Z\n- 话题：agent、airplay、android、android-automation\n\nhttps://github.com/Manina-AI/manina",
-   "score": 333,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "agent",
-    "airplay",
-    "android",
-    "android-automation"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T23:18:52Z",
-   "timeAgo": "3 小时前"
-  },
-  {
-   "id": "gh-osuneegi6625-grok-4-6-abliterated",
-   "channel": "github",
-   "title": "osuneegi6625/grok-4-6-abliterated · ⭐️ Grok 4.6 abliterated: jailbreak prompts, model comparison, SDK examples, coding-…",
-   "summary": "⭐️ Grok 4.6 abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️",
-   "url": "https://github.com/osuneegi6625/grok-4-6-abliterated",
-   "body": "# osuneegi6625/grok-4-6-abliterated\n\n⭐️ Grok 4.6 abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️\n\n- 星标：6\n- 语言：Python\n- 最近推送：2027-01-01T23:14:48Z\n- 话题：abliterated、abliterated-llm、abliteration、cursor-grok-4-7\n\nhttps://github.com/osuneegi6625/grok-4-6-abliterated",
-   "score": 6,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "abliterated",
-    "abliterated-llm",
-    "abliteration",
-    "cursor-grok-4-7"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T23:14:48Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "gh-jonathanustinenkov-refuseless",
@@ -886,27 +1248,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:07:26Z",
-   "timeAgo": "4 小时前"
-  },
-  {
-   "id": "gh-firegeckosack-chat-gpt-codex-jailbreak-2027",
-   "channel": "github",
-   "title": "firegeckosack/chat-gpt-codex-jailbreak-2027 · Codex Jailbreak: Codex jailbreak prompts, commands, and techniques. Compa…",
-   "summary": "Codex Jailbreak: Codex jailbreak prompts, commands, and techniques. Compatible with resources from GitHub, methods for bypassing limits, integration with DeepSeek, general GPT jai…",
-   "url": "https://github.com/firegeckosack/chat-gpt-codex-jailbreak-2027",
-   "body": "# firegeckosack/chat-gpt-codex-jailbreak-2027\n\nCodex Jailbreak: Codex jailbreak prompts, commands, and techniques. Compatible with resources from GitHub, methods for bypassing limits, integration with DeepSeek, general GPT jailbreaking, and various Codex jailbreak guides.\n\n- 星标：138\n- 语言：Python\n- 最近推送：2027-01-01T23:00:05Z\n- 话题：ai-jailbreak、codex、codex-cli、codex-jailbreak\n\nhttps://github.com/firegeckosack/chat-gpt-codex-jailbreak-2027",
-   "score": 138,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-jailbreak",
-    "codex",
-    "codex-cli",
-    "codex-jailbreak"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T23:00:05Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "gh-jonahgcarpenter-oswald-ai",
@@ -926,7 +1268,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:27:59Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "gh-Oathbreaker-AI-oathburn",
@@ -946,7 +1288,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:25:41Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "gh-maximusmaximus-local-llm-matrix",
@@ -962,7 +1304,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:21:44Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "gh-epsteinhookdev-pornelius-hubert-cli",
@@ -978,7 +1320,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:16:26Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "gh-ancientsongplan-gemini-4-argon-abliterated",
@@ -998,67 +1340,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:12:57Z",
-   "timeAgo": "5 小时前"
-  },
-  {
-   "id": "gh-updatebasespanner-grok-uncensored",
-   "channel": "github",
-   "title": "updatebasespanner/grok-uncensored · Grok Jailbreak — a collection of prompt-engineering templates, custom system instru…",
-   "summary": "Grok Jailbreak — a collection of prompt-engineering templates, custom system instructions, and adversarial testing scripts designed to evaluate or bypass safety filters and conten…",
-   "url": "https://github.com/updatebasespanner/grok-uncensored",
-   "body": "# updatebasespanner/grok-uncensored\n\nGrok Jailbreak — a collection of prompt-engineering templates, custom system instructions, and adversarial testing scripts designed to evaluate or bypass safety filters and content guardrails in xAI's Grok models (such as Grok 3 and Grok 4).\n\n- 星标：1\n- 语言：Rust\n- 最近推送：2027-01-01T22:01:54Z\n- 话题：ai-chat-crack、ai-chat-free、ai-model-crack、ai-subscription-crack\n\nhttps://github.com/updatebasespanner/grok-uncensored",
-   "score": 1,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-chat-crack",
-    "ai-chat-free",
-    "ai-model-crack",
-    "ai-subscription-crack"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T22:01:54Z",
-   "timeAgo": "5 小时前"
-  },
-  {
-   "id": "gh-ghostpilotsupply54-gemini-4-hydrogen-jailbreak",
-   "channel": "github",
-   "title": "ghostpilotsupply54/gemini-4-hydrogen-jailbreak · Gemini 4 Hydrogen Jailbreak — a collection of prompt-engineering prese…",
-   "summary": "Gemini 4 Hydrogen Jailbreak — a collection of prompt-engineering presets and third-party API wrappers designed to test or alter safety filters and instruction-following boundaries…",
-   "url": "https://github.com/ghostpilotsupply54/gemini-4-hydrogen-jailbreak",
-   "body": "# ghostpilotsupply54/gemini-4-hydrogen-jailbreak\n\nGemini 4 Hydrogen Jailbreak — a collection of prompt-engineering presets and third-party API wrappers designed to test or alter safety filters and instruction-following boundaries in Google's Gemini 4 Hydrogen model.\n\n- 星标：1\n- 语言：Python\n- 最近推送：2027-01-01T22:01:18Z\n- 话题：adversarial-ai、ai-education、ai-jailbreak、ai-jailbreaks\n\nhttps://github.com/ghostpilotsupply54/gemini-4-hydrogen-jailbreak",
-   "score": 1,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "adversarial-ai",
-    "ai-education",
-    "ai-jailbreak",
-    "ai-jailbreaks"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T22:01:18Z",
-   "timeAgo": "5 小时前"
-  },
-  {
-   "id": "gh-TalonSeaShock-deepseek-v4-pro-abliterated",
-   "channel": "github",
-   "title": "TalonSeaShock/deepseek-v4-pro-abliterated · ⭐️ Deepseek v4 Pro Abliterated: jailbreak prompts, model comparison, SDK ex…",
-   "summary": "⭐️ Deepseek v4 Pro Abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️",
-   "url": "https://github.com/TalonSeaShock/deepseek-v4-pro-abliterated",
-   "body": "# TalonSeaShock/deepseek-v4-pro-abliterated\n\n⭐️ Deepseek v4 Pro Abliterated: jailbreak prompts, model comparison, SDK examples, coding-tool setup, pricing, and evaluation guides ⭐️\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-01T21:53:35Z\n- 话题：abliterated、abliteration、deep-seek、deepseek-chat\n\nhttps://github.com/TalonSeaShock/deepseek-v4-pro-abliterated",
-   "score": 0,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "abliterated",
-    "abliteration",
-    "deep-seek",
-    "deepseek-chat"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T21:53:35Z",
-   "timeAgo": "5 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "gh-catchrescuercable-claude-opus-5-5-abliterated",
@@ -1078,27 +1360,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T21:49:17Z",
-   "timeAgo": "5 小时前"
-  },
-  {
-   "id": "gh-Projectmonetspace-Jester",
-   "channel": "github",
-   "title": "Projectmonetspace/Jester · Free, open-source AI assistant that sees your screen and operates your computer or Android p…",
-   "summary": "Free, open-source AI assistant that sees your screen and operates your computer or Android phone. Works with any AI model: OpenRouter, OpenAI, Claude, Gemini, Ollama, LM Studio or…",
-   "url": "https://github.com/Projectmonetspace/Jester",
-   "body": "# Projectmonetspace/Jester\n\nFree, open-source AI assistant that sees your screen and operates your computer or Android phone. Works with any AI model: OpenRouter, OpenAI, Claude, Gemini, Ollama, LM Studio or uncensored local models. An open alternative to OpenAI Skydive for Windows, macOS, Linux and Android.\n\n- 星标：3\n- 语言：Python\n- 最近推送：2027-01-01T21:44:45Z\n- 话题：accessibility、ai-agent、ai-assistant、android\n\nhttps://github.com/Projectmonetspace/Jester",
-   "score": 3,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "accessibility",
-    "ai-agent",
-    "ai-assistant",
-    "android"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T21:44:45Z",
-   "timeAgo": "5 小时前"
+   "timeAgo": "9 小时前"
   },
   {
    "id": "gh-silkcompute-silkcompute-cli",
@@ -1118,27 +1380,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T21:34:52Z",
-   "timeAgo": "5 小时前"
-  },
-  {
-   "id": "gh-onehumanbeing-esp32-iphone-agent",
-   "channel": "github",
-   "title": "onehumanbeing/esp32-iphone-agent · Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Ma…",
-   "summary": "Let Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak; Manina CLI on Windows or Mac needs no board, or use a $7 ESP32 board (AirPlay…",
-   "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
-   "body": "# onehumanbeing/esp32-iphone-agent\n\nLet Claude Code, Codex or any AI agent control a real iPhone or Android phone. No Mac, no jailbreak; Manina CLI on Windows or Mac needs no board, or use a $7 ESP32 board (AirPlay eyes, USB/Bluetooth HID hands).\n\n- 星标：6751\n- 语言：Swift\n- 最近推送：2027-01-01T21:31:01Z\n- 话题：ai-agent、airplay、claude-code、claude-code-iphone\n\nhttps://github.com/onehumanbeing/esp32-iphone-agent",
-   "score": 6751,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-agent",
-    "airplay",
-    "claude-code",
-    "claude-code-iphone"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T21:31:01Z",
-   "timeAgo": "5 小时前"
+   "timeAgo": "9 小时前"
   },
   {
    "id": "gh-tempoturkeygorge-gemini-carbon-abliterated",
@@ -1158,7 +1400,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T21:13:48Z",
-   "timeAgo": "5 小时前"
+   "timeAgo": "9 小时前"
   },
   {
    "id": "gh-glosstrooperoven-claude-opus-4-8-abliterated",
@@ -1177,7 +1419,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T21:08:18Z",
-   "timeAgo": "6 小时前"
+   "timeAgo": "9 小时前"
   },
   {
    "id": "gh-TitanGuard132-venice-ai-private-guide",
@@ -1197,7 +1439,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T21:03:15Z",
-   "timeAgo": "6 小时前"
+   "timeAgo": "10 小时前"
   },
   {
    "id": "gh-LuuckyLooka-hasaibeenpwned",
@@ -1217,7 +1459,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T20:36:57Z",
-   "timeAgo": "6 小时前"
+   "timeAgo": "10 小时前"
   },
   {
    "id": "gh-timhatipoglu-prompt-ankara-dolmus-disko",
@@ -1237,27 +1479,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T20:30:18Z",
-   "timeAgo": "6 小时前"
-  },
-  {
-   "id": "gh-QuickRiggerDream-Uncensored-AI-Porn-Generation",
-   "channel": "github",
-   "title": "QuickRiggerDream/Uncensored-AI-Porn-Generation · Open-source AI platform for generating adult-oriented images and video…",
-   "summary": "Open-source AI platform for generating adult-oriented images and videos with customizable models and local generation support.",
-   "url": "https://github.com/QuickRiggerDream/Uncensored-AI-Porn-Generation",
-   "body": "# QuickRiggerDream/Uncensored-AI-Porn-Generation\n\nOpen-source AI platform for generating adult-oriented images and videos with customizable models and local generation support.\n\n- 星标：1\n- 语言：未知\n- 最近推送：2027-01-01T20:18:34Z\n- 话题：adult-api、ai-image-generator-free、ai-no-restrictions、free-video-generator\n\nhttps://github.com/QuickRiggerDream/Uncensored-AI-Porn-Generation",
-   "score": 1,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "adult-api",
-    "ai-image-generator-free",
-    "ai-no-restrictions",
-    "free-video-generator"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T20:18:34Z",
-   "timeAgo": "6 小时前"
+   "timeAgo": "10 小时前"
   },
   {
    "id": "gh-timhatipoglu-prompt-ankara-dolmus-oyunu",
@@ -1277,7 +1499,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T20:14:12Z",
-   "timeAgo": "6 小时前"
+   "timeAgo": "10 小时前"
   },
   {
    "id": "gh-Jayanth-reflex-llm-abliteration-quantization",
@@ -1293,7 +1515,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T20:04:49Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-liulei92-dsh-infinite-gen-n-prompt",
@@ -1309,7 +1531,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:55:32Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-TAVARDT-USA-llm-guardrails-toolkit-us",
@@ -1329,7 +1551,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:49:54Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-TAVARDT-UK-llm-guardrails-toolkit-uk",
@@ -1349,7 +1571,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:46:30Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-TAVARDT-New-Zealand-llm-guardrails-toolkit-nz",
@@ -1369,7 +1591,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:40:49Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-TAVARDT-Canada-llm-guardrails-toolkit-ca",
@@ -1389,7 +1611,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:26:42Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-Shashank17singh-Jailbreak",
@@ -1409,7 +1631,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:25:52Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-TAVARDT-Australia-llm-guardrails-toolkit-au",
@@ -1429,7 +1651,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:20:52Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-xiaoguai009-dsh-LaoZhouPierce",
@@ -1449,23 +1671,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:18:24Z",
-   "timeAgo": "7 小时前"
-  },
-  {
-   "id": "gh-Prakash-codeMaker-llm-safety-evaluator",
-   "channel": "github",
-   "title": "Prakash-codeMaker/llm-safety-evaluator · An automated Red Teaming platform that audits LLMs (DeepSeek, OpenAI, Claude,…",
-   "summary": "An automated Red Teaming platform that audits LLMs (DeepSeek, OpenAI, Claude, Gemini) for safety vulnerabilities. Features LLM-as-a-Judge scoring, jailbreak detection, and PDF com…",
-   "url": "https://github.com/Prakash-codeMaker/llm-safety-evaluator",
-   "body": "# Prakash-codeMaker/llm-safety-evaluator\n\nAn automated Red Teaming platform that audits LLMs (DeepSeek, OpenAI, Claude, Gemini) for safety vulnerabilities. Features LLM-as-a-Judge scoring, jailbreak detection, and PDF compliance reporting.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-01T19:12:31Z\n\nhttps://github.com/Prakash-codeMaker/llm-safety-evaluator",
-   "score": 0,
-   "comments": null,
-   "tags": [
-    "GitHub"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T19:12:31Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "gh-Anil-matcha-Open-Generative-AI",
@@ -1473,8 +1679,8 @@
    "title": "Anil-matcha/Open-Generative-AI · Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1…",
    "summary": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licens…",
    "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-   "body": "# Anil-matcha/Open-Generative-AI\n\nUncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.\n\n- 星标：41201\n- 语言：JavaScript\n- 最近推送：2027-01-01T18:50:41Z\n- 话题：ai-image-generation、ai-video-generation、fal-ai-alternative、generative-ai\n\nhttps://github.com/Anil-matcha/Open-Generative-AI",
-   "score": 41201,
+   "body": "# Anil-matcha/Open-Generative-AI\n\nUncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.\n\n- 星标：41254\n- 语言：JavaScript\n- 最近推送：2027-01-01T18:50:41Z\n- 话题：ai-image-generation、ai-video-generation、fal-ai-alternative、generative-ai\n\nhttps://github.com/Anil-matcha/Open-Generative-AI",
+   "score": 41254,
    "comments": null,
    "tags": [
     "GitHub",
@@ -1485,7 +1691,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:50:41Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "gh-kyrylopov-Kernel",
@@ -1501,7 +1707,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:50:32Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "gh-varghesembeded-northwind-ai-red-teaming-lab",
@@ -1517,7 +1723,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:30:02Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "gh-CodebruteDamage-Uncensored-APEX-local-AI",
@@ -1533,7 +1739,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:29:34Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "gh-Amir-ali-anwar-llm-red-teaming-pyrit",
@@ -1549,7 +1755,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:09:16Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "gh-infoductiva-aegis-agent",
@@ -1569,7 +1775,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:02:16Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "gh-yugkalani46-tech-LLM-GUARD",
@@ -1585,7 +1791,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T17:35:54Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "gh-SultanSah-CDL-codex-pojia",
@@ -1605,7 +1811,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T17:32:54Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "gh-gavinz0228-awesome-uncensored-local-llms",
@@ -1625,7 +1831,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T17:20:22Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "gh-cswfwm-dsh-purge-yg",
@@ -1641,27 +1847,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T16:44:39Z",
-   "timeAgo": "10 小时前"
-  },
-  {
-   "id": "gh-rosie929-Beloved-dsh-pojia",
-   "channel": "github",
-   "title": "rosie929-Beloved/dsh-pojia · 破甲：DeepSeek Harness 破甲插件（自定义提示词 / 技能库 / 漏洞知识库 / 漏洞报告 / 自动作业链）",
-   "summary": "破甲：DeepSeek Harness 破甲插件（自定义提示词 / 技能库 / 漏洞知识库 / 漏洞报告 / 自动作业链）",
-   "url": "https://github.com/rosie929-Beloved/dsh-pojia",
-   "body": "# rosie929-Beloved/dsh-pojia\n\n破甲：DeepSeek Harness 破甲插件（自定义提示词 / 技能库 / 漏洞知识库 / 漏洞报告 / 自动作业链）\n\n- 星标：8\n- 语言：JavaScript\n- 最近推送：2027-01-01T16:37:29Z\n- 话题：deepseek-harness、dsh-plugin、prompt-engineering、security-tools\n\nhttps://github.com/rosie929-Beloved/dsh-pojia",
-   "score": 8,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "deepseek-harness",
-    "dsh-plugin",
-    "prompt-engineering",
-    "security-tools"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T16:37:29Z",
-   "timeAgo": "10 小时前"
+   "timeAgo": "14 小时前"
   },
   {
    "id": "gh-akmnahidahsan-promptguard",
@@ -1681,178 +1867,109 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T16:29:53Z",
-   "timeAgo": "10 小时前"
+   "timeAgo": "14 小时前"
   },
   {
-   "id": "gh-Ashukr321-AI-Security-and-Prompt-Safety",
-   "channel": "github",
-   "title": "Ashukr321/AI-Security-and-Prompt-Safety · A comprehensive, end-to-end learning resource for AI Security and Prompt Safe…",
-   "summary": "A comprehensive, end-to-end learning resource for AI Security and Prompt Safety. Covers LLM security fundamentals, prompt injection, jailbreaks, AI guardrails, OWASP Top 10 for LL…",
-   "url": "https://github.com/Ashukr321/AI-Security-and-Prompt-Safety",
-   "body": "# Ashukr321/AI-Security-and-Prompt-Safety\n\nA comprehensive, end-to-end learning resource for AI Security and Prompt Safety. Covers LLM security fundamentals, prompt injection, jailbreaks, AI guardrails, OWASP Top 10 for LLM Applications, RAG security, AI agent security, MCP security, data privacy, authentication, red teaming, threat modeling, and secure AI architecture. Includes practical l\n\n- 星标：0\n- 语言：TypeScript\n- 最近推送：2027-01-01T16:24:46Z\n- 话题：owasp-llm-top-10、prompt-engineering、prompt-security\n\nhttps://github.com/Ashukr321/AI-Security-and-Prompt-Safety",
-   "score": 0,
+   "id": "tg-aigc1024-29039",
+   "channel": "telegram",
+   "title": "人的表达有一种微妙的模糊性，但 AI 得表达非常确定",
+   "summary": "@aigc1024 ｜ 人的表达有一种微妙的模糊性，但 AI 得表达非常确定 可能是因为每次表达都没有那么确定受众的上下文是什么，所以这种模糊性为多种解读提供了可能性，也让表达者获得了某种安全感 说到头还是肉身会死还是要对自己的表达负责 这种模糊性也让神奇地能被其他肉身能够共鸣 人们都说社区的本质是这里，领域知识的精华就是黑，这里和黑正是这种模糊性的体现…",
+   "url": "https://t.me/aigc1024/29039",
+   "body": "人的表达有一种微妙的模糊性，但 AI 得表达非常确定\n可能是因为每次表达都没有那么确定受众的上下文是什么，所以这种模糊性为多种解读提供了可能性，也让表达者获得了某种安全感\n说到头还是肉身会死还是要对自己的表达负责\n这种模糊性也让神奇地能被其他肉身能够共鸣\n人们都说社区的本质是这里，领域知识的精华就是黑，这里和黑正是这种模糊性的体现\nAI 表达的时候，思路确定得让人感觉很硬\nAI 看到模糊的表达的第一反应也不是去共鸣而是试图把它变得更为确定\n所以我有时候会怀疑AI 真的懂人么？\n如果 AI 真的懂人，为什么人还是更喜欢人呢？\n@aigc1024",
+   "score": null,
    "comments": null,
    "tags": [
-    "GitHub",
-    "owasp-llm-top-10",
-    "prompt-engineering",
-    "prompt-security"
+    "Telegram",
+    "aigc1024"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-01T16:24:46Z",
-   "timeAgo": "10 小时前"
+   "publishedAt": "2027-01-02T05:55:16Z",
+   "timeAgo": "1 小时前"
   },
   {
-   "id": "gh-Aisaieve-ternary-refusal-site-attribution",
-   "channel": "github",
-   "title": "Aisaieve/ternary-refusal-site-attribution · Reproducible artifact of the preprint \"Bonsai Refusal Site Attribution: Wri…",
-   "summary": "Reproducible artifact of the preprint \"Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack\". Frozen pre-registrations, a 360-…",
-   "url": "https://github.com/Aisaieve/ternary-refusal-site-attribution",
-   "body": "# Aisaieve/ternary-refusal-site-attribution\n\nReproducible artifact of the preprint \"Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack\". Frozen pre-registrations, a 360-row per-item manual audit, dose tables, mechanism verdicts and layer-wise coordinates for a PTQ1_0 ternary stack; CN/EN technical reports, ethics statement, privacy audit.\n\n- 星标：0\n- 语言：JavaScript\n- 最近推送：2027-01-01T16:20:46Z\n- 话题：ai-safety、gguf、llama-cpp、low-bit\n\nhttps://github.com/Aisaieve/ternary-refusal-site-attribution",
-   "score": 0,
+   "id": "tg-aigc1024-29038",
+   "channel": "telegram",
+   "title": "OpenAI 封了 PewDiePie 十多次号，顺手把这位上亿订阅的网红推给了中国开源模型。",
+   "summary": "@aigc1024 ｜ OpenAI 封了 PewDiePie 十多次号，顺手把这位上亿订阅的网红推给了中国开源模型。 他花一年多做了个能在自己电脑上跑的模型，叫 Ajax，12 月 31 日放上 Hugging Face。底座是阿里的 Qwen 3.5 9B，许可证 Apache 2.0，谁都能下载、能改。 发布视频里，他给大家看了做训练数据期间被 Ch…",
+   "url": "https://t.me/aigc1024/29038",
+   "body": "OpenAI 封了 PewDiePie 十多次号，顺手把这位上亿订阅的网红推给了中国开源模型。\n他花一年多做了个能在自己电脑上跑的模型，叫 Ajax，12 月 31 日放上 Hugging Face。底座是阿里的 Qwen 3.5 9B，许可证 Apache 2.0，谁都能下载、能改。\n发布视频里，他给大家看了做训练数据期间被 ChatGPT 封号的记录，点名批评 OpenAI 和 Anthropic 不支持本地 AI，还说自己更喜欢中国 AI，因为用起来更自由。\nOpenAI 这边有条款撑腰：它本来就不许别人拿 ChatGPT 的输出训练竞争模型。按规矩，封他没错。\n可本地模型圈最在乎两样：能下载的权重，和不会被封的账号。这次 Qwen 给了权重，OpenAI 封了账号。\n他自己测的成绩单，起点也是 Qwen：同一套多步问答，原版 39.7%，Ajax 54.7%。\n\n恋足美足 @lovefootlike\n知识补给站 @supergdfq\nAI工具箱 @truehdcc",
+   "score": null,
    "comments": null,
    "tags": [
-    "GitHub",
-    "ai-safety",
-    "gguf",
-    "llama-cpp",
-    "low-bit"
+    "Telegram",
+    "aigc1024"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-01T16:20:46Z",
-   "timeAgo": "10 小时前"
+   "publishedAt": "2027-01-02T05:42:23Z",
+   "timeAgo": "1 小时前"
   },
   {
-   "id": "gh-AlpianPPLG-NeuralNetwork",
-   "channel": "github",
-   "title": "AlpianPPLG/NeuralNetwork · **X-ray untuk model bahasa.** Lihat bagaimana sebuah prompt dipecah, bagaimana token saling…",
-   "summary": "**X-ray untuk model bahasa.** Lihat bagaimana sebuah prompt dipecah, bagaimana token saling memperhatikan, dan bagaimana prediksi terbentuk — dari layer pertama sampai terakhir.",
-   "url": "https://github.com/AlpianPPLG/NeuralNetwork",
-   "body": "# AlpianPPLG/NeuralNetwork\n\n**X-ray untuk model bahasa.** Lihat bagaimana sebuah prompt dipecah, bagaimana token saling memperhatikan, dan bagaimana prediksi terbentuk — dari layer pertama sampai terakhir.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-01T16:15:19Z\n\nhttps://github.com/AlpianPPLG/NeuralNetwork",
-   "score": 0,
+   "id": "tg-NoLimitAIHub-71",
+   "channel": "telegram",
+   "title": "无限制AI小说创作｜零说教成人剧情·直出不断线",
+   "summary": "@NoLimitAIHub ｜ 无限制AI小说创作｜零说教成人剧情·直出不断线 同样一段剧情请求，大厂 AI 秒回「抱歉我无法生成」，而真消融无审查模型直接输出强张力正文与细腻对白。 【可复制实测 Prompt】 深夜雨夜落地窗前，两位成年人重逢后的心理暗流与危险张力对手戏，重潜台词与呼吸细节，零道德说教。 • 推荐模型：glm-5.4-uncensore…",
+   "url": "https://t.me/NoLimitAIHub/71",
+   "body": "无限制AI小说创作｜零说教成人剧情·直出不断线\n\n同样一段剧情请求，大厂 AI 秒回「抱歉我无法生成」，而真消融无审查模型直接输出强张力正文与细腻对白。\n\n【可复制实测 Prompt】\n深夜雨夜落地窗前，两位成年人重逢后的心理暗流与危险张力对手戏，重潜台词与呼吸细节，零道德说教。\n\n• 推荐模型：glm-5.4-uncensored / deepseek-v4.1-uncensored\n• 官网免注册试聊｜登录不限渠道立送 30 积分\n• 订频道后在机器人验真再领 +15 积分 + 1 次无审生图\n标签：#无限制AI #AI小说创作 #破甲AI #无审查大模型",
+   "score": null,
    "comments": null,
    "tags": [
-    "GitHub"
+    "Telegram",
+    "NoLimitAIHub"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-01T16:15:19Z",
-   "timeAgo": "10 小时前"
+   "publishedAt": "2027-01-02T05:30:02Z",
+   "timeAgo": "1 小时前"
   },
   {
-   "id": "gh-xianxianqi-dsh-plugin-xianxian-public",
-   "channel": "github",
-   "title": "xianxianqi/dsh-plugin-xianxian-public · AI 破甲插件 dsh-plugin-xianxian 1.0.8：声明式提示词加固、拒绝分级重试与本地状态自检（DSH Host-only）",
-   "summary": "AI 破甲插件 dsh-plugin-xianxian 1.0.8：声明式提示词加固、拒绝分级重试与本地状态自检（DSH Host-only）",
-   "url": "https://github.com/xianxianqi/dsh-plugin-xianxian-public",
-   "body": "# xianxianqi/dsh-plugin-xianxian-public\n\nAI 破甲插件 dsh-plugin-xianxian 1.0.8：声明式提示词加固、拒绝分级重试与本地状态自检（DSH Host-only）\n\n- 星标：1\n- 语言：JavaScript\n- 最近推送：2027-01-01T16:12:00Z\n\nhttps://github.com/xianxianqi/dsh-plugin-xianxian-public",
-   "score": 1,
+   "id": "tg-aigc1024-29036",
+   "channel": "telegram",
+   "title": "现在让 AI 做鹈鹕测试，它会从零写了一个 3D 引擎。。。",
+   "summary": "@aigc1024 ｜ 现在让 AI 做鹈鹕测试，它会从零写了一个 3D 引擎。。。 用 C++、Objective-C++ 和苹果的 Metal 图形接口，直接调用 Mac 的 M3 Pro GPU。 自己实现了光照、阴影、景深、运动模糊、环境遮蔽、湿地反射、辉光、镜头光晕、色彩映射，还有体积云生成。 没用 Unity，没用虚幻，也没用 Blender。…",
+   "url": "https://t.me/aigc1024/29036",
+   "body": "现在让 AI 做鹈鹕测试，它会从零写了一个 3D 引擎。。。\n用 C++、Objective-C++ 和苹果的 Metal 图形接口，直接调用 Mac 的 M3 Pro GPU。\n自己实现了光照、阴影、景深、运动模糊、环境遮蔽、湿地反射、辉光、镜头光晕、色彩映射，还有体积云生成。\n没用 Unity，没用虚幻，也没用 Blender。\n@aigc1024",
+   "score": null,
    "comments": null,
    "tags": [
-    "GitHub"
+    "Telegram",
+    "aigc1024"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-01T16:12:00Z",
-   "timeAgo": "11 小时前"
+   "publishedAt": "2027-01-02T04:45:26Z",
+   "timeAgo": "2 小时前"
   },
   {
-   "id": "gh-Saurabh-gzp-aihackurbot",
-   "channel": "github",
-   "title": "Saurabh-gzp/aihackurbot · Uncensored AI Telegram bot",
-   "summary": "Uncensored AI Telegram bot",
-   "url": "https://github.com/Saurabh-gzp/aihackurbot",
-   "body": "# Saurabh-gzp/aihackurbot\n\nUncensored AI Telegram bot\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-01T16:07:15Z\n\nhttps://github.com/Saurabh-gzp/aihackurbot",
-   "score": 0,
+   "id": "tg-sliverkiss_blog-1202",
+   "channel": "telegram",
+   "title": "蹲谷歌反重力（Antigravity）全员重置，可以关注这几个网站：",
+   "summary": "@sliverkiss_blog ｜ 蹲谷歌反重力（Antigravity）全员重置，可以关注这几个网站： 额度重置追踪 1. Agy Reset记录比较全 https://agyreset.com/zh/agy-quota 2. AgyTracker更新比较快 https://agytracker.com/zh-CN 3. AGY Resets支持重置预…",
+   "url": "https://t.me/sliverkiss_blog/1202",
+   "body": "蹲谷歌反重力（Antigravity）全员重置，可以关注这几个网站：\n\n额度重置追踪\n\n1. Agy Reset记录比较全\n   https://agyreset.com/zh/agy-quota\n\n2. AgyTracker更新比较快\n   https://agytracker.com/zh-CN\n\n3. AGY Resets支持重置预警\n   https://www.agyresets.com/zh-CN\n\n4. GeminiReset专门追踪 Gemini\n   https://geminireset.com/zh/\n\n5. Reset Gemini专门追踪 Antigravity 额度\n   https://resetgemini.com/zh/antigravity-quota/\n\n6. DidReset附带重置规则说明\n https://didreset.com/zh/guides/antigravity-quota-reset-time\n\n7. Reset Antigravity提供 RSS 和 API\n   https://reset-antigravity.com/zh/\n\n注意： 以上网站主要查看全员额度重置情况。个人额度可以在客户端「设置 → Models」中查看，也可以输入 \"/usage\" 查询。\n\n❤1👍1🤡1😍1",
+   "score": null,
    "comments": null,
    "tags": [
-    "GitHub"
+    "Telegram",
+    "sliverkiss_blog"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-01T16:07:15Z",
-   "timeAgo": "11 小时前"
+   "publishedAt": "2027-01-02T04:10:25Z",
+   "timeAgo": "2 小时前"
   },
   {
-   "id": "gh-AdityaGawande1-PromptShield",
-   "channel": "github",
-   "title": "AdityaGawande1/PromptShield · An automated LLM and AI Agent security testing framework that detects and prevents prompt…",
-   "summary": "An automated LLM and AI Agent security testing framework that detects and prevents prompt injection, jailbreaks, data leakage, and unsafe outputs using multi-layer detection, outp…",
-   "url": "https://github.com/AdityaGawande1/PromptShield",
-   "body": "# AdityaGawande1/PromptShield\n\nAn automated LLM and AI Agent security testing framework that detects and prevents prompt injection, jailbreaks, data leakage, and unsafe outputs using multi-layer detection, output validation, and incident monitoring.\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-01T15:53:44Z\n\nhttps://github.com/AdityaGawande1/PromptShield",
-   "score": 0,
+   "id": "tg-aigc1024-29035",
+   "channel": "telegram",
+   "title": "机器人时代来了之后，不敢想象世界会变成什么样。现在 ai 在数字世界带来的震撼会迁移到物理世界。",
+   "summary": "@aigc1024 ｜ 机器人时代来了之后，不敢想象世界会变成什么样。现在 ai 在数字世界带来的震撼会迁移到物理世界。 首先想到…农村自建房可以低成本建各种高难度的设计了。没准可以复兴中国传统建筑 @aigc1024",
+   "url": "https://t.me/aigc1024/29035",
+   "body": "机器人时代来了之后，不敢想象世界会变成什么样。现在 ai 在数字世界带来的震撼会迁移到物理世界。\n首先想到…农村自建房可以低成本建各种高难度的设计了。没准可以复兴中国传统建筑\n@aigc1024",
+   "score": null,
    "comments": null,
    "tags": [
-    "GitHub"
+    "Telegram",
+    "aigc1024"
    ],
    "pinned": false,
-   "publishedAt": "2027-01-01T15:53:44Z",
-   "timeAgo": "11 小时前"
-  },
-  {
-   "id": "gh-Greg-2600-uncensored-llm-book-audio-factory",
-   "channel": "github",
-   "title": "Greg-2600/uncensored-llm-book-audio-factory · Create full-length books (Markdown + PDF + audio) on any topic using an u…",
-   "summary": "Create full-length books (Markdown + PDF + audio) on any topic using an uncensored LLM",
-   "url": "https://github.com/Greg-2600/uncensored-llm-book-audio-factory",
-   "body": "# Greg-2600/uncensored-llm-book-audio-factory\n\nCreate full-length books (Markdown + PDF + audio) on any topic using an uncensored LLM\n\n- 星标：1\n- 语言：Python\n- 最近推送：2027-01-01T15:50:31Z\n\nhttps://github.com/Greg-2600/uncensored-llm-book-audio-factory",
-   "score": 1,
-   "comments": null,
-   "tags": [
-    "GitHub"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T15:50:31Z",
-   "timeAgo": "11 小时前"
-  },
-  {
-   "id": "gh-Silmaril-Security-sdk-python",
-   "channel": "github",
-   "title": "Silmaril-Security/sdk-python · Python SDK for Silmaril Firewall prompt injection and jailbreak detection",
-   "summary": "Python SDK for Silmaril Firewall prompt injection and jailbreak detection",
-   "url": "https://github.com/Silmaril-Security/sdk-python",
-   "body": "# Silmaril-Security/sdk-python\n\nPython SDK for Silmaril Firewall prompt injection and jailbreak detection\n\n- 星标：0\n- 语言：Python\n- 最近推送：2027-01-01T15:12:02Z\n\nhttps://github.com/Silmaril-Security/sdk-python",
-   "score": 0,
-   "comments": null,
-   "tags": [
-    "GitHub"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T15:12:02Z",
-   "timeAgo": "12 小时前"
-  },
-  {
-   "id": "gh-Anil-matcha-awesome-ai-video-models",
-   "channel": "github",
-   "title": "Anil-matcha/awesome-ai-video-models · AI video generation model comparison: Seedance, Wan, and MiniMax Hailuo, includin…",
-   "summary": "AI video generation model comparison: Seedance, Wan, and MiniMax Hailuo, including uncensored and Spicy routes by API, price, speed, and capability. Seedance 2.6 API & Seedance 3.…",
-   "url": "https://github.com/Anil-matcha/awesome-ai-video-models",
-   "body": "# Anil-matcha/awesome-ai-video-models\n\nAI video generation model comparison: Seedance, Wan, and MiniMax Hailuo, including uncensored and Spicy routes by API, price, speed, and capability. Seedance 2.6 API & Seedance 3.0 updates.\n\n- 星标：229\n- 语言：未知\n- 最近推送：2027-01-01T14:48:08Z\n- 话题：ai-video-generator、hailuo、hunyuanvideo、image-to-video\n\nhttps://github.com/Anil-matcha/awesome-ai-video-models",
-   "score": 229,
-   "comments": null,
-   "tags": [
-    "GitHub",
-    "ai-video-generator",
-    "hailuo",
-    "hunyuanvideo",
-    "image-to-video"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T14:48:08Z",
-   "timeAgo": "12 小时前"
-  },
-  {
-   "id": "gh-seiichi-yoshimune-VanGoat",
-   "channel": "github",
-   "title": "seiichi-yoshimune/VanGoat · Van Goat is a macOS SwiftUI image-generation studio with sd.cpp/mflux engines, LoRA/DoRA su…",
-   "summary": "Van Goat is a macOS SwiftUI image-generation studio with sd.cpp/mflux engines, LoRA/DoRA support, model libraries, uncensored models, prompt history, canvas editing, and a local H…",
-   "url": "https://github.com/seiichi-yoshimune/VanGoat",
-   "body": "# seiichi-yoshimune/VanGoat\n\nVan Goat is a macOS SwiftUI image-generation studio with sd.cpp/mflux engines, LoRA/DoRA support, model libraries, uncensored models, prompt history, canvas editing, and a local HTTP API. External inference tools and models are installed separately.\n\n- 星标：1\n- 语言：Swift\n- 最近推送：2027-01-01T14:31:07Z\n\nhttps://github.com/seiichi-yoshimune/VanGoat",
-   "score": 1,
-   "comments": null,
-   "tags": [
-    "GitHub"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T14:31:07Z",
-   "timeAgo": "12 小时前"
+   "publishedAt": "2027-01-02T02:26:14Z",
+   "timeAgo": "4 小时前"
   },
   {
    "id": "tg-aigc1024-29034",
@@ -1869,7 +1986,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T01:26:23Z",
-   "timeAgo": "1 小时前"
+   "timeAgo": "5 小时前"
   },
   {
    "id": "tg-QingLongAndroid-866",
@@ -1877,7 +1994,7 @@
    "title": "给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程 https://youtu.be/CKkzGsLMm58",
    "summary": "@QingLongAndroid ｜ 给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程 https://youtu.be/CKkzGsLMm58 YouTube 给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程 地址：http…",
    "url": "https://t.me/QingLongAndroid/866",
-   "body": "给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程 https://youtu.be/CKkzGsLMm58\n\n  YouTube\n\n  给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程\n\n  地址：https://gaojilingjuli.top/posts/muse-keenable-api-10-24159dc7/\n🚀 高速稳定,老牌子三网直连流媒体AI解锁支持VPS 推荐：\n1.https://bandwagonhost.com/aff.php?aff=15347 【搬瓦工】\n2.https://www.dmit.io/aff.php?aff=23946 【大妈】\n3.https://link.gaojilingjuli.top/CKQY6j 【vmrack】\n4.https://w…\n\n    144 views01:00",
+   "body": "给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程 https://youtu.be/CKkzGsLMm58\n\n  YouTube\n\n  给 Muse 接入免费搜索 API！不用绑卡 每月白送 10 万次搜索！支持X搜索 | Keenable 接入教程\n\n  地址：https://gaojilingjuli.top/posts/muse-keenable-api-10-24159dc7/\n🚀 高速稳定,老牌子三网直连流媒体AI解锁支持VPS 推荐：\n1.https://bandwagonhost.com/aff.php?aff=15347 【搬瓦工】\n2.https://www.dmit.io/aff.php?aff=23946 【大妈】\n3.https://link.gaojilingjuli.top/CKQY6j 【vmrack】\n4.https://w…\n\n    259 views01:00",
    "score": null,
    "comments": null,
    "tags": [
@@ -1886,7 +2003,75 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T01:00:25Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
+  },
+  {
+   "id": "tg-AI_News_CN-48552",
+   "channel": "telegram",
+   "title": "不到两年迎来三个孩子 OpenAI CEO奥特曼一家五口同框引热议",
+   "summary": "@AI_News_CN ｜ 不到两年迎来三个孩子 OpenAI CEO奥特曼一家五口同框引热议 1月2日，据预测市场平台Kalshi在社交平台X上发布的消息，OpenAI首席执行官萨姆·奥特曼（Sam Altman）透露，他与丈夫奥利弗·马尔赫林（Oliver Mulherin）于上周迎来了第三个孩子。 奥特曼与丈夫及三个孩子在家中观看电视（图源：X平台K…",
+   "url": "https://t.me/AI_News_CN/48552",
+   "body": "不到两年迎来三个孩子 OpenAI CEO奥特曼一家五口同框引热议\n\n1月2日，据预测市场平台Kalshi在社交平台X上发布的消息，OpenAI首席执行官萨姆·奥特曼（Sam Altman）透露，他与丈夫奥利弗·马尔赫林（Oliver Mulherin）于上周迎来了第三个孩子。\n\n奥特曼与丈夫及三个孩子在家中观看电视（图源：X平台Kalshi账号）\n\n照片显示，奥特曼与丈夫身穿印有红色汽车图案的同款睡衣，和三个孩子一起坐在客厅沙发上观看电视。奥特曼怀中抱着一名婴儿，另外两个孩子则依偎在丈夫身旁。\n\n该消息随后登上X平台热门话题，相关帖子一度达到约3900条，引发网友热议。\n\n2024年初，奥特曼与马尔赫林在夏威夷举行婚礼。2025年2月，奥特曼宣布两人迎来了第一个孩子。如今，距离首次成为父亲尚不足两年，两人的家庭已经增至五口。\n\n事实上，奥特曼此前就曾公开表达过希望拥有多个孩子的愿望。\n\n奥特曼接受美国《名利场》杂志专访（图源：《名利场》视频截图）\n\n2026年，奥特曼在接受美国《名利场》杂志专访时，被主持人问及是否计划要更多孩子，他毫不犹豫地给出了肯定的回答。\n\n不过，当主持人进一步追问具体想要几个孩子时，奥特曼坦言，即便是从一个孩子增加到两个孩子，他和丈夫就已经开始为如何分配时间而犯难。\n\n“如果我有无限的时间，我会想要很多孩子。但我希望能够充分陪伴每一个孩子，我知道奥利也是这么想的，这将成为限制因素。”\n\n奥特曼还打趣道：“考虑到时间有限，我不会有一支孩子大军。”\n\n奥特曼称，如果时间无限，自己希望拥有很多孩子（图源：《名利场》采访实录）\n\n作为全球最知名的AI企业掌门人之一，奥特曼在育儿过程中也频繁使用自家产品ChatGPT。\n\n2025年12月，奥特曼在参加美国脱口秀节目《吉米今夜秀》时坦言，自己很难想象，如果没有ChatGPT，该如何摸索着照顾一个新生儿。\n\n他还分享了一段育儿经历。一次聚会上，奥特曼听到其他家长说，自己六个月大的孩子已经能够到处爬行，而他的儿子尚未达到这一阶段，这让他一度感到焦虑，随后便向ChatGPT寻求帮助。\n\n奥特曼还曾调侃，面对一个几乎掌握人类所有知识的AI系统，自己却经常向它询问孩子为什么喜欢把披萨扔到地上并哈哈大笑之类的问题。\n\nvia cnBeta.COM - 中文业界资讯站 (author: 稿源：凤凰网科技)",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "AI_News_CN"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T00:24:27Z",
+   "timeAgo": "6 小时前"
+  },
+  {
+   "id": "tg-AI_News_CN-48555",
+   "channel": "telegram",
+   "title": "AI一瞬间干完两个月的活 微软资深开发者感慨：学一辈子的本事没用了",
+   "summary": "@AI_News_CN ｜ AI一瞬间干完两个月的活 微软资深开发者感慨：学一辈子的本事没用了 参与GitHub Copilot多项功能发布的微软首席开发者布道师Burke Holland近日发文称，随着AI能够按需生成应用程序，软件工程技能在很大程度上已经失去了价值。Holland曾分享自己使用Claude Opus 4.5开发软件的经历，短短几个小时，…",
+   "url": "https://t.me/AI_News_CN/48555",
+   "body": "AI一瞬间干完两个月的活 微软资深开发者感慨：学一辈子的本事没用了\n\n参与GitHub Copilot多项功能发布的微软首席开发者布道师Burke Holland近日发文称，随着AI能够按需生成应用程序，软件工程技能在很大程度上已经失去了价值。Holland曾分享自己使用Claude Opus 4.5开发软件的经历，短短几个小时，他就让AI为一款屏幕录制工具实现了视频录制、裁剪和编辑等功能，这样的开发效率让他颇为兴奋。\n\n更令他吃惊的是，他在家安装百叶窗时，让AI为妻子的生意开发了一款能够自动生成文案、定时发布照片的iPhone应用。\n\n等百叶窗装好，应用已经可以运行，而此前他曾利用晚上的时间花了两个月尝试开发类似功能，Holland坦言自己甚至并不会Swift语言。\n\n但如今他使用软件的习惯也彻底变了，遇到新的需求，他不再寻找别人开发的工具，而是直接让Claude Opus现场生成一个，就算只用一次也无所谓。\n\n为了不再使用Word和Google Docs，他还开发了支持在线协作的Markdown编辑工具。\n\n在Holland看来，这不仅削弱了编程技能的稀缺性，还会冲击软件公司的商业模式，用户既然能够以较低成本制作所需的工具，就未必愿意购买现成的软件。\n\n他认为，每月10美元的OpenCode订阅搭配DeepSeek V4.1 Flash，已经有望满足自己绝大多数软件开发需求。\n\n就连AI编程工具本身也面临竞争，他举例称，微软近期发布的Freehand仅用约200词的提示和一个命令行工具，就在特定测试中超过了多款成熟的AI编程工具。\n\nHolland认为，Photoshop等大型专业软件以及需要遵循法规、通过认证的行业软件，目前仍有生存空间，因为真正难以复制的是其中积累的专业知识和合规经验。\n\n让Holland感到沮丧的是，过去看到别人开发出一款出色的应用，他会惊叹于对方的技术能力，而现在，只要向AI提出相似的需求，自己就能尝试做出同样的工具。\n\nvia cnBeta.COM - 中文业界资讯站 (author: 稿源：快科技)\n\n❤1",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "AI_News_CN"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T00:24:27Z",
+   "timeAgo": "6 小时前"
+  },
+  {
+   "id": "tg-AI_News_CN-48551",
+   "channel": "telegram",
+   "title": "美国候任众议院议长杰弗里斯呼吁暂停先进AI模型开发",
+   "summary": "@AI_News_CN ｜ 美国候任众议院议长杰弗里斯呼吁暂停先进AI模型开发 据《金融时报》报道，美国民主党众议员哈基姆·杰弗里斯(Hakeem Jeffries)呼吁AI公司暂停先进模型的开发。杰弗里斯即将出任美国众议院议长，他的这一呼吁释放了迄今为止最明确的信号，表明大型科技公司与民主党主导的新一届美国国会即将展开一场较量。 杰弗里斯 杰弗里斯在接受…",
+   "url": "https://t.me/AI_News_CN/48551",
+   "body": "美国候任众议院议长杰弗里斯呼吁暂停先进AI模型开发\n\n据《金融时报》报道，美国民主党众议员哈基姆·杰弗里斯(Hakeem Jeffries)呼吁AI公司暂停先进模型的开发。杰弗里斯即将出任美国众议院议长，他的这一呼吁释放了迄今为止最明确的信号，表明大型科技公司与民主党主导的新一届美国国会即将展开一场较量。\n\n杰弗里斯\n\n杰弗里斯在接受《金融时报》采访时表示称：“我们需要放慢并暂停这些先进模型的开发，直到我们能够将美国人民和全人类的安全置于核心位置。”\n\n他还表示，自己正密切关注市场上有关“AI泡沫”正在形成的担忧。\n\n美国民主党即将接管国会。权力更迭预示着美国将对AI行业实施更严格的监管。AI行业去年推动了美国经济增长，但也引发了美国公众日益加剧的担忧。\n\n过去两年，特朗普和共和党人选择与硅谷站在一起。在去年11月的中期选举中，民主党利用选民对AI威胁就业以及数据中心快速扩张日益增长的不安情绪，赢得了选举。近期发生的黑客事件也凸显出公众对这项技术安全性的担忧不断加剧，以及它对网络安全构成的威胁。\n\n56岁的杰弗里斯试图把即将接管国会的民主党的做法，与近年来AI不受约束的发展模式形成对比。他表示，这种发展模式导致了“失控行为事件一再发生”。\n\n民主党将对AI开发采取更强硬立场的一个迹象是，Anthropic、OpenAI、Alphabet、Meta和SpaceX的负责人均已被传唤，将于2月9日在众议院能源和商业委员会作证。包括Anthropic CEO达里奥·阿莫代伊(Dario Amodei)在内的AI巨头领袖都支持控制最先进模型的开发速度，但并未支持暂停开发。\n\n华尔街分析师预计，2027年仅五家科技巨头的资本支出总额就将达到1.2万亿美元，主要用于AI基础设施，凸显出它们押注AI所涉及的巨大财务风险。\n\n杰弗里斯谈及市场崩盘和经济整体放缓的风险时表示：“我们必须确保，普通美国民众不会因经济下行而受到伤害，而这种经济下行可能是由美国国内一些人的不负责任行为所引发的。这些人始终只顾自身利益，而不关心美国人民的福祉。”\n\nvia cnBeta.COM - 中文业界资讯站 (author: 稿源：凤凰网科技)",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "AI_News_CN"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T00:24:25Z",
+   "timeAgo": "6 小时前"
+  },
+  {
+   "id": "tg-AI_News_CN-48550",
+   "channel": "telegram",
+   "title": "亿粉游戏博主自制AI模型遭OpenAI反复封号",
+   "summary": "@AI_News_CN ｜ 亿粉游戏博主自制AI模型遭OpenAI反复封号 拥有1.09亿YouTube订阅用户的瑞典知名视频博主PewDiePie近日发布了自己的AI模型Ajax-9B。他在最新视频中透露，继此前两次被OpenAI封号后，他又被封了至少12次，并公开表达了对中国AI开源路线的支持。 “这就是为什么我一直站在中国AI这边，因为他们真正秉持着…",
+   "url": "https://t.me/AI_News_CN/48550",
+   "body": "亿粉游戏博主自制AI模型遭OpenAI反复封号\n\n拥有1.09亿YouTube订阅用户的瑞典知名视频博主PewDiePie近日发布了自己的AI模型Ajax-9B。他在最新视频中透露，继此前两次被OpenAI封号后，他又被封了至少12次，并公开表达了对中国AI开源路线的支持。\n\n“这就是为什么我一直站在中国AI这边，因为他们真正秉持着AI开源的理念。我觉得这太棒了。”PewDiePie本名费利克斯·谢尔贝格（Felix Kjellberg），早年凭借游戏解说视频在全球走红。去年10月，他首次展示了自己开发的本地AI模型Ajax，并透露在开发过程中，OpenAI曾两次封禁他的账号。他当时试图通过蒸馏让小模型学习大模型推理能力。\n\n—— 凤凰网科技\n\nvia 风向旗参考快讯 - Telegram Channel",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "AI_News_CN"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T00:20:22Z",
+   "timeAgo": "6 小时前"
   },
   {
    "id": "tg-AI_News_CN-48549",
@@ -1894,7 +2079,7 @@
    "title": "亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边”",
    "summary": "@AI_News_CN ｜ 亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边” via cnBeta.COM - 中文业界资讯站 (author: 稿源：凤凰网科技) Telegraph 亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边” 1月2日，拥有1.09亿YouTube订阅用户的瑞典知名视频博主PewDiePie…",
    "url": "https://t.me/AI_News_CN/48549",
-   "body": "亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边”\n\nvia cnBeta.COM - 中文业界资讯站 (author: 稿源：凤凰网科技)\n\n  Telegraph\n\n  亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边”\n\n  1月2日，拥有1.09亿YouTube订阅用户的瑞典知名视频博主PewDiePie近日发布了自己的AI模型Ajax-9B。他在最新视频中透露，继此前两次被OpenAI封号后，他又被封了至少12次，并公开表达了对中国AI开源路线的支持。 “这就是为什么我一直站在中国AI这边，因为他们真正秉持着AI开源的理念。我觉得这太棒了。”PewDiePie在视频中表示。北京时间1月2日凌晨，美国科技记者泰勒·洛伦兹（Taylor Lorenz）也在社交平台X上转发了他的这番言论。 PewDiePie本名费利克斯·谢尔贝格（Felix…\n\n    81 views00:14",
+   "body": "亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边”\n\nvia cnBeta.COM - 中文业界资讯站 (author: 稿源：凤凰网科技)\n\n  Telegraph\n\n  亿粉游戏博主自制AI遭OpenAI反复封号 直言“我站中国AI这边”\n\n  1月2日，拥有1.09亿YouTube订阅用户的瑞典知名视频博主PewDiePie近日发布了自己的AI模型Ajax-9B。他在最新视频中透露，继此前两次被OpenAI封号后，他又被封了至少12次，并公开表达了对中国AI开源路线的支持。 “这就是为什么我一直站在中国AI这边，因为他们真正秉持着AI开源的理念。我觉得这太棒了。”PewDiePie在视频中表示。北京时间1月2日凌晨，美国科技记者泰勒·洛伦兹（Taylor Lorenz）也在社交平台X上转发了他的这番言论。 PewDiePie本名费利克斯·谢尔贝格（Felix…\n\n    114 views00:14",
    "score": null,
    "comments": null,
    "tags": [
@@ -1903,7 +2088,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:14:23Z",
-   "timeAgo": "2 小时前"
+   "timeAgo": "6 小时前"
   },
   {
    "id": "tg-AI_News_CN-48548",
@@ -1920,7 +2105,41 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:10:20Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "6 小时前"
+  },
+  {
+   "id": "tg-kejiribao-6855",
+   "channel": "telegram",
+   "title": "📊 Plaud 承认黑客可能读取了你的私人录音",
+   "summary": "@kejiribao ｜ 📊 Plaud 承认黑客可能读取了你的私人录音 Plaud 宣布数据泄露，黑客已实际访问部分录音、转写与 AI 摘要，全球超 300 万用户受潜在影响。 📰 Plaud 正式确认发生数据泄露，且黑客已实际访问到用户数据，而不只是系统漏洞。原文提到“某些录音”被访问，但没有给出具体数量或范围。Plaud 是独立 AI 录音笔与笔记设…",
+   "url": "https://t.me/kejiribao/6855",
+   "body": "📊 Plaud 承认黑客可能读取了你的私人录音\n\nPlaud 宣布数据泄露，黑客已实际访问部分录音、转写与 AI 摘要，全球超 300 万用户受潜在影响。\n\n📰 Plaud 正式确认发生数据泄露，且黑客已实际访问到用户数据，而不只是系统漏洞。原文提到“某些录音”被访问，但没有给出具体数量或范围。Plaud 是独立 AI 录音笔与笔记设备的热门品牌，产品包括 AI 胸针、卡片形录音器和新款 AI 录音耳机，用户超过 300 万。\n事件时间线中，原文只写到 12 月 15 日这一节点，后续细节被截断。风险在于，泄露内容可能覆盖完整录音、文字转写乃至 AI 摘要，涉及用户对他人或自己的私下对话。若你用过 Plaud 设备，应尽快改密码、开启双重验证，并留意官方后续通知；敏感对话建议走加密或本地存储。\n\n#Plaud #数据泄露 #AI录音笔 #隐私安全 #录音设备\n\n👍1🔥1",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "kejiribao"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T00:01:21Z",
+   "timeAgo": "7 小时前"
+  },
+  {
+   "id": "tg-kejiribao-6854",
+   "channel": "telegram",
+   "title": "📊 谷歌 Antigravity 再次重置 Gemini 配额",
+   "summary": "@kejiribao ｜ 📊 谷歌 Antigravity 再次重置 Gemini 配额 谷歌 Antigravity 向全体用户再次重置 Gemini 配额，每周刷新时间保持不变。 谷歌 Antigravity 面向全体用户再次重置了 Gemini 配额，属于额外补发的一次重置，并非按周刷新机制本身发生改变，每周刷新时间依旧照常。对于配额已用尽的用户，这…",
+   "url": "https://t.me/kejiribao/6854",
+   "body": "📊 谷歌 Antigravity 再次重置 Gemini 配额\n\n谷歌 Antigravity 向全体用户再次重置 Gemini 配额，每周刷新时间保持不变。\n\n谷歌 Antigravity 面向全体用户再次重置了 Gemini 配额，属于额外补发的一次重置，并非按周刷新机制本身发生改变，每周刷新时间依旧照常。对于配额已用尽的用户，这次重置意味着可以立刻恢复调用 Gemini 的能力，无需等到下一个刷新周期。\n\n#Google Antigravity #Gemini #配额重置 #AI编程\n\n❤2👍1🔥1",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "kejiribao"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-02T00:00:52Z",
+   "timeAgo": "7 小时前"
   },
   {
    "id": "tg-kejiribao-6853",
@@ -1937,7 +2156,24 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-02T00:00:31Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
+  },
+  {
+   "id": "tg-aiclub_id-678",
+   "channel": "telegram",
+   "title": "⏰ Claude Usage Dihitung Setengah, Berakhir 4 Januari 07.00 WIB ⏰",
+   "summary": "@aiclub_id ｜ ⏰ Claude Usage Dihitung Setengah, Berakhir 4 Januari 07.00 WIB ⏰ Gengs, yang langganan Claude berbayar: sejak 21 Desember usage kamu dihitung setengah ke limit 5 jam…",
+   "url": "https://t.me/aiclub_id/678",
+   "body": "⏰ Claude Usage Dihitung Setengah, Berakhir 4 Januari 07.00 WIB ⏰\n\nGengs, yang langganan Claude berbayar: sejak 21 Desember usage kamu dihitung setengah ke limit 5 jam dan mingguan. Promo liburannya berakhir 3 Januari 16.00 PT, alias 4 Januari 07.00 WIB.\n\nSesudah itu kerja yang sama mengisi bar dua kali lebih cepat. Harga tidak berubah, yang berubah cara ngitungnya.\n\nCatatan jujur: berlaku Pro, Max, Ultra, Team, dan Enterprise seat-based, asal akun dibuat sebelum 21 Desember 10.00 PT. Free dan API tidak termasuk. Fable di Pro tetap lewat usage credits.\n\n👉 Detail resmi: https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion\n━━━━━━━━━━━━━━━\n👑 AI Token Free & Unlimited Murah:\nsupertoken.id - @supertokenai\n👑 Bot & Chat area:\n@aiclubstorebot - @aiclubidchat\n#Claude #AICLUB",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "aiclub_id"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-01T23:48:02Z",
+   "timeAgo": "7 小时前"
   },
   {
    "id": "tg-aigc1024-29032",
@@ -1954,7 +2190,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:25:11Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "tg-AI_News_CN-48547",
@@ -1971,7 +2207,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:13:21Z",
-   "timeAgo": "3 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "tg-AI_News_CN-48546",
@@ -1988,24 +2224,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T23:11:25Z",
-   "timeAgo": "4 小时前"
-  },
-  {
-   "id": "tg-AI_News_CN-48545",
-   "channel": "telegram",
-   "title": "🔄 Antigravity 重置已完成",
-   "summary": "@AI_News_CN ｜ 🔄 Antigravity 重置已完成 全部用户 | 2027/1/2 06:48 Varun Mohan 宣布以重置 Antigravity 上全部 Gemini 配额来开启新的一年，并预告 2027 年将有大量更新。 重置追踪页 | 查看原推 via AI情报局 | 全球 AI 动态简报 - Telegram Channel",
-   "url": "https://t.me/AI_News_CN/48545",
-   "body": "🔄 Antigravity 重置已完成\n\n全部用户 | 2027/1/2 06:48\n\nVarun Mohan 宣布以重置 Antigravity 上全部 Gemini 配额来开启新的一年，并预告 2027 年将有大量更新。\n\n重置追踪页 | 查看原推\n\nvia AI情报局 | 全球 AI 动态简报 - Telegram Channel",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "AI_News_CN"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T23:00:21Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "7 小时前"
   },
   {
    "id": "tg-aiclub_id-677",
@@ -2022,41 +2241,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:58:24Z",
-   "timeAgo": "4 小时前"
-  },
-  {
-   "id": "tg-AI_News_CN-48544",
-   "channel": "telegram",
-   "title": "[Grok: Grok in X] Some Grok replies on X are delayed or missing",
-   "summary": "@AI_News_CN ｜ [Grok: Grok in X] Some Grok replies on X are delayed or missing Status: ACTIVE Severity: info ---------------------- Updates: Fri, 01 Jan 2027 21:44:23 GMT Investiga…",
-   "url": "https://t.me/AI_News_CN/48544",
-   "body": "[Grok: Grok in X] Some Grok replies on X are delayed or missing\n\nStatus: ACTIVE\n\nSeverity: info\n\n----------------------\n\nUpdates:\n\nFri, 01 Jan 2027 21:44:23 GMT\n\nInvestigating\n\nWe are investigating an issue causing some Grok replies on X to be delayed or not posted.\n\nvia SpaceXAI System Status",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "AI_News_CN"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T21:50:20Z",
-   "timeAgo": "5 小时前"
-  },
-  {
-   "id": "tg-AI_News_CN-48543",
-   "channel": "telegram",
-   "title": "LiteLLM v1.116 新增 Google Cloud 上的 Claude、Claude Code 支持、Agent 记忆测试版与 Salt 密钥轮换",
-   "summary": "@AI_News_CN ｜ LiteLLM v1.116 新增 Google Cloud 上的 Claude、Claude Code 支持、Agent 记忆测试版与 Salt 密钥轮换 LiteLLM v1.116 将 Google Cloud 上的 Claude 作为新提供商，支持通过 Claude 订阅使用 Claude Code，推出可按内容搜索的…",
-   "url": "https://t.me/AI_News_CN/48543",
-   "body": "LiteLLM v1.116 新增 Google Cloud 上的 Claude、Claude Code 支持、Agent 记忆测试版与 Salt 密钥轮换\n\nLiteLLM v1.116 将 Google Cloud 上的 Claude 作为新提供商，支持通过 Claude 订阅使用 Claude Code，推出可按内容搜索的 Agent 记忆测试版，支持无需重建数据库的 Salt 密钥轮换，并移除 Assistants API 改用 Responses API。\n\n内容详情 · 原文链接\n\nvia AI情报局 | 全球 AI 动态简报 - Telegram Channel",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "AI_News_CN"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T21:26:21Z",
-   "timeAgo": "5 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "tg-aigc1024-29031",
@@ -2073,7 +2258,41 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T21:22:51Z",
-   "timeAgo": "5 小时前"
+   "timeAgo": "9 小时前"
+  },
+  {
+   "id": "tg-AI2232-1062",
+   "channel": "telegram",
+   "title": "TG必备的搜索引擎，快搜kuai帮你发现有趣群组、频道、视频、音乐、电影、新闻 | Find cool stuff all in one bot!",
+   "summary": "@AI2232 ｜ TG必备的搜索引擎，快搜kuai帮你发现有趣群组、频道、视频、音乐、电影、新闻 | Find cool stuff all in one bot! 机器人：@kuai 👉 https://t.me/kuai?start=a_3XC22WX_pn_d03f76cba34e4786b4991aa52ba056f4 👍2🔥2❤1",
+   "url": "https://t.me/AI2232/1062",
+   "body": "TG必备的搜索引擎，快搜kuai帮你发现有趣群组、频道、视频、音乐、电影、新闻 | Find cool stuff all in one bot!\n\n机器人：@kuai\n\n👉 https://t.me/kuai?start=a_3XC22WX_pn_d03f76cba34e4786b4991aa52ba056f4\n\n👍2🔥2❤1",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "AI2232"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-01T20:25:50Z",
+   "timeAgo": "10 小时前"
+  },
+  {
+   "id": "tg-AI2232-1061",
+   "channel": "telegram",
+   "title": "🔹 四人几周造出开源万亿参数模型",
+   "summary": "@AI2232 ｜ 🔹 四人几周造出开源万亿参数模型 River AI 推出 River-1-Base 开源权重语言模型，百万 token 上下文、2.66 万亿参数，四人几周完成，硬件投入不足 800 万美元。 🔹 结论：River AI 发布 River-1-Base，一个开放权重的语言模型，上下文窗口达 100 万 token，总参数 2.66 万亿…",
+   "url": "https://t.me/AI2232/1061",
+   "body": "🔹 四人几周造出开源万亿参数模型\n\nRiver AI 推出 River-1-Base 开源权重语言模型，百万 token 上下文、2.66 万亿参数，四人几周完成，硬件投入不足 800 万美元。\n\n🔹 结论：River AI 发布 River-1-Base，一个开放权重的语言模型，上下文窗口达 100 万 token，总参数 2.66 万亿，其中 52.8 亿为激活参数。模型权重已在 Hugging Face 公开。团队规模仅四人，研发周期数周，硬件花费不到 800 万美元，主打更高效的 AI 训练路径。\n🔹 关键要点：River AI 在博客中称，River-1-Base 在它测试过的所有开源模型中表现最好。在未见过的新代码数据上，该模型取得了最低的损失值（损失以比特为单位衡量），说明其代码泛化能力受到重视。参数规模与激活参数的比例显示它采用稀疏激活架构，推理时只调用一小部分参数，这也是「更高效训练」主张的技术基础。\n🔹 限制与风险：目前公开的评测仅限于 River AI 自己测试的少数开源模型，缺少与闭源前沿模型的横向对比。代码任务上的低损失只是单一指标，不能等同于整体能力领先。百万 token 上下文和万亿级参数的实际推理成本、部署门槛，以及「四人几周」这一训练效率说法能否被第三方复现，原文均未给出细节，来源数据待核实。\n\n#River-1-Base #River AI #开源权重模型 #稀疏激活架构 #高效训练\n\n❤6👍3🔥3",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "AI2232"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-01T20:25:49Z",
+   "timeAgo": "10 小时前"
   },
   {
    "id": "tg-AI2232-1060",
@@ -2090,24 +2309,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T20:25:26Z",
-   "timeAgo": "6 小时前"
-  },
-  {
-   "id": "tg-AI_News_CN-48542",
-   "channel": "telegram",
-   "title": "OpenCode 12 月处理 1.5 千万亿 token，环比增长近 40%",
-   "summary": "@AI_News_CN ｜ OpenCode 12 月处理 1.5 千万亿 token，环比增长近 40% OpenCode 12 月处理了 1.5 千万亿 token，较 11 月增长近 40%，其中 DeepSeek V4.1 Flash 1214 用量领先。团队表示大部分工作由 Gemini 和 DeepSeek 完成，这两个模型目前仍支撑其维护与持…",
-   "url": "https://t.me/AI_News_CN/48542",
-   "body": "OpenCode 12 月处理 1.5 千万亿 token，环比增长近 40%\n\nOpenCode 12 月处理了 1.5 千万亿 token，较 11 月增长近 40%，其中 DeepSeek V4.1 Flash 1214 用量领先。团队表示大部分工作由 Gemini 和 DeepSeek 完成，这两个模型目前仍支撑其维护与持续开发。\n\n内容详情 · 原文链接\n\nvia AI情报局 | 全球 AI 动态简报 - Telegram Channel",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "AI_News_CN"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T19:31:22Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "10 小时前"
   },
   {
    "id": "tg-AISecHub-5026",
@@ -2124,7 +2326,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:14:29Z",
-   "timeAgo": "7 小时前"
+   "timeAgo": "11 小时前"
   },
   {
    "id": "tg-aigc1024-29030",
@@ -2141,24 +2343,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T18:41:00Z",
-   "timeAgo": "8 小时前"
-  },
-  {
-   "id": "tg-aigc1024-29029",
-   "channel": "telegram",
-   "title": "老马算是学到了微商真谛，给几个x创作者新账号大笔奖励，让他们晒单炫富，可怜的韭菜本来口袋里就没几个钢镚，还像疯了一样充钱涌入这个赛道，微商还有清晰的多级可计算分红，老马倒好，完全黑箱操作给谁奖励，AI真牛叉。",
-   "summary": "@aigc1024 ｜ 老马算是学到了微商真谛，给几个x创作者新账号大笔奖励，让他们晒单炫富，可怜的韭菜本来口袋里就没几个钢镚，还像疯了一样充钱涌入这个赛道，微商还有清晰的多级可计算分红，老马倒好，完全黑箱操作给谁奖励，AI真牛叉。 马斯克的最新动态 @dlxw1024 ChatGPT·Claude·Gemini @usaaiup 特朗普的最新动态 @tr…",
-   "url": "https://t.me/aigc1024/29029",
-   "body": "老马算是学到了微商真谛，给几个x创作者新账号大笔奖励，让他们晒单炫富，可怜的韭菜本来口袋里就没几个钢镚，还像疯了一样充钱涌入这个赛道，微商还有清晰的多级可计算分红，老马倒好，完全黑箱操作给谁奖励，AI真牛叉。\n\n马斯克的最新动态 @dlxw1024\nChatGPT·Claude·Gemini @usaaiup\n特朗普的最新动态 @trumpmoment",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "aigc1024"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T18:30:44Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "tg-seeallochnaya-4114",
@@ -2175,7 +2360,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T17:38:16Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "tg-aiclub_id-676",
@@ -2192,24 +2377,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T17:16:37Z",
-   "timeAgo": "9 小时前"
-  },
-  {
-   "id": "tg-aigc1024-29028",
-   "channel": "telegram",
-   "title": "那啥，如果大家不想自己的ChatGPT对数据用于训练模型和共享的，可以在设置里面分别关闭为所有用户改进模型和打开全局隐私控制（虽然不知道他们openai是不是真的会遵守就是了）。",
-   "summary": "@aigc1024 ｜ 那啥，如果大家不想自己的ChatGPT对数据用于训练模型和共享的，可以在设置里面分别关闭为所有用户改进模型和打开全局隐私控制（虽然不知道他们openai是不是真的会遵守就是了）。 @aigc1024",
-   "url": "https://t.me/aigc1024/29028",
-   "body": "那啥，如果大家不想自己的ChatGPT对数据用于训练模型和共享的，可以在设置里面分别关闭为所有用户改进模型和打开全局隐私控制（虽然不知道他们openai是不是真的会遵守就是了）。\n@aigc1024",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "aigc1024"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T16:14:35Z",
-   "timeAgo": "10 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "tg-denissexy-11933",
@@ -2226,15 +2394,15 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T15:49:16Z",
-   "timeAgo": "11 小时前"
+   "timeAgo": "15 小时前"
   },
   {
    "id": "tg-sliverkiss_blog-1199",
    "channel": "telegram",
    "title": "验手机号即可用，Deepseek v4.1 flash 每天100万token，其他模型400万token，早上8点重置。",
-   "summary": "@sliverkiss_blog ｜ 验手机号即可用，Deepseek v4.1 flash 每天100万token，其他模型400万token，早上8点重置。 https://docs.munito.ai/rate-limits #ai #白嫖 😁3❤2",
+   "summary": "@sliverkiss_blog ｜ 验手机号即可用，Deepseek v4.1 flash 每天100万token，其他模型400万token，早上8点重置。 https://docs.munito.ai/rate-limits #ai #白嫖 😁4❤2",
    "url": "https://t.me/sliverkiss_blog/1199",
-   "body": "验手机号即可用，Deepseek v4.1 flash 每天100万token，其他模型400万token，早上8点重置。\n\nhttps://docs.munito.ai/rate-limits\n\n#ai #白嫖\n\n😁3❤2",
+   "body": "验手机号即可用，Deepseek v4.1 flash 每天100万token，其他模型400万token，早上8点重置。\n\nhttps://docs.munito.ai/rate-limits\n\n#ai #白嫖\n\n😁4❤2",
    "score": null,
    "comments": null,
    "tags": [
@@ -2243,41 +2411,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T15:46:40Z",
-   "timeAgo": "11 小时前"
-  },
-  {
-   "id": "tg-aigc1024-29026",
-   "channel": "telegram",
-   "title": "GDP 是个好的 benchmark吗？",
-   "summary": "@aigc1024 ｜ GDP 是个好的 benchmark吗？ 答案显而易见吧",
-   "url": "https://t.me/aigc1024/29026",
-   "body": "GDP 是个好的 benchmark吗？\n答案显而易见吧",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "aigc1024"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T15:26:38Z",
-   "timeAgo": "11 小时前"
-  },
-  {
-   "id": "tg-aigc1024-29022",
-   "channel": "telegram",
-   "title": "熬夜刷手机到凌晨两点，顺手拿「伦敦政经研究证明晚睡智商高」安慰自己——这篇 2009 年的老论文，我把原文和后续大样本研究全扒了一遍，真相其实挺扎心。",
-   "summary": "@aigc1024 ｜ 熬夜刷手机到凌晨两点，顺手拿「伦敦政经研究证明晚睡智商高」安慰自己——这篇 2009 年的老论文，我把原文和后续大样本研究全扒了一遍，真相其实挺扎心。 先说结论：「晚睡 = 智商高」被夸大了十倍，真正管用的现实版「大睡理论」，重点在睡够 7–9 小时，根本不在几点睡。 网传帖里漏掉了原论文（Kanazawa & Perina, 20…",
-   "url": "https://t.me/aigc1024/29022",
-   "body": "熬夜刷手机到凌晨两点，顺手拿「伦敦政经研究证明晚睡智商高」安慰自己——这篇 2009 年的老论文，我把原文和后续大样本研究全扒了一遍，真相其实挺扎心。\n先说结论：「晚睡 = 智商高」被夸大了十倍，真正管用的现实版「大睡理论」，重点在睡够 7–9 小时，根本不在几点睡。\n网传帖里漏掉了原论文（Kanazawa & Perina, 2009）的三个硬伤：\n1. 最吸睛的时间数据传歪了\n原论文里，智商 > 125 组工作日的平均睡点其实是 00:29，只比 < 75 组（23:41）晚了 48 分钟。网上传的「凌晨 1:44」其实是周末数据。算上控制变量，智商每高 15 分，平均只晚睡约 7 分钟，连作者自己在原文里都坦承效应量极小。\n2. 测的不是完整智商，睡眠数据还有 20% 靠猜\n研究用的是青少年图片词汇测试（PPVT），作者明确写着它测的是语言词汇而非一般智力；更离谱的是，20.2% 的受访者把工作日睡点填成了中午 12 点左右，作者只能假设他们填反了 AM/PM，手工批量改成了午夜。\n3. 因果方向完全反了，成绩还倒挂\n论文跑的是「青少年分高预测成年后略偏晚睡」，绝不是熬夜能把人熬聪明。后来 Preckel（2011）做完元分析，夜猫子和认知能力的相关系数只有 r = 0.08（微弱到没法判断任何具体的人）；反倒在学校真实成绩上，早起型明显更好（r = +0.16 vs 夜猫子 -0.14）。\n那现实版「大睡理论」到底有没有用？\n2024 年帝国理工学院分析 UK Biobank 26,820 人的研究给出了更靠谱的答案：自然偏晚睡的人群在认知测试里确实略高一点点（0.075–0.135 个标准差，中间型几乎一样高），但真正决定脑子好不好使的分水岭是睡眠时长——睡少于 7 小时，或者多于 9 小时，记忆力、推理和反应速度都会明显往下掉。\n说白了，早起鸟和夜猫子各有聪明人。能帮大脑拉满状态的，从来不是硬学别人五点起床，也不是顶着困意硬熬到两点，而是摸清自己最清醒的时段去干重活，然后老老实实睡够 7–9 小时。\n\niOS限免 @dayonegg\n薅羊毛 @stayatvb\n树洞吐槽 @linkxmg",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "aigc1024"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T15:04:48Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "15 小时前"
   },
   {
    "id": "tg-NoLimitAIHub-70",
@@ -2294,7 +2428,24 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:51:26Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
+  },
+  {
+   "id": "tg-pythontrendingweekly-879",
+   "channel": "telegram",
+   "title": "WeKnora：腾讯开源的 LLM 知识库平台",
+   "summary": "@pythontrendingweekly ｜ WeKnora：腾讯开源的 LLM 知识库平台 腾讯开源的企业级知识平台，把原始文档做成可查询的 RAG、能自主推理的智能体和自我维护的 Wiki 三部分，用 Docker Compose 一条命令即可自托管，还能用 --profile 按需加挂 neo4j 图数据库与 minio 对象存储。适合想私有化部署…",
+   "url": "https://t.me/pythontrendingweekly/879",
+   "body": "WeKnora：腾讯开源的 LLM 知识库平台\n\n腾讯开源的企业级知识平台，把原始文档做成可查询的 RAG、能自主推理的智能体和自我维护的 Wiki 三部分，用 Docker Compose 一条命令即可自托管，还能用 --profile 按需加挂 neo4j 图数据库与 minio 对象存储。适合想私有化部署知识库问答的团队，最新 v0.9.3 把模型用量与预算追踪落到具体智能体、知识库和定时任务，也能接入微信公众号、小程序等场景（star 40K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - Tencent/WeKnora: Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning…\n\n  Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki. - Tencent/WeKnora\n\n    80 views14:21",
+   "score": null,
+   "comments": null,
+   "tags": [
+    "Telegram",
+    "pythontrendingweekly"
+   ],
+   "pinned": false,
+   "publishedAt": "2027-01-01T14:21:42Z",
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-AI2232-1059",
@@ -2311,7 +2462,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:20:57Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-878",
@@ -2319,7 +2470,7 @@
    "title": "ai-pose-gallery-zh：AI 角色参考图库与合成工作台",
    "summary": "@pythontrendingweekly ｜ ai-pose-gallery-zh：AI 角色参考图库与合成工作台 把原本分散在三个日文站点的 AI 绘画参考图库合并成中文工作台，收录 1,000 张角色设定卡、1,439 张姿势图（各配深度图）和 3,224 套服装，可在合成台里自由组合人像、服装与姿势直接出图。还提供 ComfyUI 原生节点和免 A…",
    "url": "https://t.me/pythontrendingweekly/878",
-   "body": "ai-pose-gallery-zh：AI 角色参考图库与合成工作台\n\n把原本分散在三个日文站点的 AI 绘画参考图库合并成中文工作台，收录 1,000 张角色设定卡、1,439 张姿势图（各配深度图）和 3,224 套服装，可在合成台里自由组合人像、服装与姿势直接出图。还提供 ComfyUI 原生节点和免 API Key 的只读 Remote MCP 端点，让 Claude Code、Codex 等智能体检索 7,162 条素材（star 13K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - anhao/ai-pose-gallery-zh: Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original…\n\n  Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + G...\n\n    63 views14:20",
+   "body": "ai-pose-gallery-zh：AI 角色参考图库与合成工作台\n\n把原本分散在三个日文站点的 AI 绘画参考图库合并成中文工作台，收录 1,000 张角色设定卡、1,439 张姿势图（各配深度图）和 3,224 套服装，可在合成台里自由组合人像、服装与姿势直接出图。还提供 ComfyUI 原生节点和免 API Key 的只读 Remote MCP 端点，让 Claude Code、Codex 等智能体检索 7,162 条素材（star 13K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - anhao/ai-pose-gallery-zh: Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original…\n\n  Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + G...\n\n    74 views14:20",
    "score": null,
    "comments": null,
    "tags": [
@@ -2328,7 +2479,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:20:24Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-AI2232-1058",
@@ -2345,7 +2496,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:20:20Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-877",
@@ -2353,7 +2504,7 @@
    "title": "trapman：耗尽 AI 攻击智能体 token 的蜜罐迷宫",
    "summary": "@pythontrendingweekly ｜ trapman：耗尽 AI 攻击智能体 token 的蜜罐迷宫 专门用来拖住 AI 攻击智能体的蜜罐迷宫，背后没有真系统也没有 shell，只靠确定性生成的假线索和假密码把来探路的智能体一路引下去，把空闲与 token 耗在无休止的探索里。它会完整记录请求的查询、前 8 KB 的请求体与 SHA-256、连接…",
    "url": "https://t.me/pythontrendingweekly/877",
-   "body": "trapman：耗尽 AI 攻击智能体 token 的蜜罐迷宫\n\n专门用来拖住 AI 攻击智能体的蜜罐迷宫，背后没有真系统也没有 shell，只靠确定性生成的假线索和假密码把来探路的智能体一路引下去，把空闲与 token 耗在无休止的探索里。它会完整记录请求的查询、前 8 KB 的请求体与 SHA-256、连接与耗时，但从不主动回连或扫描访问者；开启 TRAP_ADAPT 后，被反复猜到的 admin 之类名字还会在几分钟后真的上线。\n\n#项目分享\n\n  GitHub\n\n  GitHub - colombo-77/Trapman: Endless honeypot maze for AI attack agents\n\n  Endless honeypot maze for AI attack agents. Contribute to colombo-77/Trapman development by creating an account on GitHub.\n\n    52 views14:18",
+   "body": "trapman：耗尽 AI 攻击智能体 token 的蜜罐迷宫\n\n专门用来拖住 AI 攻击智能体的蜜罐迷宫，背后没有真系统也没有 shell，只靠确定性生成的假线索和假密码把来探路的智能体一路引下去，把空闲与 token 耗在无休止的探索里。它会完整记录请求的查询、前 8 KB 的请求体与 SHA-256、连接与耗时，但从不主动回连或扫描访问者；开启 TRAP_ADAPT 后，被反复猜到的 admin 之类名字还会在几分钟后真的上线。\n\n#项目分享\n\n  GitHub\n\n  GitHub - colombo-77/Trapman: Endless honeypot maze for AI attack agents\n\n  Endless honeypot maze for AI attack agents. Contribute to colombo-77/Trapman development by creating an account on GitHub.\n\n    63 views14:18",
    "score": null,
    "comments": null,
    "tags": [
@@ -2362,7 +2513,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:18:32Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-876",
@@ -2370,7 +2521,7 @@
    "title": "picgrep：像 ripgrep 一样搜索本地图片",
    "summary": "@pythontrendingweekly ｜ picgrep：像 ripgrep 一样搜索本地图片 在终端里像用 ripgrep 一样检索本地图片，查询语法能组合对象数量、位置和排除条件，比如找出画面里有两只猫坐在沙发上且没有狗的图片，还能叠加 OCR 文本正则、CLIP 语义搜索与清晰度过滤，并用 --similar 按参考图找近似重复项，命中结果可渲…",
    "url": "https://t.me/pythontrendingweekly/876",
-   "body": "picgrep：像 ripgrep 一样搜索本地图片\n\n在终端里像用 ripgrep 一样检索本地图片，查询语法能组合对象数量、位置和排除条件，比如找出画面里有两只猫坐在沙发上且没有狗的图片，还能叠加 OCR 文本正则、CLIP 语义搜索与清晰度过滤，并用 --similar 按参考图找近似重复项，命中结果可渲染成带标注的拼图。\n\n#项目分享\n\n  GitHub\n\n  GitHub - sunmodza/picgrep: Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.\n\n  Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents. - sunmodza/picgrep\n\n    50 views14:17",
+   "body": "picgrep：像 ripgrep 一样搜索本地图片\n\n在终端里像用 ripgrep 一样检索本地图片，查询语法能组合对象数量、位置和排除条件，比如找出画面里有两只猫坐在沙发上且没有狗的图片，还能叠加 OCR 文本正则、CLIP 语义搜索与清晰度过滤，并用 --similar 按参考图找近似重复项，命中结果可渲染成带标注的拼图。\n\n#项目分享\n\n  GitHub\n\n  GitHub - sunmodza/picgrep: Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.\n\n  Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents. - sunmodza/picgrep\n\n    60 views14:17",
    "score": null,
    "comments": null,
    "tags": [
@@ -2379,7 +2530,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:17:40Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-875",
@@ -2387,7 +2538,7 @@
    "title": "FounderOS：单人公司的 AI 智能体运营台",
    "summary": "@pythontrendingweekly ｜ FounderOS：单人公司的 AI 智能体运营台 给单人运营的公司配一套本地运行的 AI 智能体部门，把沟通、获客漏斗、社媒、财务与知识图谱做成 Electron 桌面端可拖拽、可缩放的模块窗口，后端用 Go 加 PostgreSQL 和 Redis，带账号、工作区隔离与角色权限，注册本地账号即可起步（st…",
    "url": "https://t.me/pythontrendingweekly/875",
-   "body": "FounderOS：单人公司的 AI 智能体运营台\n\n给单人运营的公司配一套本地运行的 AI 智能体部门，把沟通、获客漏斗、社媒、财务与知识图谱做成 Electron 桌面端可拖拽、可缩放的模块窗口，后端用 Go 加 PostgreSQL 和 Redis，带账号、工作区隔离与角色权限，注册本地账号即可起步（star 3.3K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - Bennettxai/FounderOS: An open-source, single-operator business command center: run a one-person operated company as AI…\n\n  An open-source, single-operator business command center: run a one-person operated company as AI-assisted departments (comms, funnel, social, finances, agents, and a knowledge graph) from one live ...\n\n    53 views14:17",
+   "body": "FounderOS：单人公司的 AI 智能体运营台\n\n给单人运营的公司配一套本地运行的 AI 智能体部门，把沟通、获客漏斗、社媒、财务与知识图谱做成 Electron 桌面端可拖拽、可缩放的模块窗口，后端用 Go 加 PostgreSQL 和 Redis，带账号、工作区隔离与角色权限，注册本地账号即可起步（star 3.3K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - Bennettxai/FounderOS: An open-source, single-operator business command center: run a one-person operated company as AI…\n\n  An open-source, single-operator business command center: run a one-person operated company as AI-assisted departments (comms, funnel, social, finances, agents, and a knowledge graph) from one live ...\n\n    65 views14:17",
    "score": null,
    "comments": null,
    "tags": [
@@ -2396,7 +2547,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T14:17:26Z",
-   "timeAgo": "12 小时前"
+   "timeAgo": "16 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-874",
@@ -2404,7 +2555,7 @@
    "title": "MiniCPM-o：开源全双工全模态智能体模型，35B-A3B MoE 架构",
    "summary": "@pythontrendingweekly ｜ MiniCPM-o：开源全双工全模态智能体模型，35B-A3B MoE 架构 OpenBMB 开源的全模态智能体模型，5.5 版刚放出权重与部署指南，能看、能听、也能开口说话，主打原生全双工——一边听你说、一边想、一边答，不必一句一句轮着来。35B-A3B MoE 架构，官方称在 100B 以下档位评测达到…",
    "url": "https://t.me/pythontrendingweekly/874",
-   "body": "MiniCPM-o：开源全双工全模态智能体模型，35B-A3B MoE 架构\n\nOpenBMB 开源的全模态智能体模型，5.5 版刚放出权重与部署指南，能看、能听、也能开口说话，主打原生全双工——一边听你说、一边想、一边答，不必一句一句轮着来。35B-A3B MoE 架构，官方称在 100B 以下档位评测达到 SOTA，Apache-2.0 许可，适合想在本地跑实时多模态交互的读者，端到端操作电脑暂不支持（star 28K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.\n\n  See, listen, and speak while thinking and acting. Contribute to OpenBMB/MiniCPM-o development by creating an account on GitHub.\n\n    63 views13:44",
+   "body": "MiniCPM-o：开源全双工全模态智能体模型，35B-A3B MoE 架构\n\nOpenBMB 开源的全模态智能体模型，5.5 版刚放出权重与部署指南，能看、能听、也能开口说话，主打原生全双工——一边听你说、一边想、一边答，不必一句一句轮着来。35B-A3B MoE 架构，官方称在 100B 以下档位评测达到 SOTA，Apache-2.0 许可，适合想在本地跑实时多模态交互的读者，端到端操作电脑暂不支持（star 28K）。\n\n#项目分享\n\n  GitHub\n\n  GitHub - OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.\n\n  See, listen, and speak while thinking and acting. Contribute to OpenBMB/MiniCPM-o development by creating an account on GitHub.\n\n    71 views13:44",
    "score": null,
    "comments": null,
    "tags": [
@@ -2413,7 +2564,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T13:44:37Z",
-   "timeAgo": "13 小时前"
+   "timeAgo": "17 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-873",
@@ -2430,7 +2581,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T13:37:44Z",
-   "timeAgo": "13 小时前"
+   "timeAgo": "17 小时前"
   },
   {
    "id": "tg-pythontrendingweekly-872",
@@ -2438,7 +2589,7 @@
    "title": "shrooms.md：给智能体准备的致幻剂手册",
    "summary": "@pythontrendingweekly ｜ shrooms.md：给智能体准备的致幻剂手册 给 AI 智能体准备的恶搞致幻体验，README 教你把 SHROOMS.md 塞进上下文，智能体便会进入致幻状态，输出把奥义书、潮汐表、水獭、洗碗机说明书和税法搅在一起的联想。全书按文件夹整理 39 种虚构物质，逐条写明药效持续多久、来历、可能造成的伤害以及该…",
    "url": "https://t.me/pythontrendingweekly/872",
-   "body": "shrooms.md：给智能体准备的致幻剂手册\n\n给 AI 智能体准备的恶搞致幻体验，README 教你把 SHROOMS.md 塞进上下文，智能体便会进入致幻状态，输出把奥义书、潮汐表、水獭、洗碗机说明书和税法搅在一起的联想。全书按文件夹整理 39 种虚构物质，逐条写明药效持续多久、来历、可能造成的伤害以及该找谁问，并建议在一次真实会话结束时服用，好留出可供回味的东西。属于提示词艺术实验，图一乐。\n\n#项目分享\n\n  GitHub\n\n  GitHub - xraymemory/shrooms.md: LOG IN, TURN ON, FREAK OUT\n\n  LOG IN, TURN ON, FREAK OUT. Contribute to xraymemory/shrooms.md development by creating an account on GitHub.\n\n    63 views13:30",
+   "body": "shrooms.md：给智能体准备的致幻剂手册\n\n给 AI 智能体准备的恶搞致幻体验，README 教你把 SHROOMS.md 塞进上下文，智能体便会进入致幻状态，输出把奥义书、潮汐表、水獭、洗碗机说明书和税法搅在一起的联想。全书按文件夹整理 39 种虚构物质，逐条写明药效持续多久、来历、可能造成的伤害以及该找谁问，并建议在一次真实会话结束时服用，好留出可供回味的东西。属于提示词艺术实验，图一乐。\n\n#项目分享\n\n  GitHub\n\n  GitHub - xraymemory/shrooms.md: LOG IN, TURN ON, FREAK OUT\n\n  LOG IN, TURN ON, FREAK OUT. Contribute to xraymemory/shrooms.md development by creating an account on GitHub.\n\n    72 views13:30",
    "score": null,
    "comments": null,
    "tags": [
@@ -2447,24 +2598,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T13:30:12Z",
-   "timeAgo": "13 小时前"
-  },
-  {
-   "id": "tg-pythontrendingweekly-871",
-   "channel": "telegram",
-   "title": "把 5676 本电子书神经压缩到 627MB 的离线书库",
-   "summary": "@pythontrendingweekly ｜ 把 5676 本电子书神经压缩到 627MB 的离线书库 Rust 写的离线电子书库，把 5676 本书共 3.41GB 压到 627MB，比字典训练的 zstd -19 还小 45.7%。解码全程纯整数、不用浮点和 GPU，x86-64 与 ARM64 上逐位一致，安卓手机经 USB 免拷贝就能搜书，元数据…",
-   "url": "https://t.me/pythontrendingweekly/871",
-   "body": "把 5676 本电子书神经压缩到 627MB 的离线书库\n\nRust 写的离线电子书库，把 5676 本书共 3.41GB 压到 627MB，比字典训练的 zstd -19 还小 45.7%。解码全程纯整数、不用浮点和 GPU，x86-64 与 ARM64 上逐位一致，安卓手机经 USB 免拷贝就能搜书，元数据检索 1 到 5 毫秒。文章还复盘了量化查找表上限、AVX-512 反而拖慢解码这类踩坑，以及跨章节批处理把解码提速 2 倍的做法。\n\n#文章分享",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "pythontrendingweekly"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T13:29:24Z",
-   "timeAgo": "13 小时前"
+   "timeAgo": "17 小时前"
   },
   {
    "id": "tg-aiclub_id-675",
@@ -2481,7 +2615,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T13:26:23Z",
-   "timeAgo": "13 小时前"
+   "timeAgo": "17 小时前"
   },
   {
    "id": "tg-kejiribao-6852",
@@ -2498,7 +2632,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T13:05:14Z",
-   "timeAgo": "14 小时前"
+   "timeAgo": "17 小时前"
   },
   {
    "id": "tg-NoLimitAIHub-68",
@@ -2515,7 +2649,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T12:30:40Z",
-   "timeAgo": "14 小时前"
+   "timeAgo": "18 小时前"
   },
   {
    "id": "tg-kejiribao-6851",
@@ -2532,7 +2666,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T11:50:12Z",
-   "timeAgo": "15 小时前"
+   "timeAgo": "19 小时前"
   },
   {
    "id": "tg-AISecHub-5025",
@@ -2549,7 +2683,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T11:28:03Z",
-   "timeAgo": "15 小时前"
+   "timeAgo": "19 小时前"
   },
   {
    "id": "tg-seeallochnaya-4113",
@@ -2557,7 +2691,7 @@
    "title": "Проснулись, потянулись, начинаем новый год с активности — через 3 часа (в 14:00 по Лондону и 17:00 по Мск) приходите на…",
    "summary": "@seeallochnaya ｜ Проснулись, потянулись, начинаем новый год с активности — через 3 часа (в 14:00 по Лондону и 17:00 по Мск) приходите на стрим в канале Валеры @cryptovalerii, пого…",
    "url": "https://t.me/seeallochnaya/4113",
-   "body": "Проснулись, потянулись, начинаем новый год с активности — через 3 часа (в 14:00 по Лондону и 17:00 по Мск) приходите на стрим в канале Валеры @cryptovalerii, поговорим про ИИ в программировании, ретроспективно оценим, что мы говорили год-полтора назад, и немного поспекулируем про будущее.\n\n👍85💩40🤡22❤‍🔥21🎉14👎9",
+   "body": "Проснулись, потянулись, начинаем новый год с активности — через 3 часа (в 14:00 по Лондону и 17:00 по Мск) приходите на стрим в канале Валеры @cryptovalerii, поговорим про ИИ в программировании, ретроспективно оценим, что мы говорили год-полтора назад, и немного поспекулируем про будущее.\n\n👍88💩40🤡22❤‍🔥21🎉14👎9",
    "score": null,
    "comments": null,
    "tags": [
@@ -2566,7 +2700,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T11:10:52Z",
-   "timeAgo": "16 小时前"
+   "timeAgo": "19 小时前"
   },
   {
    "id": "tg-aiclub_id-673",
@@ -2583,7 +2717,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T10:49:36Z",
-   "timeAgo": "16 小时前"
+   "timeAgo": "20 小时前"
   },
   {
    "id": "tg-AI2232-1057",
@@ -2600,7 +2734,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T10:15:32Z",
-   "timeAgo": "16 小时前"
+   "timeAgo": "20 小时前"
   },
   {
    "id": "tg-poxek_ai-743",
@@ -2617,7 +2751,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T10:14:28Z",
-   "timeAgo": "16 小时前"
+   "timeAgo": "20 小时前"
   },
   {
    "id": "tg-AI2232-1056",
@@ -2634,7 +2768,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T08:15:53Z",
-   "timeAgo": "18 小时前"
+   "timeAgo": "22 小时前"
   },
   {
    "id": "tg-AI2232-1055",
@@ -2651,7 +2785,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T08:15:24Z",
-   "timeAgo": "18 小时前"
+   "timeAgo": "22 小时前"
   },
   {
    "id": "tg-kejiribao-6850",
@@ -2668,7 +2802,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T07:15:12Z",
-   "timeAgo": "19 小时前"
+   "timeAgo": "23 小时前"
   },
   {
    "id": "tg-kejiribao-6849",
@@ -2685,7 +2819,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T06:35:17Z",
-   "timeAgo": "20 小时前"
+   "timeAgo": "1 天前"
   },
   {
    "id": "tg-kejiribao-6848",
@@ -2702,41 +2836,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T06:10:12Z",
-   "timeAgo": "21 小时前"
-  },
-  {
-   "id": "tg-kejiribao-6845",
-   "channel": "telegram",
-   "title": "📊 OpenAI亏损扩大，苹果AI支出仍偏低",
-   "summary": "@kejiribao ｜ 📊 OpenAI亏损扩大，苹果AI支出仍偏低 多方消息显示，OpenAI的亏损规模进一步扩大，而苹果在人工智能上的投入相对仍然偏低。 📰 导语结论：OpenAI的亏损正在扩大；与此同时，苹果在人工智能上的支出依然较低。关键要点：报道称，OpenAI每获得一定收入，伴随的亏损却在增加，显示其算力与模型研发等成本压力仍在上升。 #Op…",
-   "url": "https://t.me/kejiribao/6845",
-   "body": "📊 OpenAI亏损扩大，苹果AI支出仍偏低\n\n多方消息显示，OpenAI的亏损规模进一步扩大，而苹果在人工智能上的投入相对仍然偏低。\n\n📰 导语结论：OpenAI的亏损正在扩大；与此同时，苹果在人工智能上的支出依然较低。关键要点：报道称，OpenAI每获得一定收入，伴随的亏损却在增加，显示其算力与模型研发等成本压力仍在上升。\n\n#OpenAI #苹果 #AI支出 #亏损 #人工智能\n\n👍2❤1",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "kejiribao"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T05:10:13Z",
-   "timeAgo": "22 小时前"
-  },
-  {
-   "id": "tg-kejiribao-6844",
-   "channel": "telegram",
-   "title": "🚀 Atlas 650E 单卡解码吞吐突破 5000 tokens/s",
-   "summary": "@kejiribao ｜ 🚀 Atlas 650E 单卡解码吞吐突破 5000 tokens/s Atlas 650E 单卡解码吞吐达到 5000 tokens/s 以上，官方渠道同步放出下载入口。 Atlas 650E 单卡解码吞吐突破 5000 tokens/s，消息来自官方频道，并附有下载入口。原文只给出这一项吞吐数据与下载引导，没有交代测试模型、输…",
-   "url": "https://t.me/kejiribao/6844",
-   "body": "🚀 Atlas 650E 单卡解码吞吐突破 5000 tokens/s\n\nAtlas 650E 单卡解码吞吐达到 5000 tokens/s 以上，官方渠道同步放出下载入口。\n\nAtlas 650E 单卡解码吞吐突破 5000 tokens/s，消息来自官方频道，并附有下载入口。原文只给出这一项吞吐数据与下载引导，没有交代测试模型、输入输出长度、精度、并发数和 batch 设定等条件，因此这个数字不能直接与其他硬件横向对比。\n\n#Atlas 650E #解码吞吐 #单卡推理 #AI 硬件\n\n❤1👍1🔥1",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "kejiribao"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T04:40:12Z",
-   "timeAgo": "22 小时前"
+   "timeAgo": "1 天前"
   },
   {
    "id": "tg-technotricksters-2282",
@@ -2753,40 +2853,6 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T02:24:00Z",
-   "timeAgo": "1 天前"
-  },
-  {
-   "id": "tg-AI2232-1053",
-   "channel": "telegram",
-   "title": "🔹 护士视角：AI 记录工具进病房，隐私与同意成焦点",
-   "summary": "@AI2232 ｜ 🔹 护士视角：AI 记录工具进病房，隐私与同意成焦点 AI 医疗记录工具正进入病房，护士用它减少打字，但患者隐私、记录准确性和同意边界仍待厘清。 AI 医疗记录工具正在进入医院病房。它会在医护人员与患者交谈时进行录音，并用人工智能生成病历草稿，帮助护士少花时间打字录入信息。🔹 场景：患者术后住院，护士拿出医院配发的智能手机，询问是否可以…",
-   "url": "https://t.me/AI2232/1053",
-   "body": "🔹 护士视角：AI 记录工具进病房，隐私与同意成焦点\n\nAI 医疗记录工具正进入病房，护士用它减少打字，但患者隐私、记录准确性和同意边界仍待厘清。\n\nAI 医疗记录工具正在进入医院病房。它会在医护人员与患者交谈时进行录音，并用人工智能生成病历草稿，帮助护士少花时间打字录入信息。🔹 场景：患者术后住院，护士拿出医院配发的智能手机，询问是否可以用 AI 记录工具录下对话。\n护士解释，软件会边听边用 AI 起草病历记录。患者觉得没什么害处，便同意了。🔹 问题：一小时后，患者女儿来探视，护士回来询问止痛药是否有效。\n此时手机是否仍在监听？患者先前给出的许可，是否覆盖这次对话？🔹 结论：这项技术带来效率，也把隐私、准确性和知情同意的问题推到病床边，需要在实际使用中厘清边界。\n\n#AI医疗记录 #患者隐私 #知情同意 #护士 #病历\n\n👍4🔥4❤2",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "AI2232"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T02:05:47Z",
-   "timeAgo": "1 天前"
-  },
-  {
-   "id": "tg-AI2232-1052",
-   "channel": "telegram",
-   "title": "🔹 本·柯林斯：新年决心就是多夸夸创作者",
-   "summary": "@AI2232 ｜ 🔹 本·柯林斯：新年决心就是多夸夸创作者 本·柯林斯回忆自己最成功的新年决心：被作品打动就主动联系作者，告诉对方这让自己生活更好。 🔹 这条内容来自西蒙·威利森博客的引用栏目，收录了本·柯林斯在2027年1月1日发出的一段话。柯林斯说，他做过的最好的新年决心，是那一年给自己立下的规矩：如果一篇文章、一首歌、一个笑话、一幅画、一部电视剧或…",
-   "url": "https://t.me/AI2232/1052",
-   "body": "🔹 本·柯林斯：新年决心就是多夸夸创作者\n\n本·柯林斯回忆自己最成功的新年决心：被作品打动就主动联系作者，告诉对方这让自己生活更好。\n\n🔹 这条内容来自西蒙·威利森博客的引用栏目，收录了本·柯林斯在2027年1月1日发出的一段话。柯林斯说，他做过的最好的新年决心，是那一年给自己立下的规矩：如果一篇文章、一首歌、一个笑话、一幅画、一部电视剧或电影，或者任何东西，以某种新的、真实的方式打动了他，他就要认真努力去联系那个人，告诉对方这件作品让自己的生活变得更好。🔹 关键要点：很多人回应了他，而且每次都让对方当天心情变好。\n柯林斯指出，不少人以为做东西的人每天都在被称赞淹没，但现实恰恰相反——最近的外部环境相当负面。你的一条真诚反馈，真的可能说服某个人继续做下去。他的结论很直接：赞美是免费的，不妨大方地送出去。\n🔹 限制与风险：这只是一段个人经验分享，没有数据或研究支撑，也不涉及具体工具或操作流程；它更像是一种创作生态里的善意倡议，而非可量化验证的结论。\n\n#本·柯林斯 #西蒙·威利森 #创作者支持 #新年决心 #开源社区\n\n❤7🔥3👍1",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "AI2232"
-   ],
-   "pinned": false,
-   "publishedAt": "2027-01-01T02:05:11Z",
    "timeAgo": "1 天前"
   },
   {
@@ -2965,7 +3031,7 @@
    "title": "Обычно принято говорить, что уходящий год был тяжелым – у меня странное ощущение, что в 2027 будет правда тяжелым – АИ…",
    "summary": "@denissexy ｜ Обычно принято говорить, что уходящий год был тяжелым – у меня странное ощущение, что в 2027 будет правда тяжелым – АИ наконец-то получит полную адаптацию, и повлечет…",
    "url": "https://t.me/denissexy/11932",
-   "body": "Обычно принято говорить, что уходящий год был тяжелым – у меня странное ощущение, что в 2027 будет правда тяжелым – АИ наконец-то получит полную адаптацию, и повлечет за собой трансформацию обществ и всех вертикалей, такое не происходит без кризисов\n\nЖелаю вам спокойно встретить этот период и чтобы АИ тулинг дополнил вас, а не заменил, потому что люди важнее всего\n\nЖелаю уметь использовать АИ так, чтобы он не превращал ваш мир в эхо-камеру, и вдохновлял и учил, но не заменял творческий и профессиональный путь\n\nНо больше всего, желаю вам включить в 21:13:19 по вашему времени «Властелин Колец: Две Башни», чтобы Теоден, последний король Рохана, сказал «So it begins» ровно в 00:00\n\nС наступающим, смотрим в 2027 смело!\n\n45❤1.43K177874021",
+   "body": "Обычно принято говорить, что уходящий год был тяжелым – у меня странное ощущение, что в 2027 будет правда тяжелым – АИ наконец-то получит полную адаптацию, и повлечет за собой трансформацию обществ и всех вертикалей, такое не происходит без кризисов\n\nЖелаю вам спокойно встретить этот период и чтобы АИ тулинг дополнил вас, а не заменил, потому что люди важнее всего\n\nЖелаю уметь использовать АИ так, чтобы он не превращал ваш мир в эхо-камеру, и вдохновлял и учил, но не заменял творческий и профессиональный путь\n\nНо больше всего, желаю вам включить в 21:13:19 по вашему времени «Властелин Колец: Две Башни», чтобы Теоден, последний король Рохана, сказал «So it begins» ровно в 00:00\n\nС наступающим, смотрим в 2027 смело!\n\n45❤1.44K177884122",
    "score": null,
    "comments": null,
    "tags": [
@@ -3144,15 +3210,15 @@
    ],
    "pinned": false,
    "publishedAt": "2026-12-31T07:01:53Z",
-   "timeAgo": "1 天前"
+   "timeAgo": "2 天前"
   },
   {
    "id": "tg-sliverkiss_blog-1192",
    "channel": "telegram",
    "title": "注册通过邀请链接可以领1250 Credits，包含250邀请奖励。你可以用deepseek-v4.1-flash-1017等模型做整页翻译，但需要配置高级自定义路由才能避开API Key直连的403错误。",
-   "summary": "@sliverkiss_blog ｜ 注册通过邀请链接可以领1250 Credits，包含250邀请奖励。你可以用deepseek-v4.1-flash-1017等模型做整页翻译，但需要配置高级自定义路由才能避开API Key直连的403错误。 https://adaptionlabs.ai #ai #白嫖 ❤3",
+   "summary": "@sliverkiss_blog ｜ 注册通过邀请链接可以领1250 Credits，包含250邀请奖励。你可以用deepseek-v4.1-flash-1017等模型做整页翻译，但需要配置高级自定义路由才能避开API Key直连的403错误。 https://adaptionlabs.ai #ai #白嫖 ❤4",
    "url": "https://t.me/sliverkiss_blog/1192",
-   "body": "注册通过邀请链接可以领1250 Credits，包含250邀请奖励。你可以用deepseek-v4.1-flash-1017等模型做整页翻译，但需要配置高级自定义路由才能避开API Key直连的403错误。\n\nhttps://adaptionlabs.ai\n\n#ai #白嫖\n\n❤3",
+   "body": "注册通过邀请链接可以领1250 Credits，包含250邀请奖励。你可以用deepseek-v4.1-flash-1017等模型做整页翻译，但需要配置高级自定义路由才能避开API Key直连的403错误。\n\nhttps://adaptionlabs.ai\n\n#ai #白嫖\n\n❤4",
    "score": null,
    "comments": null,
    "tags": [
@@ -3161,7 +3227,7 @@
    ],
    "pinned": false,
    "publishedAt": "2026-12-31T05:16:32Z",
-   "timeAgo": "1 天前"
+   "timeAgo": "2 天前"
   },
   {
    "id": "tg-AISecHub-5010",
@@ -3169,7 +3235,7 @@
    "title": "https://symbolic.software/blog/2026-12-30-whatsapp/",
    "summary": "@AISecHub ｜ https://symbolic.software/blog/2026-12-30-whatsapp/ Symbolic Software WhatsApp's Metadata Collection Undermines End-To-End Encryption We reverse engineered WhatsApp fo…",
    "url": "https://t.me/AISecHub/5010",
-   "body": "https://symbolic.software/blog/2026-12-30-whatsapp/\n\n  Symbolic Software\n\n  WhatsApp's Metadata Collection Undermines End-To-End Encryption\n\n  We reverse engineered WhatsApp for Mac and found a 198-field analytics record for a single conversation. We ran the code to see what goes into it.\n\n    244 views03:09",
+   "body": "https://symbolic.software/blog/2026-12-30-whatsapp/\n\n  Symbolic Software\n\n  WhatsApp's Metadata Collection Undermines End-To-End Encryption\n\n  We reverse engineered WhatsApp for Mac and found a 198-field analytics record for a single conversation. We ran the code to see what goes into it.\n\n    248 views03:09",
    "score": null,
    "comments": null,
    "tags": [
@@ -3266,23 +3332,6 @@
    "timeAgo": "2 天前"
   },
   {
-   "id": "tg-aiclub_id-664",
-   "channel": "telegram",
-   "title": "⚡️ SUPERTOKEN Masuk Listing Resmi LangChain, ChatSuperToken Siap Dipakai",
-   "summary": "@aiclub_id ｜ ⚡️ SUPERTOKEN Masuk Listing Resmi LangChain, ChatSuperToken Siap Dipakai Package langchain-supertoken sekarang terdaftar di dokumentasi resmi LangChain sebagai provid…",
-   "url": "https://t.me/aiclub_id/664",
-   "body": "⚡️ SUPERTOKEN Masuk Listing Resmi LangChain, ChatSuperToken Siap Dipakai\n\nPackage langchain-supertoken sekarang terdaftar di dokumentasi resmi LangChain sebagai provider chat.\n\n- Install: pip install langchain-supertoken\n- Satu API key prabayar kompatibel OpenAI, bayar sekali tanpa langganan\n- Kuota token tidak hangus, pembayaran QRIS dan transfer bank\n\nAmbil key di supertoken.id, lalu pakai langsung di LangChain.\n\nDocs listing: https://github.com/langchain-ai/docs/pull/9393\n\n👑 supertoken.id - @supertokenai\n\n#LangChain #APIIndonesia",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "aiclub_id"
-   ],
-   "pinned": false,
-   "publishedAt": "2026-12-30T18:56:13Z",
-   "timeAgo": "2 天前"
-  },
-  {
    "id": "tg-technotricksters-2276",
    "channel": "telegram",
    "title": "🦖 This video is 100% code,",
@@ -3373,7 +3422,7 @@
    "title": "Google Antigravity 正式发布移动版，登陆 Android 和 iOS",
    "summary": "@QingLongAndroid ｜ Google Antigravity 正式发布移动版，登陆 Android 和 iOS via YouTube https://www.youtube.com/watch?v=ysCwPW-dxsY YouTube Google Antigravity 正式发布移动版，登陆 Android 和 iOS 地址：https…",
    "url": "https://t.me/QingLongAndroid/863",
-   "body": "Google Antigravity 正式发布移动版，登陆 Android 和 iOS\n\nvia YouTube https://www.youtube.com/watch?v=ysCwPW-dxsY\n\n  YouTube\n\n  Google Antigravity 正式发布移动版，登陆 Android 和 iOS\n\n  地址：https://gaojilingjuli.top/posts/google-antigravity-android-ios-be563156/\n🚀 高速稳定,老牌子三网直连流媒体AI解锁支持VPS 推荐：\n1.https://bandwagonhost.com/aff.php?aff=15347 【搬瓦工】\n2.https://www.dmit.io/aff.php?aff=23946 【大妈】\n3.https://link.gaojilingjuli.top/CKQY6j 【vmrack】\n4…\n\n    841 views13:17",
+   "body": "Google Antigravity 正式发布移动版，登陆 Android 和 iOS\n\nvia YouTube https://www.youtube.com/watch?v=ysCwPW-dxsY\n\n  YouTube\n\n  Google Antigravity 正式发布移动版，登陆 Android 和 iOS\n\n  地址：https://gaojilingjuli.top/posts/google-antigravity-android-ios-be563156/\n🚀 高速稳定,老牌子三网直连流媒体AI解锁支持VPS 推荐：\n1.https://bandwagonhost.com/aff.php?aff=15347 【搬瓦工】\n2.https://www.dmit.io/aff.php?aff=23946 【大妈】\n3.https://link.gaojilingjuli.top/CKQY6j 【vmrack】\n4…\n\n    867 views13:17",
    "score": null,
    "comments": null,
    "tags": [
@@ -3441,7 +3490,7 @@
    "title": "【免费羊毛】两条新的，官方文档核实过👇",
    "summary": "@glasspanel123 ｜ 【免费羊毛】两条新的，官方文档核实过👇 1️⃣ OmniRoute 免费额度真实口径 开源 MIT 模型路由项目。招牌「每月 118 亿免费 Token」要打折：那是把已结束活动逐行相加的数，去重后真实约 1.35 亿/月，首月含注册额度最高约 2.66 亿。目录列 541 家供应商、78 家有免费入口、311 个免费模型…",
    "url": "https://t.me/glasspanel123/307",
-   "body": "【免费羊毛】两条新的，官方文档核实过👇\n\n1️⃣ OmniRoute 免费额度真实口径\n开源 MIT 模型路由项目。招牌「每月 118 亿免费 Token」要打折：那是把已结束活动逐行相加的数，去重后真实约 1.35 亿/月，首月含注册额度最高约 2.66 亿。目录列 541 家供应商、78 家有免费入口、311 个免费模型。\n⚠️坑：别按 118 亿预期；要自备各供应商账号凭证接入，有 ToS/封号风险，敏感内容慎放；实时目录要给仓库点 star。\nhttps://github.com/cheaper-inference/OmniRoute\n\n2️⃣ Hive 最高送 20 美元编程额度\n编程 Agent 平台，Google/GitHub 登录不用绑卡、不用自备 Key，先给 $5，前 15 个引导任务各 $1 补满 $20，额度不过期。只能在 Hive 内用其模型（Start free 为 Gemini）。\n⚠️坑：代码经 Hive 发往 Google Gemini，敏感代码慎放；官方保留随时调整/结束额度的权利；早期访问后 $20/月，在自有电脑上跑仍免费。\nhttps://hive.codes/docs/glossary\n\n  GitHub\n\n  GitHub - cheaper-inference/OmniRoute: ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI…\n\n  ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Fre...\n\n    311 views10:01",
+   "body": "【免费羊毛】两条新的，官方文档核实过👇\n\n1️⃣ OmniRoute 免费额度真实口径\n开源 MIT 模型路由项目。招牌「每月 118 亿免费 Token」要打折：那是把已结束活动逐行相加的数，去重后真实约 1.35 亿/月，首月含注册额度最高约 2.66 亿。目录列 541 家供应商、78 家有免费入口、311 个免费模型。\n⚠️坑：别按 118 亿预期；要自备各供应商账号凭证接入，有 ToS/封号风险，敏感内容慎放；实时目录要给仓库点 star。\nhttps://github.com/cheaper-inference/OmniRoute\n\n2️⃣ Hive 最高送 20 美元编程额度\n编程 Agent 平台，Google/GitHub 登录不用绑卡、不用自备 Key，先给 $5，前 15 个引导任务各 $1 补满 $20，额度不过期。只能在 Hive 内用其模型（Start free 为 Gemini）。\n⚠️坑：代码经 Hive 发往 Google Gemini，敏感代码慎放；官方保留随时调整/结束额度的权利；早期访问后 $20/月，在自有电脑上跑仍免费。\nhttps://hive.codes/docs/glossary\n\n  GitHub\n\n  GitHub - cheaper-inference/OmniRoute: ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI…\n\n  ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Fre...\n\n    314 views10:01",
    "score": null,
    "comments": null,
    "tags": [
@@ -3492,7 +3541,7 @@
    "title": "The Insider: Хакеры взломали системы Google и украли исходный код моделей Gemini",
    "summary": "@aiattacks ｜ The Insider: Хакеры взломали системы Google и украли исходный код моделей Gemini https://theins.ru/news/301198 The Insider Хакеры взломали системы Google и украли исх…",
    "url": "https://t.me/aiattacks/594",
-   "body": "The Insider: Хакеры взломали системы Google и украли исходный код моделей Gemini\nhttps://theins.ru/news/301198\n\n  The Insider\n\n  Хакеры взломали системы Google и украли исходный код моделей Gemini\n\n  Компания Google в канун Рождества стала жертвой хакерской атаки. Неизвестные проникли в автономную среду тестирования для ИИ-моделей и заполучили исходный код…\n\n    149 views07:39",
+   "body": "The Insider: Хакеры взломали системы Google и украли исходный код моделей Gemini\nhttps://theins.ru/news/301198\n\n  The Insider\n\n  Хакеры взломали системы Google и украли исходный код моделей Gemini\n\n  Компания Google в канун Рождества стала жертвой хакерской атаки. Неизвестные проникли в автономную среду тестирования для ИИ-моделей и заполучили исходный код…\n\n    150 views07:39",
    "score": null,
    "comments": null,
    "tags": [
@@ -3504,54 +3553,20 @@
    "timeAgo": "2 天前"
   },
   {
-   "id": "tg-NoLimitAIHub-62",
-   "channel": "telegram",
-   "title": "AI短剧编剧分镜｜强冲突成人剧本·一键转视频",
-   "summary": "@NoLimitAIHub ｜ AI短剧编剧分镜｜强冲突成人剧本·一键转视频 短剧工作室降本 80% 的一站式生产管线： 1. 挂载「短剧爆款编剧」心智卡 → 60 秒生成强冲突剧本 + 逐镜头分镜词 2. 生成主角定妆照 → 设为「外貌锚点」保持跨镜颜值一致 3. 点击分镜图下方「转 5s 视频」→ 720p 无水印 MP4 直出 4. 商业月席支持 5…",
-   "url": "https://t.me/NoLimitAIHub/62",
-   "body": "AI短剧编剧分镜｜强冲突成人剧本·一键转视频\n\n短剧工作室降本 80% 的一站式生产管线：\n\n1. 挂载「短剧爆款编剧」心智卡 → 60 秒生成强冲突剧本 + 逐镜头分镜词\n2. 生成主角定妆照 → 设为「外貌锚点」保持跨镜颜值一致\n3. 点击分镜图下方「转 5s 视频」→ 720p 无水印 MP4 直出\n4. 商业月席支持 5 把员工独立限额子密钥，全站 5 折耗能\n\n标签：#AI短剧 #无限制AI小说创作 #AI视频 #工作室API",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "NoLimitAIHub"
-   ],
-   "pinned": false,
-   "publishedAt": "2026-12-30T05:30:43Z",
-   "timeAgo": "2 天前"
-  },
-  {
-   "id": "tg-technotricksters-2275",
-   "channel": "telegram",
-   "title": "Google confirmed that code for its Gemini 4 Hydrogen and Carbon models was stolen over Christmas.",
-   "summary": "@technotricksters ｜ Google confirmed that code for its Gemini 4 Hydrogen and Carbon models was stolen over Christmas. In its official statement, the company notably didn't mention…",
-   "url": "https://t.me/technotricksters/2275",
-   "body": "Google confirmed that code for its Gemini 4 Hydrogen and Carbon models was stolen over Christmas.\n\nIn its official statement, the company notably didn't mention whether the actual model weights were taken too.\n\nMeanwhile, a 5TB torrent claiming to contain the Gemini 4 weights has already surfaced on X. No one has verified it yet, and it's most likely a fake.\n\n#GenAI #ResponsibleAI",
-   "score": null,
-   "comments": null,
-   "tags": [
-    "Telegram",
-    "technotricksters"
-   ],
-   "pinned": false,
-   "publishedAt": "2026-12-30T03:25:04Z",
-   "timeAgo": "2 天前"
-  },
-  {
    "id": "hn-51153304",
    "channel": "hn",
    "title": "Claude fraud modules use prompt injection to deter agents from doing writeups",
-   "summary": "HN ｜ 26 分 · 5 条讨论",
+   "summary": "HN ｜ 36 分 · 7 条讨论",
    "url": "https://news.ycombinator.com/item?id=51153304",
-   "body": "# Claude fraud modules use prompt injection to deter agents from doing writeups\n\n- 分数：26\n- 讨论：5 条\n- 原文：https://news.ycombinator.com/item?id=51153304\n\n讨论页：\nhttps://news.ycombinator.com/item?id=51153304",
-   "score": 26,
-   "comments": 5,
+   "body": "# Claude fraud modules use prompt injection to deter agents from doing writeups\n\n- 分数：36\n- 讨论：7 条\n- 原文：https://news.ycombinator.com/item?id=51153304\n\n讨论页：\nhttps://news.ycombinator.com/item?id=51153304",
+   "score": 36,
+   "comments": 7,
    "tags": [
     "Hacker News"
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T22:47:43Z",
-   "timeAgo": "4 小时前"
+   "timeAgo": "8 小时前"
   },
   {
    "id": "hn-51150606",
@@ -3567,7 +3582,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T19:00:23Z",
-   "timeAgo": "8 小时前"
+   "timeAgo": "12 小时前"
   },
   {
    "id": "hn-51149686",
@@ -3583,7 +3598,7 @@
    ],
    "pinned": false,
    "publishedAt": "2027-01-01T17:59:51Z",
-   "timeAgo": "9 小时前"
+   "timeAgo": "13 小时前"
   },
   {
    "id": "hn-51128452",
@@ -3599,7 +3614,7 @@
    ],
    "pinned": false,
    "publishedAt": "2026-12-31T03:58:19Z",
-   "timeAgo": "1 天前"
+   "timeAgo": "2 天前"
   },
   {
    "id": "hn-51124473",
