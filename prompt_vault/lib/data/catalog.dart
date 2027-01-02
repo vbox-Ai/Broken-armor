@@ -88,7 +88,13 @@ abstract final class CatalogLoader {
     AssetBundle? bundle,
   }) async {
     try {
-      final String raw = await _getTextAny(remoteManifestUrls);
+      // 三条线路并发拉清单，取 generatedAt 最新的那一份：jsDelivr 缓存较久，
+      // 单取「第一个非空」会拿到几小时前的旧清单，把刚导入的条目 / 新分类整个盖掉
+      // （表现：分类点进去详情页「出错了 <slug>」，返回后该分类消失）。
+      final List<String> raws = await Future.wait<String>(<Future<String>>[
+        for (final String url in remoteManifestUrls) _getText(url),
+      ]);
+      final String raw = pickNewestManifest(raws);
       if (raw.isEmpty) return null;
       final Map<String, PromptEntry> known = <String, PromptEntry>{
         for (final PromptEntry e in existing) e.slug: e,
@@ -208,8 +214,37 @@ abstract final class CatalogLoader {
     }
   }
 
+  /// 多份 manifest 里挑 `generatedAt` 最新的一份（同时间取条目更多的）；坏 JSON 跳过。
+  static String pickNewestManifest(List<String> raws) {
+    String best = '';
+    String bestStamp = '';
+    int bestCount = -1;
+    for (final String raw in raws) {
+      if (raw.isEmpty) continue;
+      String stamp = '';
+      int count = 0;
+      try {
+        final Object? decoded = jsonDecode(raw);
+        if (decoded is! Map<String, dynamic>) continue;
+        final Object? gen = decoded['generatedAt'];
+        stamp = gen is String ? gen : '';
+        final Object? list = decoded['entries'];
+        count = list is List ? list.length : 0;
+      } catch (_) {
+        continue;
+      }
+      final int cmp = stamp.compareTo(bestStamp);
+      if (best.isEmpty || cmp > 0 || (cmp == 0 && count > bestCount)) {
+        best = raw;
+        bestStamp = stamp;
+        bestCount = count;
+      }
+    }
+    return best;
+  }
+
   /// 依次尝试若干 URL，返回第一个非空响应；全失败返回空串。
-  static Future<String> _getTextAny(List<String> urls) async {
+  static String _getTextAny(List<String> urls) async {
     for (final String url in urls) {
       final String text = await _getText(url);
       if (text.isNotEmpty) return text;

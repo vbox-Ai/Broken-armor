@@ -181,7 +181,7 @@ class _DetailPageState extends State<DetailPage> {
         appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
         body: AppErrorView(
           title: l.stateErrorTitle,
-          message: widget.slug,
+          message: '未找到这条提示词（${widget.slug}），语料可能刚被刷新。返回上一页重新进入即可。',
           retryLabel: l.commonRetry,
           onRetry: () => Navigator.of(context).maybePop(),
         ),

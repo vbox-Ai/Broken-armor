@@ -131,8 +131,22 @@ class PromptRepository extends ChangeNotifier {
     }
     snapshot ??= await CatalogLoader.load(bundle ?? rootBundle);
     if (snapshot == null || snapshot.entries.isEmpty) return false;
+    // 防回退：CDN（jsDelivr）缓存可能给出比当前更旧的清单 —— generatedAt 更早，
+    // 或同一分钟但条目更少。旧快照不许覆盖已有语料，否则新导入的条目 / 新分类会凭空消失、
+    // 已打开的详情页按 slug 也查不到（页面只剩「出错了 <slug>」）。
+    if (_isOlderSnapshot(snapshot)) return false;
     applyCatalog(snapshot);
     return true;
+  }
+
+  /// [snapshot] 是否比当前语料旧：`generatedAt` 更早，或同一时间但条目更少。
+  bool _isOlderSnapshot(CatalogSnapshot snapshot) {
+    final String cur = _lastSync ?? '';
+    final String next = snapshot.generatedAt;
+    if (cur.isEmpty || next.isEmpty) return false;
+    final int cmp = next.compareTo(cur);
+    if (cmp != 0) return cmp < 0;
+    return snapshot.entries.length < _entries.length;
   }
 
   /// 用清单快照整体替换语料，收藏 / 置顶按 slug 迁移过去。

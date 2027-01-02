@@ -196,4 +196,66 @@ void main() {
     expect(repo.totalEntries, seeded);
     expect(repo.corpusSize, kCorpusSize);
   });
+
+  test('pickNewestManifest 挑 generatedAt 最新的一份（旧 CDN 缓存排前面也不选它）', () {
+    const String stale =
+        '{"generatedAt":"2027-01-02 15:46","entries":[{"slug":"old"},{"slug":"old2"}]}';
+    const String fresh =
+        '{"generatedAt":"2027-01-02 18:14","entries":[{"slug":"a"},{"slug":"b"}]}';
+    const String sameNewer =
+        '{"generatedAt":"2027-01-02 18:14","entries":[{"slug":"a"},{"slug":"b"},{"slug":"c"}]}';
+    expect(CatalogLoader.pickNewestManifest(<String>[stale, fresh]), fresh);
+    expect(CatalogLoader.pickNewestManifest(<String>['', stale, fresh]), fresh);
+    expect(CatalogLoader.pickNewestManifest(<String>[fresh, stale]), fresh);
+    expect(CatalogLoader.pickNewestManifest(<String>[sameNewer, fresh]), sameNewer);
+    expect(CatalogLoader.pickNewestManifest(<String>['not json', '']), '');
+  });
+
+  test('refreshCatalog 不拿更旧的快照回退语料（防 CDN 旧缓存把新分类盖没）', () async {
+    final PromptRepository repo = PromptRepository();
+    final _MemBundle newer = _MemBundle(<String, String>{
+      CatalogLoader.manifestPath: jsonEncode(<String, Object>{
+        'schema': 1,
+        'generatedAt': '2027-01-02 18:14',
+        'entryCount': 2,
+        'size': '24.7 MB',
+        'entries': <Map<String, Object?>>[_item('kept-a'), _item('kept-b')],
+      }),
+      'assets/corpus/kept-a.md': 'A\n',
+      'assets/corpus/kept-b.md': 'B\n',
+    });
+    expect(await repo.refreshCatalog(bundle: newer), isTrue);
+    expect(repo.totalEntries, 2);
+
+    // 旧 CDN 缓存：generatedAt 更早、条目更少
+    final _MemBundle older = _MemBundle(<String, String>{
+      CatalogLoader.manifestPath: jsonEncode(<String, Object>{
+        'schema': 1,
+        'generatedAt': '2027-01-02 15:46',
+        'entryCount': 1,
+        'size': '22.3 MB',
+        'entries': <Map<String, Object?>>[_item('stale-only')],
+      }),
+      'assets/corpus/stale-only.md': 'OLD\n',
+    });
+    expect(await repo.refreshCatalog(bundle: older), isFalse);
+    expect(repo.totalEntries, 2);
+    expect(repo.bySlug('kept-a'), isNotNull);
+    expect(repo.bySlug('stale-only'), isNull);
+    expect(repo.lastSync, '2027-01-02 18:14');
+
+    // 同一分钟但条目更少：同样拒绝
+    final _MemBundle fewer = _MemBundle(<String, String>{
+      CatalogLoader.manifestPath: jsonEncode(<String, Object>{
+        'schema': 1,
+        'generatedAt': '2027-01-02 18:14',
+        'entryCount': 1,
+        'size': '24.7 MB',
+        'entries': <Map<String, Object?>>[_item('kept-a')],
+      }),
+      'assets/corpus/kept-a.md': 'A\n',
+    });
+    expect(await repo.refreshCatalog(bundle: fewer), isFalse);
+    expect(repo.totalEntries, 2);
+  });
 }

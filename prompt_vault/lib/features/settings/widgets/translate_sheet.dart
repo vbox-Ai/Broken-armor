@@ -21,7 +21,13 @@ Future<void> showTranslateSheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (BuildContext ctx) => TranslateSheet(onChanged: onChanged),
+    // 键盘弹出时把整张弹层顶上去：不然底部「翻译通道 / 百度翻译 API」的输入框会被输入法挡住。
+    builder: (BuildContext ctx) => AnimatedPadding(
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+      child: TranslateSheet(onChanged: onChanged),
+    ),
   );
 }
 
@@ -378,12 +384,15 @@ class _BaiduRowState extends State<_BaiduRow> {
         TextField(
           controller: _id,
           style: AppType.note(s, t.ink),
+          scrollPadding: const EdgeInsets.only(bottom: 140),
+          textInputAction: TextInputAction.next,
           decoration: _decoration(t, s, 'APP ID'),
         ),
         SizedBox(height: 10 * s),
         TextField(
           controller: _key,
           style: AppType.note(s, t.ink),
+          scrollPadding: const EdgeInsets.only(bottom: 140),
           onSubmitted: (_) => _save(),
           decoration: _decoration(t, s, '密钥'),
         ),
