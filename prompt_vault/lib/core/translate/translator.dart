@@ -11,6 +11,8 @@ import 'dart:io'
 import 'package:flutter/foundation.dart' show ChangeNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'md5.dart';
+
 /// 一档翻译目标语言。
 ///
 /// [code] 与 `locale_controller.dart` 的界面语言 tag 对齐（同一套用户认知），
@@ -23,6 +25,7 @@ class TranslateLang {
     required this.english,
     required this.google,
     required this.myMemory,
+    required this.baidu,
   });
 
   /// 稳定标识，落盘用。
@@ -39,6 +42,9 @@ class TranslateLang {
 
   /// MyMemory 的 `langpair` 目标端。
   final String myMemory;
+
+  /// 百度翻译开放平台的 `to`（zh / cht / en / jp / kor / spa / fra / de / ru / ara / id / pt）。
+  final String baidu;
 }
 
 /// 12 档目标语言：与设置页界面语言的 11 档同序，末尾多一档葡语。
@@ -49,6 +55,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Chinese (Simplified)',
     google: 'zh-CN',
     myMemory: 'zh-CN',
+    baidu: 'zh',
   ),
   TranslateLang(
     code: 'zh-Hant',
@@ -56,6 +63,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Chinese (Traditional)',
     google: 'zh-TW',
     myMemory: 'zh-TW',
+    baidu: 'cht',
   ),
   TranslateLang(
     code: 'en',
@@ -63,6 +71,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'English',
     google: 'en',
     myMemory: 'en',
+    baidu: 'en',
   ),
   TranslateLang(
     code: 'ja',
@@ -70,6 +79,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Japanese',
     google: 'ja',
     myMemory: 'ja',
+    baidu: 'jp',
   ),
   TranslateLang(
     code: 'ko',
@@ -77,6 +87,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Korean',
     google: 'ko',
     myMemory: 'ko',
+    baidu: 'kor',
   ),
   TranslateLang(
     code: 'es',
@@ -84,6 +95,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Spanish',
     google: 'es',
     myMemory: 'es',
+    baidu: 'spa',
   ),
   TranslateLang(
     code: 'fr',
@@ -91,6 +103,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'French',
     google: 'fr',
     myMemory: 'fr',
+    baidu: 'fra',
   ),
   TranslateLang(
     code: 'de',
@@ -98,6 +111,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'German',
     google: 'de',
     myMemory: 'de',
+    baidu: 'de',
   ),
   TranslateLang(
     code: 'ru',
@@ -105,6 +119,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Russian',
     google: 'ru',
     myMemory: 'ru',
+    baidu: 'ru',
   ),
   TranslateLang(
     code: 'ar',
@@ -112,6 +127,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Arabic',
     google: 'ar',
     myMemory: 'ar',
+    baidu: 'ara',
   ),
   TranslateLang(
     code: 'id',
@@ -119,6 +135,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Indonesian',
     google: 'id',
     myMemory: 'id',
+    baidu: 'id',
   ),
   TranslateLang(
     code: 'pt',
@@ -126,6 +143,7 @@ const List<TranslateLang> kTranslateLangs = <TranslateLang>[
     english: 'Portuguese',
     google: 'pt',
     myMemory: 'pt',
+    baidu: 'pt',
   ),
 ];
 
@@ -224,6 +242,8 @@ class Translator {
       'https://translate.googleapis.com/translate_a/single';
   static const String _myMemoryEndpoint =
       'https://api.mymemory.translated.net/get';
+  static const String _baiduEndpoint =
+      'https://fanyi-api.baidu.com/api/trans/vip/translate';
   static const String _userAgent =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/122.0 Safari/537.36';
@@ -232,6 +252,26 @@ class Translator {
 
   /// Google 中转前缀（用户自建的反代），空串表示直连。
   String _proxy;
+
+  /// 百度翻译开放平台凭据（设置页由用户自己填）；两项都非空才算启用。
+  String _baiduAppId = '';
+  String _baiduKey = '';
+
+  /// 连续失败的百度请求数：攒到 2 次本轮后续单元就不再打百度（APP ID / 密钥填错时不空转）。
+  int _baiduFails = 0;
+
+  bool get baiduReady => _baiduAppId.isNotEmpty && _baiduKey.isNotEmpty;
+
+  String get baiduAppId => _baiduAppId;
+
+  String get baiduKey => _baiduKey;
+
+  /// 设置百度翻译凭据；传空串即停用百度通道。
+  void setBaidu(String appId, String key) {
+    _baiduAppId = appId.trim();
+    _baiduKey = key.trim();
+    _baiduFails = 0;
+  }
 
   String get proxy => _proxy;
 
@@ -325,6 +365,7 @@ class Translator {
     _channels.clear();
     _myMemoryFails = 0;
     _myMemoryBlocked = false;
+    _baiduFails = 0;
     if (text.trim().isEmpty) {
       _report = const TranslateReport();
       return text;
@@ -459,6 +500,25 @@ class Translator {
     }
     _units++;
     String? result;
+    // 百度翻译（用户自填 APP ID / 密钥）：配置了就先走百度，成功就不再碰 Google / MyMemory。
+    if (baiduReady && _baiduFails < 2) {
+      try {
+        result = await _viaBaidu(text, target);
+        _baiduFails = 0;
+        _channels.add('百度');
+      } catch (exc) {
+        _baiduFails++;
+        _reason = '百度 ${_brief(exc)}';
+      }
+    }
+    if (result != null) {
+      final String doneBaidu = result;
+      _cache[key] = doneBaidu;
+      while (_cache.length > maxCacheEntries) {
+        _cache.remove(_cache.keys.first);
+      }
+      return doneBaidu;
+    }
     bool tryGoogle = _googleFails < 2;
     if (!tryGoogle) {
       // 熔断中：跳过，但攒够 _probeEvery 段探一次，给恢复留个口子。
@@ -503,6 +563,85 @@ class Translator {
     // 429 是 MyMemory 免费接口的「今日额度 / 频率」限制，给一句能看懂的话。
     if (flat.contains('429')) return '限流 429（免费额度用尽，稍后再试）';
     return flat.length <= 40 ? flat : '${flat.substring(0, 39)}…';
+  }
+
+  /// 百度通用文本翻译：POST 表单，`sign = md5(appId + q + salt + 密钥)`。
+  /// 单次 q 上限 6000 字节，这里按 1800 字符切片留足余量。
+  Future<String> _viaBaidu(String text, TranslateLang target) async {
+    final StringBuffer sb = StringBuffer();
+    for (final String piece in _charChunks(text, 1800)) {
+      final String core = piece.trimRight();
+      if (core.isEmpty) {
+        sb.write(piece);
+        continue;
+      }
+      final String salt =
+          '${DateTime.now().microsecondsSinceEpoch % 1000000000}';
+      final String sign = md5Hex('$_baiduAppId$core$salt$_baiduKey');
+      final String body = await _send(
+        Uri.parse(_baiduEndpoint),
+        <String, String>{
+          'q': core,
+          'from': 'auto',
+          'to': target.baidu,
+          'appid': _baiduAppId,
+          'salt': salt,
+          'sign': sign,
+        },
+      );
+      sb.write(parseBaidu(body));
+      sb.write(piece.substring(core.length));
+    }
+    return sb.toString();
+  }
+
+  /// `{"trans_result":[{"src":"…","dst":"…"},…]}` → 按行拼回译文；
+  /// `error_code` 非空即失败，转成带解释的 [TranslationException]。
+  static String parseBaidu(String body) {
+    final Object? data = _decode(body, '百度译文结构不符');
+    if (data is! Map) throw const TranslationException('百度译文结构不符');
+    final Object? code = data['error_code'];
+    final String codeText = code == null ? '' : '$code';
+    if (codeText.isNotEmpty && codeText != '0' && codeText != '52000') {
+      final Object? msg = data['error_msg'];
+      throw TranslationException(
+        baiduErrorText(codeText, msg is String ? msg : ''),
+      );
+    }
+    final Object? list = data['trans_result'];
+    if (list is! List || list.isEmpty) {
+      throw const TranslationException('百度译文缺失');
+    }
+    final List<String> lines = <String>[];
+    for (final Object? item in list) {
+      if (item is Map && item['dst'] is String) {
+        lines.add((item['dst'] as String).trim());
+      }
+    }
+    final String out = lines.join('\n').trim();
+    if (out.isEmpty) throw const TranslationException('百度译文为空');
+    return out;
+  }
+
+  /// 百度错误码 → 一句能看懂的话（保留原始 code 方便排查）。
+  static String baiduErrorText(String code, String rawMsg) {
+    const Map<String, String> known = <String, String>{
+      '52001': '请求超时，请重试',
+      '52002': '百度系统错误，请重试',
+      '52003': '未授权用户（检查 APP ID）',
+      '54000': '必填参数为空',
+      '54001': '签名错误（检查密钥）',
+      '54003': '访问频率受限，请稍后再试',
+      '54004': '账户余额不足',
+      '54005': '长文本请求频繁，请稍后再试',
+      '58000': '客户端 IP 非法（检查百度后台 IP 白名单）',
+      '58001': '译文语言方向不支持',
+      '58002': '服务当前已关闭',
+      '90107': '认证未通过或未生效',
+    };
+    final String hint =
+        known[code] ?? (rawMsg.isNotEmpty ? rawMsg : '未知错误');
+    return 'API $code $hint';
   }
 
   Future<String> _viaGoogle(String text, TranslateLang target) async {
@@ -798,6 +937,8 @@ class TranslationController extends ChangeNotifier {
   static const String prefsCache = 'prompt_vault.translate.cache';
   static const String prefsProxy = 'prompt_vault.translate.proxy';
   static const String prefsGoogleDown = 'prompt_vault.translate.googleDown';
+  static const String prefsBaiduAppId = 'prompt_vault.translate.baiduAppId';
+  static const String prefsBaiduKey = 'prompt_vault.translate.baiduKey';
 
   final Translator _translator;
   TranslateLang _lang = kTranslateLangs.first;
@@ -818,6 +959,10 @@ class TranslationController extends ChangeNotifier {
     // 上次会话里 Google 已被判死：本次启动直接走回落，不再每篇等两次超时。
     _translator.restore(googleDown: prefs.getBool(prefsGoogleDown) ?? false);
     _translator.proxy = prefs.getString(prefsProxy) ?? '';
+    _translator.setBaidu(
+      prefs.getString(prefsBaiduAppId) ?? '',
+      prefs.getString(prefsBaiduKey) ?? '',
+    );
     notifyListeners();
   }
 
@@ -839,6 +984,32 @@ class TranslationController extends ChangeNotifier {
       await _prefs?.remove(prefsProxy);
     } else {
       await _prefs?.setString(prefsProxy, clean);
+    }
+    notifyListeners();
+  }
+
+  /// 百度翻译开放平台：APP ID 与密钥（设置页由用户填写，落盘在本机）。
+  String get baiduAppId => _translator.baiduAppId;
+
+  String get baiduKey => _translator.baiduKey;
+
+  /// 百度通道是否已配置（两项都非空）。配置后翻译优先走百度。
+  bool get baiduReady => _translator.baiduReady;
+
+  /// 保存百度翻译凭据（空串 = 停用）。只存本机，不写进仓库。
+  Future<void> setBaidu(String appId, String key) async {
+    _translator.setBaidu(appId, key);
+    final String id = _translator.baiduAppId;
+    final String secret = _translator.baiduKey;
+    if (id.isEmpty) {
+      await _prefs?.remove(prefsBaiduAppId);
+    } else {
+      await _prefs?.setString(prefsBaiduAppId, id);
+    }
+    if (secret.isEmpty) {
+      await _prefs?.remove(prefsBaiduKey);
+    } else {
+      await _prefs?.setString(prefsBaiduKey, secret);
     }
     notifyListeners();
   }

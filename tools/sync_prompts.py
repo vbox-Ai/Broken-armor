@@ -394,6 +394,10 @@ def build_entries(
     used_names: set[str] = set()
     seen_digest: set[str] = set()
     warnings: list[str] = []
+    # 本轮入库时间：同一轮新增 / 变更的条目共享同一个 pushedAt（App 首页「最近更新」按它分批次）。
+    now = datetime.now(TZ)
+    now_day = now.strftime("%Y-%m-%d")
+    now_stamp = now.strftime("%Y-%m-%d %H:%M")
 
     for source, rel_dir, path in collect_sources():
         if path.name.lower() in SKIP_NAMES:
@@ -453,18 +457,30 @@ def build_entries(
         previous = old.get(slug)
         if previous and previous.get("sha256") == digest:
             updated = previous.get("updatedAt") or ""
+            pushed = previous.get("pushedAt") or ""
+            if not pushed:
+                # 旧清单没有 pushedAt：人工整理稿（桌面导入那批等）补记为本轮入库，
+                # 上游镜像条目退回到日期粒度，保证之后每轮生成结果一致（--check 不漂移）。
+                pushed = now_stamp if source == "curated" else (
+                    (updated + " 00:00") if updated else ""
+                )
         else:
-            updated = datetime.fromtimestamp(path.stat().st_mtime, TZ).strftime("%Y-%m-%d")
+            # 新增 / 正文有变化：算作这一轮推送到仓库的内容 —— 日期用今天，pushedAt 用当前分钟。
+            updated = now_day
+            pushed = now_stamp
 
         entries.append(
             {
                 "slug": slug,
                 "title": clean_title(stem),
                 "summary": summarise(body),
-                "provider": detect_provider(rel_parts + (stem,), stem),
+                # 人工推送进仓库的（corpus/**，含桌面导入那批）统一归为一个分类「仓库导入」，
+                # 以后往 corpus/ 推的新提示词也自动落进这个分类；上游抓取件仍按提供方归类。
+                "provider": "仓库导入" if source == "curated" else detect_provider(rel_parts + (stem,), stem),
                 "tags": _tags_for(rel_parts, body[:4000]),
                 "sha256": digest,
                 "updatedAt": updated,
+                "pushedAt": pushed,
                 "language": detect_language(body),
                 "file": name,
                 "source": source,

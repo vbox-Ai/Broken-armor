@@ -307,7 +307,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 title: '翻译语言',
                 kind: _Kind.chevron,
                 height: 54 * s,
-                valueText: TranslationController.instance.autonym,
+                valueText: TranslationController.instance.baiduReady
+                    ? '${TranslationController.instance.autonym} · 百度'
+                    : TranslationController.instance.autonym,
                 accent: t.violet,
                 onTap: () => showTranslateSheet(
                   context,

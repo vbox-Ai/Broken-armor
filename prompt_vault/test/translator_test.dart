@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prompt_vault/core/translate/translator.dart';
+import 'package:prompt_vault/core/translate/md5.dart';
 
 /// 假发送器：POST 走 Google 应答，GET 走 MyMemory 应答，并记录每次请求。
 class _Fake {
@@ -277,6 +278,99 @@ void main() {
       expect(notified, greaterThan(0));
 
       expect(await ctrl.translate('控制器'), 'T:控制器');
+    });
+  });
+
+  group('百度翻译 API', () {
+    test('md5Hex 对上标准向量与百度文档示例签名', () {
+      expect(md5Hex(''), 'd41d8cd98f00b204e9800998ecf8427e');
+      expect(md5Hex('abc'), '900150983cd24fb0d6963f7d28e17f72');
+      expect(
+        md5Hex('The quick brown fox jumps over the lazy dog'),
+        '9e107d9d372bb6826bd81d3542a419d6',
+      );
+      // 百度开放平台文档示例：appid=2015063000000001 q=apple salt=1435660288 key=12345678
+      expect(
+        md5Hex('2015063000000001apple143566028812345678'),
+        'f89f9594663708c1605f3d736d01d2d4',
+      );
+    });
+
+    test('parseBaidu 按行拼 dashed 译文；错误码转成可读原因', () {
+      expect(
+        Translator.parseBaidu(
+          '{"from":"en","to":"zh","trans_result":[{"src":"a","dst":"甲"},{"src":"b","dst":"乙"}]}',
+        ),
+        '甲\n乙',
+      );
+      try {
+        Translator.parseBaidu('{"error_code":"54001","error_msg":"Invalid Sign"}');
+        fail('应当抛 TranslationException');
+      } on TranslationException catch (e) {
+        expect(e.message, contains('54001'));
+        expect(e.message, contains('签名错误'));
+      }
+      expect(() => Translator.parseBaidu('not json'), throwsA(isA<TranslationException>()));
+      expect(() => Translator.parseBaidu('{}'), throwsA(isA<TranslationException>()));
+    });
+
+    test('填了 APP ID / 密钥后优先走百度，签名与参数正确', () async {
+      final List<Map<String, String>> forms = <Map<String, String>>[];
+      Future<String> send(Uri uri, Map<String, String>? form) async {
+        expect(uri.toString(), contains('fanyi-api.baidu.com'));
+        forms.add(form!);
+        final String q = form['q']!;
+        return jsonEncode(<String, Object>{
+          'from': 'auto',
+          'to': form['to']!,
+          'trans_result': <Object>[
+            <String, String>{'src': q, 'dst': 'BAIDU:$q'},
+          ],
+        });
+      }
+
+      final Translator tr = Translator(send: send)
+        ..setBaidu('test-appid', 'test-key');
+      expect(tr.baiduReady, isTrue);
+      final String out = await tr.markdown('hello', kTranslateLangs[0]);
+      expect(out, 'BAIDU:hello');
+      expect(tr.lastReport.channels, '百度');
+      final Map<String, String> form = forms.single;
+      expect(form['appid'], 'test-appid');
+      expect(form['q'], 'hello');
+      expect(form['from'], 'auto');
+      expect(form['to'], 'zh');
+      expect(form['sign'], md5Hex('test-appid' + form['q']! + form['salt']! + 'test-key'));
+    });
+
+    test('百度报错自动回落 Google；未配置不碰百度', () async {
+      final List<String> hits = <String>[];
+      Future<String> send(Uri uri, Map<String, String>? form) async {
+        final bool baidu = uri.toString().contains('fanyi-api.baidu.com');
+        hits.add(baidu ? 'baidu' : 'google');
+        if (baidu) {
+          return '{"error_code":"54001","error_msg":"Invalid Sign"}';
+        }
+        final String q = form!['q']!;
+        return jsonEncode(<Object>[
+          <Object>[
+            <Object>['T:$q', q],
+          ],
+        ]);
+      }
+
+      final Translator tr = Translator(send: send)..setBaidu('id', 'bad-key');
+      expect(await tr.markdown('hello', kTranslateLangs[0]), 'T:hello');
+      expect(hits, <String>['baidu', 'google']);
+      expect(tr.lastReport.channels, 'Google');
+      expect(tr.lastReport.reason, contains('百度'));
+      expect(tr.lastReport.reason, contains('54001'));
+
+      hits.clear();
+      final Translator plain = Translator(send: send);
+      expect(plain.baiduReady, isFalse);
+      expect(await plain.markdown('world', kTranslateLangs[0]), 'T:world');
+      expect(hits, <String>['google']);
     });
   });
 }

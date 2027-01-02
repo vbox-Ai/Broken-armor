@@ -161,6 +161,7 @@ abstract final class CatalogLoader {
             tags: _strings(item['tags']),
             sha256: _str(item['sha256']),
             updatedAt: _str(item['updatedAt']),
+            pushedAt: _str(item['pushedAt']),
             body: cleanBody,
             language: _str(item['language']).isEmpty ? 'en' : _str(item['language']),
           ),

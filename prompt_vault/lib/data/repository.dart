@@ -161,26 +161,38 @@ class PromptRepository extends ChangeNotifier {
     return list.take(6).toList(growable: false);
   }
 
-  /// 语料里真正「新」的那一批（v1.8）：只取 `updatedAt` 最大的一档。
+  /// 首页「最近更新」最多展示的条数。
+  static const int freshLimit = 12;
+
+  /// 语料里真正「新」的那一批（v1.9.5）：按 `pushedAt`（清单记录的实际入库时间，
+  /// 精确到分钟）取最新的一批 —— 往仓库推一批提示词（人工整理稿 / 上游更新），
+  /// 它们共享同一个 pushedAt，就会成为这一批出现在首页「最近更新」里。
   ///
-  /// 与 [recentEntries] 的区别是「有没有新东西」这个事实本身：
-  /// 全库同一天说明语料没分过批次，返回空表，首页那一栏整块不渲染。
-  /// 结果按语料原序，最多 6 条，和原来那栏的体量一致。
+  /// 旧清单没有 `pushedAt` 的条目退回到 `updatedAt`（日期）比较；
+  /// 全库同属一批说明没分过批次，返回空表，首页那一栏整块不渲染。
+  /// 最多 [freshLimit] 条，按语料原序。
   List<PromptEntry> get freshEntries {
     if (_entries.isEmpty) return const <PromptEntry>[];
-    String newest = _entries.first.updatedAt;
-    for (final PromptEntry e in _entries) {
-      if (e.updatedAt.compareTo(newest) > 0) newest = e.updatedAt;
+    String stampOf(PromptEntry e) {
+      if (e.pushedAt.isNotEmpty) return e.pushedAt;
+      if (e.updatedAt.isEmpty) return '';
+      return '${e.updatedAt} 00:00';
     }
-    if (newest.trim().isEmpty) return const <PromptEntry>[];
+
+    String newest = stampOf(_entries.first);
+    for (final PromptEntry e in _entries) {
+      final String stamp = stampOf(e);
+      if (stamp.compareTo(newest) > 0) newest = stamp;
+    }
+    if (newest.isEmpty) return const <PromptEntry>[];
     final List<PromptEntry> batch = _entries
-        .where((PromptEntry e) => e.updatedAt == newest)
+        .where((PromptEntry e) => stampOf(e) == newest)
         .toList(growable: false);
-    // 全部条目都属于最新一档 → 没有可比对的旧条目，也就算不上「更新」。
+    // 全部条目都属于最新一批 → 没有可比对的旧条目，也就算不上「更新」。
     if (batch.length >= _entries.length) return const <PromptEntry>[];
-    return batch.length <= 6
+    return batch.length <= freshLimit
         ? batch
-        : batch.sublist(0, 6).toList(growable: false);
+        : batch.sublist(0, freshLimit).toList(growable: false);
   }
 
   PromptEntry? bySlug(String slug) {

@@ -65,6 +65,7 @@ class PromptEntry {
     required this.sha256,
     required this.updatedAt,
     required this.body,
+    this.pushedAt = '',
     this.starred = false,
     this.pinned = false,
     this.language = 'zh',
@@ -80,6 +81,10 @@ class PromptEntry {
   final List<String> tags;
   final String sha256;
   final String updatedAt;
+
+  /// 实际推送到仓库（入库 / 内容变更）的时间，`yyyy-MM-dd HH:mm`；清单未带时为空串。
+  /// 首页「最近更新」按它分批，避免同一天里既有旧的上游件又有新推的稿子分不清先后。
+  final String pushedAt;
   final String body;
   final bool starred;
   final bool pinned;
@@ -98,6 +103,7 @@ class PromptEntry {
         tags: tags,
         sha256: sha256,
         updatedAt: updatedAt,
+        pushedAt: pushedAt,
         body: body,
         starred: starred ?? this.starred,
         pinned: pinned ?? this.pinned,
