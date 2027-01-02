@@ -13,7 +13,12 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "prompt_vault/install"
+        private const val EXPORT_CHANNEL = "prompt_vault/export"
+        private const val REQ_EXPORT = 47121
     }
+
+    private var pendingExportPath: String? = null
+    private var pendingExportResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -26,13 +31,70 @@ class MainActivity : FlutterActivity() {
                 val path = call.argument<String>("path") ?: ""
                 result.success(installApk(path))
             }
+        // v1.9.3: export a prompt as zip -> system "Save to folder" (SAF) picker.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, EXPORT_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                if (call.method != "saveFile") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val path = call.argument<String>("path") ?: ""
+                val name = call.argument<String>("name") ?: "prompt-vault-export.zip"
+                if (path.isEmpty() || !File(path).exists()) {
+                    result.success(false)
+                    return@setMethodCallHandler
+                }
+                // A previous picker still open: answer it so Flutter does not hang.
+                pendingExportResult?.success(false)
+                pendingExportPath = path
+                pendingExportResult = result
+                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "application/zip"
+                    putExtra(Intent.EXTRA_TITLE, name)
+                }
+                try {
+                    startActivityForResult(intent, REQ_EXPORT)
+                } catch (_: Exception) {
+                    pendingExportPath = null
+                    pendingExportResult = null
+                    result.success(false)
+                }
+            }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == REQ_EXPORT) {
+            val result = pendingExportResult
+            val src = pendingExportPath
+            pendingExportResult = null
+            pendingExportPath = null
+            val uri: Uri? = data?.data
+            if (resultCode != RESULT_OK || uri == null || src == null) {
+                result?.success(false)
+                return
+            }
+            val ok = try {
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    File(src).inputStream().use { input -> input.copyTo(out) }
+                }
+                true
+            } catch (_: Exception) {
+                false
+            }
+            result?.success(ok)
+            return
+        }
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
     private fun installApk(path: String): Boolean {
         if (path.isEmpty()) return false
         val file = File(path)
         if (!file.exists()) return false
-        // Android 8+ 需要允许本应用安装未知来源应用；没开就带用户去开，本次返回 false。
+        // Android 8+: installing an unknown-source APK needs the user's permission;
+        // if it is not granted yet, open the settings page and return false this time.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             !packageManager.canRequestPackageInstalls()
         ) {

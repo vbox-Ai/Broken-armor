@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/export/prompt_zip.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/translate/translator.dart';
@@ -10,7 +13,6 @@ import '../../glass/async_shell.dart';
 import '../../glass/glass_chip.dart';
 import '../../glass/sheet_scaffold.dart';
 import '../../l10n/gen/app_localizations.dart';
-import 'sheets/diff_sheet.dart';
 import 'sheets/vars_sheet.dart';
 import 'widgets/body_markdown.dart';
 import 'widgets/bottom_actions.dart';
@@ -34,9 +36,12 @@ class _DetailPageState extends State<DetailPage> {
   bool _translating = false;
   String? _translated;
   String _translatedLang = '';
+  bool _exporting = false;
+  Timer? _toastTimer;
 
   @override
   void dispose() {
+    _toastTimer?.cancel();
     _ctl.dispose();
     super.dispose();
   }
@@ -99,21 +104,35 @@ class _DetailPageState extends State<DetailPage> {
   }
 
   /// 统一的浮动提示；[retry] 非空时挂一个「重试」动作。
+  ///
+  /// v1.9.3：Flutter 的 SnackBar 只要带了 `action` 就**不会**自己超时（`duration` 被忽略），
+  /// 之前「翻译失败：…可点重试」一直挂着不消失就是这个原因。现在拿到 controller 后自己
+  /// 起一个 Timer，到点直接 `close()` —— 带重试的失败提示 10 秒自动消失，普通提示 3 秒。
   void _toast(String message, {VoidCallback? retry}) {
     if (!mounted) return;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(
+    _toastTimer?.cancel();
+    final ScaffoldFeatureController<SnackBar, SnackBarClosedReason> ctrl =
+        messenger.showSnackBar(
       SnackBar(
         content: Text(message, maxLines: 3, overflow: TextOverflow.ellipsis),
         behavior: SnackBarBehavior.floating,
-        // v1.9.2：失败提示（带「重试」）给 10 秒，够看清原因再点重试；之后自动消失。
         duration: Duration(seconds: retry == null ? 3 : 10),
         action: retry == null
             ? null
-            : SnackBarAction(label: '重试', onPressed: retry),
+            : SnackBarAction(
+                label: '重试',
+                onPressed: () {
+                  _toastTimer?.cancel();
+                  retry();
+                },
+              ),
       ),
     );
+    _toastTimer = Timer(Duration(seconds: retry == null ? 3 : 10), () {
+      ctrl.close();
+    });
   }
 
   Future<void> _copy(PromptEntry entry) async {
@@ -133,6 +152,17 @@ class _DetailPageState extends State<DetailPage> {
       if (!mounted) return;
     }
     await _copy(entry);
+  }
+
+  /// 下载键：把这条提示词的完整内容（含已填变量）打成 zip，调系统「保存到文件夹」。
+  Future<void> _export(PromptEntry entry) async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
+    final repo = RepoScope.read(context);
+    final bool ok = await exportEntryZip(entry, repo.renderBody(entry, _values));
+    if (!mounted) return;
+    setState(() => _exporting = false);
+    _toast(ok ? '已导出 ZIP 到所选文件夹' : '未导出（已取消，或系统不支持保存对话框）');
   }
 
   @override
@@ -157,8 +187,6 @@ class _DetailPageState extends State<DetailPage> {
         ),
       );
     }
-
-    final canCompare = entry.versions.length >= 2;
 
     return Scaffold(
       backgroundColor: t.bg,
@@ -253,11 +281,10 @@ class _DetailPageState extends State<DetailPage> {
             bottom: 0,
             child: BottomActions(
               starred: entry.starred,
-              hasVersions: entry.versions.isNotEmpty,
-              canCompare: canCompare,
+              downloading: _exporting,
               primaryLabel: entry.hasVars ? l.varsSheetTitle : l.detailCopy,
               onStar: () => repo.toggleStar(entry.slug),
-              onVersions: () => showDiffSheet(context, entry),
+              onDownload: () => _export(entry),
               onPrimary: () => _primary(entry),
             ),
           ),

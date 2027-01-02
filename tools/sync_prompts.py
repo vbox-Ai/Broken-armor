@@ -421,7 +421,9 @@ def build_entries(
             continue
 
         stem = path.stem
-        base = slugify(stem) or "entry"
+        # 纯中文文件名（如桌面底稿「破甲.txt」）slugify 后为空：用内容无关的稳定哈希做 slug，
+        # 资源文件名因此仍是纯 ASCII；标题照样取中文原名（clean_title）。
+        base = slugify(stem) or ("p" + hashlib.sha1(stem.encode("utf-8")).hexdigest()[:10])
         slug = base
         bump = 2
         while slug in bodies:

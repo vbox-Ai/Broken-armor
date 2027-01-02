@@ -6,26 +6,30 @@ import '../../../glass/glass_chip.dart';
 import '../../../glass/glass_surface.dart';
 import '../../../l10n/gen/app_localizations.dart';
 
-/// 详情页底部操作条：收藏 / 版本 / 主按钮复制（§14.1 屏 06）。
+/// 详情页底部操作条：收藏 / 下载（导出 zip）/ 主按钮复制（§14.1 屏 06）。
+///
+/// v1.9.3：原「版本对比」图标（复制键旁边那枚）按用户要求改成**下载键** ——
+/// 点一下把整条提示词的完整内容打成 zip，交给系统「保存到文件夹」
+/// （Android 走 ACTION_CREATE_DOCUMENT，iOS 走 UIDocumentPickerViewController）。
 class BottomActions extends StatelessWidget {
   const BottomActions({
     super.key,
     required this.starred,
-    required this.hasVersions,
-    required this.canCompare,
     required this.primaryLabel,
     required this.onStar,
-    required this.onVersions,
+    required this.onDownload,
     required this.onPrimary,
+    this.downloading = false,
   });
 
   final bool starred;
-  final bool hasVersions;
-  final bool canCompare;
   final String primaryLabel;
   final VoidCallback onStar;
-  final VoidCallback onVersions;
+  final VoidCallback onDownload;
   final VoidCallback onPrimary;
+
+  /// 正在打包 / 等系统选择器时把下载键压成低对比并禁用点击。
+  final bool downloading;
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +58,10 @@ class BottomActions extends StatelessWidget {
             ),
             SizedBox(width: 6 * s),
             GlassIconButton(
-              icon: Icons.difference_rounded,
+              icon: Icons.download_rounded,
               size: 52 * s,
-              color: hasVersions && canCompare ? t.violet : t.dim2,
-              onTap: hasVersions && canCompare ? onVersions : null,
+              color: downloading ? t.dim : t.mint,
+              onTap: downloading ? null : onDownload,
             ),
             SizedBox(width: 10 * s),
             Expanded(

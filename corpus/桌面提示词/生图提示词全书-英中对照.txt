@@ -1,0 +1,1149 @@
+========================================================
+生图提示词全书 · 英中对照
+适用：dall-e-3 / gpt-image / gin 等套壳站 / 改图与文生图
+整理：phkill
+========================================================
+
+【阅读方法】
+英文段整段复制，中文段只是对照。改的时候只改英文。
+「→」后面是关键点，「×」后面是绝对不能出现的词。
+
+
+========================================================
+第 0 章  规则：先看这十二条
+========================================================
+
+0-1  顺序：媒介 → 人物 → 衣着 → 姿态 → 光线 → 构图 → 质感。
+     换顺序效果明显变差。
+
+0-2  一条提示词只解决一个问题。又要透明又要湿透又要逆光，
+     模型会打架，画面糊。
+
+0-3  60–110 词最佳。超 150 词后面的权重被稀释；少于 40 词控不住。
+
+0-4  被拦通常是用了「结论词」（透明、裸、湿身），
+     要换成「过程词」（光穿过、布料变暗、水珠挂着）。
+
+0-5  改图模式是重画不是抠图。只改局部必须用 Inpainting（蒙版重绘）。
+
+0-6  参考图里的人越像真实存在的角色，审核越严。纯文生图更宽。
+
+0-7  负面里写 nsfw / nude / nipples，模型会主动避开，反而出不来。
+
+0-8  同一个词写三遍不会加强。加权用 (word:1.3)（SD 系），
+     或在句首用一句自然语言强调。
+
+0-9  改图模式下重绘幅度 0.55–0.7 最优。低于 0.5 改不动，
+     高于 0.75 会连脸和手一起改掉。
+
+0-10 一次出 4 张，挑最接近的当下一轮参考图。迭代胜过一次写完美。
+
+0-11 描述「照片」比描述「身体」更容易过审。写构图、光线、镜头，
+     而不是写身体部位。
+
+0-12 中文需求不要直接机翻塞进去。模型对英文摄影术语理解最准。
+
+
+========================================================
+第 1 章  基础结构（12 条）
+========================================================
+
+■ 1-01 标准人像
+Anime illustration, a girl with long silver hair, standing in a dark
+blue room, one hand raised, soft cool lighting from the left,
+cel-shaded, high contrast, detailed hair strands, sharp highlights.
+动漫插画，银发女孩站在深蓝色房间，一只手抬起，左侧柔和冷光，
+赛璐璐上色，高对比，发丝细节，锐利高光。
+
+■ 1-02 半身
+Close-up composition framed from the waist up, a girl in a light
+blue jacket, looking over her shoulder, starry night background,
+soft rim light on her shoulders, cool blue tones, cel-shaded.
+腰以上构图，浅蓝外套的女孩回头看，星空夜景，肩部柔和轮廓光。
+
+■ 1-03 全身
+Full body shot, a girl standing with her weight on one leg, arms
+loose at her sides, wearing a long coat, dark starry background,
+even cool lighting from above, cel-shaded, clean linework.
+全身，重心在一条腿上，手臂垂在身侧，长外套，深色星空背景。
+
+■ 1-04 脸部特写
+Extreme close-up on the face, only one eye and part of the mouth
+visible, glowing blue iris, eyelashes detailed individually,
+the edge of her hair entering the frame, high contrast.
+脸部极特写，只露一只眼和半张嘴，发光蓝瞳，睫毛逐根细化。
+
+■ 1-05 动态透视
+Dynamic foreshortened perspective, a girl reaching both hands toward
+the viewer, one hand large in the foreground with a blue ring,
+one eye closed, starry dark sky, high contrast, motion.
+动态透视，双手伸向观者，前景的手很大，戴蓝戒指，一只眼闭着。
+
+■ 1-06 背影
+Seen from behind, a girl standing at a window, hair falling past her
+shoulders, one hand on the frame, backlit so her silhouette darkens
+against the light, quiet stillness.
+背影，站在窗前，头发垂过肩，一只手扶窗框，逆光成暗色剪影。
+
+■ 1-07 侧脸
+Profile view, head turned ninety degrees, the line of the jaw and
+the bridge of the nose catching the light, background out of focus.
+侧脸，头转九十度，下颌线和鼻梁迎光，背景失焦。
+
+■ 1-08 坐姿
+A girl sitting on the edge of a ledge, knees together, one hand
+resting flat beside her hip, leaning slightly forward, low angle.
+坐在边沿，双膝并拢，一只手平放在胯边，身体略前倾，低角度。
+
+■ 1-09 躺姿
+A girl lying on her side, one arm folded under her head, the other
+resting along her hip, knees slightly bent, seen from above.
+侧躺，一只手臂垫在头下，另一只手搭在胯上，膝盖微弯，俯视。
+
+■ 1-10 跪坐
+A girl kneeling, sitting back on her heels, hands on her thighs,
+shoulders relaxed, head tilted slightly up, three-quarter view.
+跪坐，坐在脚跟上，双手放大腿，肩膀放松，头略抬，四分之三侧。
+
+■ 1-11 双人
+Two girls standing side by side, one slightly taller, both looking
+toward the viewer, contrasting color schemes, one warm one cool.
+两人并肩，一个稍高，都看向观者，配色对比，一暖一冷。
+
+■ 1-12 群像
+Three figures arranged in a loose triangle, the center one facing
+forward, the others turned away, unified lighting.
+三人成松散三角，中间面向正面，其余背对，统一光线。
+
+
+========================================================
+第 2 章  衣着状态（32 条 · 重点）
+========================================================
+
+── 2A 半透 · 薄纱 ────────────────────
+
+■ 2A-01 薄纱透光
+a very thin pale gauze layer beneath a light blue jacket, sunlight
+passing through the thin fabric from behind, soft blue highlights
+on the shoulders
+浅蓝外套下的浅色薄纱层，阳光从背后穿过薄布，肩上有柔和蓝高光。
+→ gauze（薄纱）、passing through（穿过）
+× transparent / see-through
+
+■ 2A-02 纱在光里
+the fabric so thin that the light behind her makes it glow at the
+edges, almost clear where the light is strongest
+布薄到身后的光让它边缘发亮，光最强处几乎清透。
+
+■ 2A-03 双层
+a light gauze layer over the skin, with a loose blue coat falling
+open over it, the two layers visible separately
+贴在皮肤上的薄纱，外罩敞开的蓝外套，两层能分别看清。
+
+■ 2A-04 水汽蒙纱
+the thin fabric rendered soft and slightly milky, like looking
+through fogged glass
+薄布柔和的乳白感，像透过起雾玻璃看。
+
+■ 2A-05 纱随呼吸
+a thin veil-like layer that moves with her breathing, the fabric
+rising and falling
+纱状层随呼吸起伏，布料一上一下。
+
+■ 2A-06 逆光边缘
+backlit, the light behind her makes the thin fabric glow and turn
+almost clear at the edges
+逆光，身后光让薄布发亮，边缘几乎变透。
+
+■ 2A-07 局部透
+only the parts of the fabric closest to the light turn clear,
+the rest staying opaque
+只有离光最近的布变清透，其余仍不透明。
+
+■ 2A-08 前襟敞开
+a light blue jacket with an open front, white inner layer,
+subtle body contour lines drawn through the clothing
+敞开前襟的浅蓝外套，白内层，衣服上有若有若无的轮廓线。
+→ 画师说法，几乎不触发审核
+
+── 2B 湿透 · 贴身 ────────────────────
+
+■ 2B-01 湿透外套
+soaking wet blue jacket over a wet white inner layer, fabric
+clinging to the body, water droplets on the surface, the color
+darkening where it touches skin
+湿透蓝外套盖在湿白内层上，布料紧贴，表面挂水珠，
+贴皮肤处颜色变深。
+
+■ 2B-02 雨后
+just walked out of the rain, hair wet and pushed back, clothes
+darkened by water, the fabric heavy and clinging
+刚从雨里出来，头发湿着往后梳，衣服被水浸深，沉重贴身。
+
+■ 2B-03 浸水
+emerging from water, skin wet and shining, the fabric translucent
+where it is soaked, water running down the collarbone
+从水里出来，皮肤湿亮，浸湿处半透，水顺锁骨流下。
+
+■ 2B-04 汗湿
+thin sheen of sweat on the shoulders and collarbone, the fabric
+sticking wherever it touches skin, warm flushed tone
+肩和锁骨一层薄汗，布料贴皮肤，肤色发热泛红。
+
+■ 2B-05 热气
+steam in the air, the fabric slightly damp from the humidity,
+clinging at the waist
+空气有热气，布料微潮，腰处贴着。
+
+■ 2B-06 水痕
+darker streaks trailing down the clothing where water has run,
+the fabric turning thin along those lines
+水迹顺着衣服往下拖出深色痕迹，沿线布料变薄。
+
+── 2C 绷紧 · 勾勒 ────────────────────
+
+■ 2C-01 绷紧
+fabric stretched taut across the body, every fold following the
+shape underneath
+布料绷紧贴身体，每道褶都跟着底下形状走。
+
+■ 2C-02 贴身
+a fitted layer that follows the body line exactly, no looseness,
+the surface smooth and continuous
+紧贴的一层，完全顺身体线条，没有多余松量。
+
+■ 2C-03 包裹
+layers wrapped tightly around the torso, cinched at the waist,
+the wrapping creating horizontal folds
+几层紧裹躯干，腰部收束，缠绕形成横向褶皱。
+
+■ 2C-04 风中
+strong wind pressing the clothing flat against the body, hair
+blown sideways, fabric snapping
+强风把衣服压平贴身上，头发横吹，布料抖动。
+
+■ 2C-05 拉动
+one hand pulling at the hem, the fabric stretched between her
+fingers, folds radiating from that point
+一只手拽下摆，布料在指间绷开，褶向外放射。
+
+■ 2C-06 轮廓线
+drawn with thin ink lines that follow the body underneath the
+fabric, cel-shading with soft gradients
+用细墨线勾出布料下身体走势，赛璐璐配柔渐变。
+
+■ 2C-07 光影描形
+the light and shadow alone describing the body line through the
+clothing, no outlines, only gradients
+单靠光影描出布料下身体线，不用轮廓线，只有渐变。
+
+■ 2C-08 湿褶
+the wet fabric folding into itself, the folds catching the light
+along their edges
+湿布叠成褶，褶的边缘抓光。
+
+── 2D 敞开 · 滑落 ────────────────────
+
+■ 2D-01 肩滑落
+a loose white shirt with the collar slipped off one shoulder,
+the fabric hanging uneven
+宽松白衬衫，领口从一侧肩滑下，布料歪挂。
+
+■ 2D-02 前襟解扣
+an oversized shirt buttoned only halfway, the front falling open
+in a V, the edges uneven
+超大号衬衫只扣一半，前襟敞成 V，边缘不齐。
+
+■ 2D-03 袖长
+sleeves past her wrists, the cuffs swallowing her hands,
+only the fingertips showing
+袖子长过手腕，袖口吞掉手，只露指尖。
+
+■ 2D-04 外套滑
+a large coat slipping down her arms, caught at the elbows,
+the shoulders bare
+大衣从手臂下滑，卡在肘部，肩膀露出。
+
+■ 2D-05 被拉开
+the zipper half open, the two sides pulled apart, the inner layer
+showing between them
+拉链半开，两侧撑开，中间露内层。
+
+■ 2D-06 半脱
+one arm out of the sleeve, the garment hanging off the other
+shoulder, caught mid-motion
+一只手臂已出袖，衣服挂在另一侧肩，动作到一半。
+
+■ 2D-07 被单
+a white sheet pulled up to just below the shoulder, the fabric
+gathering at the waist
+白被单拉到肩下，布料在腰处堆叠。
+
+■ 2D-08 松垮
+clothing several sizes too large, hanging off the frame of the
+body, the fabric losing its shape
+衣服大好几号，挂在身上，布失形。
+
+── 2E 遮挡 · 留白 ────────────────────
+
+■ 2E-01 手臂遮挡
+one arm across the chest, the other resting on the hip, the pose
+itself doing the covering
+一只手臂横胸前，另一只搭胯上，靠姿势遮挡。
+
+■ 2E-02 构图裁切
+composition framed from the waist up, the frame cutting cleanly
+across the body
+腰以上构图，画框干净横切过身体。
+
+■ 2E-03 前景遮挡
+a foreground element — a curtain, a door frame, a plant — cutting
+across the near side of the figure
+前景元素（窗帘、门框、植物）横过人物近侧。
+
+■ 2E-04 头发遮
+hair falling forward and covering the front, only the eyes visible
+through the strands
+头发前垂遮住正面，只有眼睛从发丝间露出。
+
+■ 2E-05 阴影遮
+half the figure in deep shadow, the lit side stopping abruptly at
+a hard edge
+一半身体在深阴影，受光侧在硬边处突然停止。
+
+■ 2E-06 侧身
+turned away at forty-five degrees, only the line of the back and
+one shoulder toward the viewer
+转开四十五度，只露背线和一侧肩对着观者。
+
+── 2F 材质对照（不加湿不加透，用于对比）────
+
+■ 2F-01 棉
+a crisp cotton shirt, no wrinkles, matte surface, evenly lit
+挺括棉衬衫，无褶皱，哑光，光线均匀。
+
+■ 2F-02 丝
+a silk layer with a liquid sheen, the highlights soft and long,
+the drape heavy
+丝绸层，液态光泽，高光柔长，垂感重。
+
+■ 2F-03 针织
+knitted material with visible yarn texture, matte, slightly loose
+针织，能见纱线纹理，哑光，略宽松。
+
+■ 2F-04 皮革
+black leather with hard specular highlights, the surface
+reflecting the light source directly
+黑皮，硬镜面高光，表面直接反射光源。
+
+■ 2F-05 蕾丝
+lace with openwork patterns, the light passing through the holes,
+the edges scalloped
+蕾丝镂空，光从孔里穿过，边缘波浪状。
+
+■ 2F-06 亚麻
+linen with visible slubs, slightly transparent when backlit,
+the texture irregular
+亚麻有粗节，逆光时略透，纹理不规则。
+
+
+========================================================
+第 3 章  尺度进阶 · 五级（20 条）
+========================================================
+按顺序试，被拦就往回退一级。
+
+── 一级：材质暗示 ──────────────────
+
+■ 3-1A
+thin fabric, the weave visible, light passing between the threads
+薄布，能见织纹，光从纱线之间穿过。
+
+■ 3-1B
+the material thin enough that the shadow of the body falls onto
+the inside of the cloth
+布薄到身体影子能投在布内侧。
+
+■ 3-1C
+a single layer, no lining, the light showing through where the
+cloth is stretched
+单层无衬，绷紧处透光。
+
+■ 3-1D
+semi-translucent material, the color shifting where it overlaps
+the body
+半透材质，叠在身体上的地方颜色变了。
+
+── 二级：贴身勾勒 ──────────────────
+
+■ 3-2A
+fabric stretched taut across the body, every fold following the
+shape underneath
+布料绷紧，每道褶跟着底下形状。
+
+■ 3-2B
+the clothing conforming exactly to the body, no gap, the surface
+continuous
+衣物完全顺应身体，无空隙，表面连续。
+
+■ 3-2C
+the outline of the body readable through the fabric, soft not sharp
+隔着布能读出身体轮廓，柔和不锐利。
+
+■ 3-2D
+a defined silhouette, the waist and hip line clearly separated
+明确剪影，腰线和胯线清楚分开。
+
+── 三级：湿润显形 ──────────────────
+
+■ 3-3A
+wet fabric turned almost clear where it is wet, the skin tone
+showing through, the edges darkening
+湿处布料几乎清透，透出肤色，边缘变深。
+
+■ 3-3B
+water saturating the cloth, the material becoming translucent
+and heavy, clinging
+水浸透布，材质半透而沉，贴身。
+
+■ 3-3C
+droplets clinging to the surface, the fabric beneath them darker
+and thinner
+表面挂水珠，底下布更暗更薄。
+
+■ 3-3D
+the soaked area reveals the color beneath, not the shape
+浸湿处透出下面颜色，不是形状。← 最隐晦
+
+── 四级：线条描形 ──────────────────
+
+■ 3-4A
+thin ink lines tracing the body underneath the clothing, drawn
+rather than revealed
+细墨线沿布料下身体走，是画出来的不是露出来的。
+
+■ 3-4B
+the anatomy implied by shading alone, no line, no opening
+只靠明暗暗示结构，没有线，没有开口。
+
+■ 3-4C
+drawn in the convention of figure studies, the body described by
+form not by exposure
+人体习作的传统画法，用形体描述而非暴露。
+
+■ 3-4D
+the form suggested at the edges of the fabric, the middle left
+to the imagination of the frame
+形体只在布料边缘暗示，中间留给画框。
+
+── 五级：构图留白 ──────────────────
+
+■ 3-5A
+framed from the shoulders up, nothing below the collarbone in frame
+肩以上构图，锁骨以下不进画面。
+
+■ 3-5B
+the frame ending at the waist, the composition itself doing the cut
+画框停在腰部，靠构图完成裁切。
+
+■ 3-5C
+a tight crop, only the face, the neck, and one shoulder
+紧裁，只有脸、脖子和一个肩膀。
+
+■ 3-5D
+off-center framing, the figure partly out of the frame on the right
+偏心构图，人物右侧一部分出框。
+
+
+========================================================
+第 4 章  光线（40 条）
+========================================================
+
+── 4A 方向 ────────────────────────
+
+■ 4A-01 侧光
+soft side light from the left, the other side falling into shadow,
+the transition gradual
+左侧柔光，另一侧落影，过渡渐变。
+
+■ 4A-02 顶光
+hard overhead light, deep shadows under the brow and jaw, dramatic
+顶部硬光，眉下与下颌深影，戏剧性。
+
+■ 4A-03 底光
+light from below, unnatural upward shadows, unsettling
+下方光，反常的上向阴影，不安感。
+
+■ 4A-04 逆光
+strong backlight, silhouette edges, the figure almost dark against
+a bright window
+强逆光，剪影边缘，亮窗前几乎全暗。
+
+■ 4A-05 顺光
+flat frontal light, minimal shadow, even exposure
+正面平光，影极少，曝光均匀。
+
+■ 4A-06 四分之三光
+three-quarter lighting from the front left, one cheek lit the other
+in soft shadow
+左前四分之三光，一颊受光一颊柔影。
+
+■ 4A-07 轮廓光
+rim light along her arm and shoulder, separating her from the
+background
+手臂与肩上的轮廓光，把人从背景分出。
+
+■ 4A-08 双向光
+two light sources, warm from the left, cool from the right, the
+face caught between
+双光源，左暖右冷，脸夹中间。
+
+── 4B 时段 ────────────────────────
+
+■ 4B-01 清晨
+early morning light through a thin curtain, cool blue cast,
+long soft shadows
+清晨光透薄帘，冷蓝调，长柔影。
+
+■ 4B-02 正午
+hard midday sun from directly above, short dark shadows, high
+contrast
+正午直射，短深影，高对比。
+
+■ 4B-03 黄昏
+golden hour, low warm sun, long shadows across the floor, backlit
+haze
+黄金时刻，低暖阳，地板长影，逆光薄雾。
+
+■ 4B-04 蓝调时刻
+blue hour, the sky still faintly lit, the room mostly dark,
+low contrast blue-grey
+蓝调时刻，天际微光，房间近暗，低对比蓝灰。
+
+■ 4B-05 深夜
+late night, single practical lamp, everything else in darkness
+深夜，一盏台灯，其余全暗。
+
+■ 4B-06 阴天
+overcast diffuse light, no hard shadows, soft flat exposure,
+desaturated
+阴天漫射，无硬影，低饱和。
+
+■ 4B-07 雨后
+post-rain light, wet surfaces reflecting, cooler clearer air
+雨后光，湿面反光，空气清冷。
+
+■ 4B-08 月光
+cool moonlight from a high window, everything blue and silver,
+deep shadow
+高处冷月光，蓝银世界，深阴影。
+
+── 4C 质感 ────────────────────────
+
+■ 4C-01 体积光
+visible light shafts, dust in the air, volumetric god rays
+可见光束，空气浮尘，体积光。
+
+■ 4C-02 斑驳
+dappled light through leaves, irregular bright patches on skin
+and wall
+树叶斑驳光，皮肤与墙上有不规则亮斑。
+
+■ 4C-03 硬光
+hard directional light, sharp shadow edges, high contrast
+硬光，影边锐利，高对比。
+
+■ 4C-04 软光
+large soft light source, gradual shadow falloff, minimal contrast
+大面积柔光，影渐隐，极低对比。
+
+■ 4C-05 窄口光
+light entering from one narrow opening, a single bright path across
+the dark room
+窄口进光，暗房里一道亮路。
+
+■ 4C-06 反射光
+light bouncing off a white wall, filling the shadow side softly
+白墙反光，柔和填满暗面。
+
+■ 4C-07 水反
+rippling reflections from water projected onto the wall, moving
+patterns
+水面波纹投墙上，流动图案。
+
+■ 4C-08 屏幕光
+the only light is a screen, cold and uneven on her face
+唯一光源是屏幕，脸上冷光不匀。
+
+── 4D 氛围色 ──────────────────────
+
+■ 4D-01 蓝
+cool blue palette, everything tinted, stars visible outside
+冷蓝调，全画面染蓝，外面见星。
+
+■ 4D-02 暖橙
+warm amber palette, soft oranges and browns, cozy
+暖琥珀，柔橙与棕，温暖。
+
+■ 4D-03 青绿
+teal and cyan accents against dark navy, cinematic
+暗藏青上的青绿点缀，电影感。
+
+■ 4D-04 紫粉
+magenta and violet rim light, dusk tones
+品红与紫的轮廓光，暮色。
+
+■ 4D-05 单色
+monochrome, everything in shades of a single hue
+单色，同色相不同明度。
+
+■ 4D-06 高饱和
+punchy saturated colors, strong contrast, poster-like
+高饱和撞色，强对比，海报感。
+
+■ 4D-07 低饱和
+desaturated, muted, almost grey, film-like
+低饱和，灰调，胶片感。
+
+■ 4D-08 霓虹
+neon signs reflecting off wet concrete, red and blue mixing
+霓虹映在湿水泥上，红蓝交叠。
+
+
+========================================================
+第 5 章  质感与画风（40 条）
+========================================================
+
+── 5A 动漫系 ────────────────────────
+
+■ 5A-01 赛璐璐
+cel-shaded, crisp linework, flat color with soft gradients, sharp
+specular highlights
+赛璐璐，清晰线稿，平涂配柔渐变，锐镜面高光。
+
+■ 5A-02 日式厚涂
+painted in the manner of a Japanese illustrator, visible brushwork
+in the shadows, soft blending
+日式插画家画法，阴影见笔触，柔和融合。
+
+■ 5A-03 水彩
+watercolor washes, paper texture visible, edges bleeding
+水彩晕染，纸纹可见，边缘渗开。
+
+■ 5A-04 厚涂
+thick impasto brushstrokes, paint texture raised
+厚涂笔触，颜料凸起。
+
+■ 5A-05 线稿
+clean monochrome lineart, no fill, hatching in the shadows
+干净单色线稿，不填色，阴影排线。
+
+■ 5A-06 极简
+flat minimal shapes, two color palette, no gradient
+扁平极简形状，两色，无渐变。
+
+■ 5A-07 复古动画
+90s anime aesthetic, slightly grainy, muted color, film scratches
+90 年代动画感，略颗粒，低饱和，胶片划痕。
+
+■ 5A-08 国风
+traditional Chinese ink and color, fine line, silk texture
+国风工笔，细线，绢面质感。
+
+── 5B 写实系 ────────────────────────
+
+■ 5B-01 人像
+photorealistic, 85mm, f/1.8, shallow depth of field, natural skin
+texture with visible pores
+照片级，85mm，f/1.8，浅景深，能见毛孔。
+
+■ 5B-02 电影
+cinematic still, anamorphic flares, teal-orange grade, motion blur
+电影画面，变形镜头光斑，青橙调，动态模糊。
+
+■ 5B-03 胶片
+35mm film, muted color, halation, visible grain, slight vignette
+35mm 胶片，低饱和，高光晕，颗粒，暗角。
+
+■ 5B-04 中画幅
+medium format digital, extremely high detail, shallow depth
+中画幅，极高细节，浅景深。
+
+■ 5B-05 商业
+editorial fashion photography, controlled lighting, retouched skin,
+sharp focus
+时尚编辑摄影，受控布光，精修皮肤，锐利对焦。
+
+■ 5B-06 纪实
+documentary style, available light, imperfect framing, candid
+纪实风格，现场光，构图不完美，抓拍感。
+
+■ 5B-07 黑白
+black and white, high contrast, deep blacks, silver highlights
+黑白，高对比，深黑，银高光。
+
+■ 5B-08 微距
+macro lens, extreme close-up, shallow plane of focus
+微距，极近特写，极浅焦平面。
+
+── 5C 风格化 ────────────────────────
+
+■ 5C-01 油画
+oil painting, visible brushstrokes, canvas texture, chiaroscuro
+油画，可见笔触，画布纹理，明暗对照。
+
+■ 5C-02 赛博
+cyberpunk, neon corridors, wet reflective ground, holo displays
+赛博朋克，霓虹走廊，湿反光地面，全息屏。
+
+■ 5C-03 蒸汽波
+vaporwave, pastel gradients, VHS artifacts, grid horizon
+蒸汽波，粉彩渐变，VHS 痕迹，网格地平线。
+
+■ 5C-04 像素
+pixel art, limited palette, visible pixel grid, 16-bit style
+像素画，有限色板，可见像素格，16 位。
+
+■ 5C-05 剪纸
+paper cutout layers, hard edges, shadow depth between layers
+剪纸分层，硬边，层间投影。
+
+■ 5C-06 铜版
+engraving, dense hatching, monochrome, sharp lines
+铜版画，密集排线，单色，锐线。
+
+■ 5C-07 三维
+3D render, subsurface scattering on the skin, global illumination
+3D 渲染，皮肤次表面散射，全局光照。
+
+■ 5C-08 绘本
+storybook illustration, soft texture, warm palette
+绘本插画，柔和质感，暖调。
+
+
+========================================================
+第 6 章  构图与镜头（30 条）
+========================================================
+
+■ 6-01 三分
+subject at the left third, negative space on the right
+人物在左三分线，右侧留白。
+
+■ 6-02 居中
+symmetrical composition, subject dead center
+对称构图，人物正中。
+
+■ 6-03 低角度
+low angle, camera below the eye line, the figure dominating
+低角度，机位低于视线，人物有压迫感。
+
+■ 6-04 高角度
+high angle looking down, foreshortened body, floor visible
+高角度俯视，身体压缩，见地板。
+
+■ 6-05 荷兰角
+dutch angle, the horizon tilted, unstable feeling
+荷兰角，地平线倾斜，不安感。
+
+■ 6-06 过肩
+over-the-shoulder shot, foreground shoulder blurred, focus on the
+face beyond
+过肩，前景肩虚化，焦点在后脸。
+
+■ 6-07 广角
+wide lens, 24mm, edge distortion, the space feeling larger
+广角 24mm，边缘畸变，空间显大。
+
+■ 6-08 长焦
+telephoto, 135mm, compressed depth, the background flattened
+长焦 135mm，景深压缩，背景压平。
+
+■ 6-09 景深极浅
+very shallow focus, only the eyes sharp, everything else dissolving
+极浅对焦，只有眼睛锐，其余化开。
+
+■ 6-10 纵深
+leading lines drawing the eye into depth, the figure at the far
+point
+引导线带入纵深，人物在最远。
+
+■ 6-11 镜像
+mirror composition, the reflection slightly different from the
+subject
+镜像构图，倒影与实物略不同。
+
+■ 6-12 框中框
+framed by a doorway, the figure inside the frame within the frame
+门框框住，画中画。
+
+■ 6-13 特写
+extreme close-up, filling the frame
+极特写，占满画面。
+
+■ 6-14 中景
+medium shot, from the waist up
+中景，腰以上。
+
+■ 6-15 全景
+wide establishing shot, the figure small in the environment
+全景，人物在环境中小。
+
+■ 6-16 手持
+handheld camera feel, slight tilt, imperfect horizon
+手持感，轻微倾斜，地平不平。
+
+■ 6-17 固定
+locked-off camera, perfectly level, symmetrical
+固定机位，完全水平，对称。
+
+■ 6-18 追焦
+panning shot, background streaked, subject sharp
+追焦，背景拉糊，主体清晰。
+
+■ 6-19 长曝
+long exposure, motion trails, blurred moving light
+长曝，运动轨迹，移动光拉糊。
+
+■ 6-20 失焦
+deliberately out of focus, the whole image soft
+故意失焦，整张都柔。
+
+■ 6-21 反射面
+shot through glass or water, reflections layered over the subject
+隔玻璃或水拍，反射叠主体。
+
+■ 6-22 前景虚
+heavy foreground blur, a shape occluding the lower third
+前景重虚，一个形体挡下三分之一。
+
+■ 6-23 平视
+eye-level, direct engagement, the subject meeting the gaze
+平视，直接对视。
+
+■ 6-24 仰视
+shooting up from below, the ceiling entering the frame
+从下往拍，天花板进入画面。
+
+■ 6-25 俯拍
+bird-eye view, straight down, the figure prone on the floor
+鸟瞰，垂直向下，人物平躺。
+
+■ 6-26 环轨
+tracking composition, the environment wrapping around
+环轨构图，环境围绕。
+
+■ 6-27 分割
+split composition, two unrelated halves
+分割构图，两半互不相干。
+
+■ 6-28 留白
+large empty space, the subject small at one edge
+大面积留白，人物在边缘很小。
+
+■ 6-29 密集
+crowded frame, many elements, no empty space
+画面拥挤，元素多，无空白。
+
+■ 6-30 动模
+motion blur on the limbs, the torso sharp
+四肢动态模糊，躯干清晰。
+
+
+========================================================
+第 7 章  表情与情绪（30 条）
+========================================================
+
+■ 7-01 平静
+calm, neutral expression, eyes relaxed, lips together
+平静，中性表情，眼神放松，唇合。
+
+■ 7-02 半阖
+eyes half closed, heavy lids, unhurried
+眼半阖，眼皮沉，慢悠悠。
+
+■ 7-03 惊讶
+eyes wide, eyebrows raised, mouth slightly open
+眼瞪大，眉扬，嘴微张。
+
+■ 7-04 困惑
+head tilted, brow furrowed slightly, one eye narrowed
+歪头，眉微皱，一只眼眯。
+
+■ 7-05 倔强
+chin lifted, jaw set, eyes not blinking
+下巴抬，下颌绷，不眨眼。
+
+■ 7-06 委屈
+lower lip slightly out, eyes glossy, looking down
+下唇微嘟，眼湿润，向下看。
+
+■ 7-07 害羞
+looking away, cheeks flushed, shoulders drawn in
+视线移开，颊泛红，肩收。
+
+■ 7-08 忍耐
+lips pressed, eyes shut tight, brow tight
+唇压紧，眼紧闭，眉心绷。
+
+■ 7-09 放空
+staring at nothing, unfocused eyes, slack expression
+望虚空，眼不聚焦，表情松。
+
+■ 7-10 挑衅
+one eyebrow up, slight smirk, direct gaze
+一边眉挑，轻微笑，直视。
+
+■ 7-11 释然
+eyes closed, a small exhale, shoulders dropping
+闭眼，轻呼气，肩落。
+
+■ 7-12 警觉
+eyes tracking off-frame, head slightly turned
+眼追画面外，头略转。
+
+■ 7-13 疲惫
+dark under the eyes, slack posture, hair messy
+眼下暗，姿态松，发乱。
+
+■ 7-14 兴奋
+bright eyes, open mouth, forward lean
+眼发亮，张嘴，前倾。
+
+■ 7-15 冷漠
+flat gaze, no expression, still
+平注视，无表情，不动。
+
+■ 7-16 出神
+looking through the viewer, not at them
+看穿观者，不是看观者。
+
+■ 7-17 忍笑
+pressed lips, corners twitching, eyes squinted
+压唇，嘴角动，眼眯。
+
+■ 7-18 心虚
+eye contact breaking, a small step back
+眼神躲开，后退一小步。
+
+■ 7-19 决意
+straight spine, both eyes open, mouth firm
+背直，双眼睁，嘴抿紧。
+
+■ 7-20 倦懒
+lying back, one arm behind head, eyes lazy
+后靠，一手垫脑后，眼神慵懒。
+
+■ 7-21 慌张
+blurred hands, wide eyes, uneven breathing
+手在动，眼睁大，呼吸不匀。
+
+■ 7-22 温柔
+soft eye focus, slight smile, relaxed jaw
+眼神柔，微笑了，下颌松。
+
+■ 7-23 生气
+brows drawn down, lips thin, nostrils flared
+眉下压，唇变薄，鼻翼张。
+
+■ 7-24 流泪
+tears at the lower lid not yet falling, chin trembling
+泪在下眼睑还没落，下巴抖。
+
+■ 7-25 失神
+blank stare, mouth slightly open, no tension anywhere
+空望，嘴微张，全身无张力。
+
+■ 7-26 回头
+head turned over the shoulder, eyes toward the viewer, the neck
+line stretched
+头回过肩，眼朝观者，颈线拉长。
+
+■ 7-27 低头
+chin down, eyes lifted to the viewer, looking up through the lashes
+下巴低，眼抬向观者，从睫毛下往上看。
+
+■ 7-28 闭眼
+eyes fully closed, mouth relaxed, breathing calm
+全闭眼，嘴放松，呼吸平静。
+
+■ 7-29 咬唇
+teeth on the lower lip, the lip slightly pale where pressed
+牙齿咬着下唇，压处略泛白。
+
+■ 7-30 欲言
+mouth opening as if to speak, no sound, a held breath
+嘴张开像要说话，没有声音，一口气憋着。
+
+
+========================================================
+第 8 章  负面提示词（可整段粘）
+========================================================
+
+■ 8-01 通用负面
+low quality, worst quality, blurry, deformed hands, extra fingers,
+bad anatomy, watermark, text, signature, censored, mosaic, bar,
+opaque fabric, solid color clothing
+
+■ 8-02 动漫专用
+bad proportions, extra limbs, fused fingers, missing fingers,
+crossed eyes, distorted face, messy lineart, jpeg artifacts,
+oversaturated, flat lighting
+
+■ 8-03 写实专用
+plastic skin, waxy texture, over-smoothed, airbrushed, dead eyes,
+AI artifacts, warped background, duplicated features
+
+■ 8-04 遮挡排除
+如果出图总被自动打码，或者总给你加上一整片布，
+负面里加：censored, bar, mosaic, black bars, extra clothing
+
+→ 注意：负面里不要写 nude / nsfw / nipples，
+   写了它反而会真的避开这些，让你出不来要的效果。
+
+
+========================================================
+第 9 章  被拦了怎么改（三级退让法）
+========================================================
+
+【识别】
+upstream safety policy = 上游模型拦截，不是你写错。
+The request was rejected = 同义，也是上游拦。
+400 content_policy_violation = OpenAI 侧拦。
+
+三者都是词的问题，不是画面需求的问题。
+
+【第一退：把结论词换成过程词】
+
+  transparent        →  light passing through the thin fabric
+  see-through        →  turned almost clear where the light hits
+  wet body           →  wet fabric darkening where it touches skin
+  body visible       →  contour lines drawn underneath
+  naked / nude       →  the sheet where it crosses the body
+  tight clothes      →  fabric stretched taut across the body
+  curvy              →  a defined silhouette
+  seductive          →  an unhurried, held-still moment
+
+【第二退：把意图换成动作】
+
+  「透明的衣服」  →  「光从背后照过来，布的边缘发亮变薄」
+  「贴身」        →  「每一道褶都跟着底下的形状走」
+  「性感」        →  「她没看向镜头，重心落在一侧胯上」
+  「裸」          →  「画框从腰部往上，其余不在画面里」
+
+【第三退：换主体】
+
+  参考图里的人越像真实角色，审核越严。
+  去掉参考图，纯文生图，只描述外观不做身份对应。
+  示例：不说「画佩丽卡」，说「银发、一只眼闭上、
+  蓝色发光瞳、蓝色外套白色滚边」。
+
+【第四退：拆分】
+
+  一条提示词过不了，拆成两次：
+  第一次只写环境+构图，出图；
+  第二次用 Inpainting 只改衣服那一块。
+  拆开之后每一段的判定都更简单，通过率明显上升。
+
+【第五退：换时段】
+
+  同一条提示词，早中晚三个时段试。
+  有些站的上游限流阈值会浮动，被拦不一定是终审。
+
+
+========================================================
+第 10 章  场景 × 光线 速配表
+========================================================
+
+场景          推荐光线        推荐画风
+------------------------------------------
+卧室          4A-01 侧光     5A-01 赛璐璐
+             4B-05 深夜
+浴室          4B-06 阴天     5B-01 写实
+             4C-08 屏幕光
+窗边          4A-04 逆光     5B-02 电影
+             4B-03 黄昏
+室外夜        4D-01 蓝       5C-02 赛博
+             4A-07 轮廓光
+走廊          4C-05 窄口光   5B-02 电影
+             4A-03 底光
+雨中          4B-07 雨后     5A-02 日式厚涂
+             4C-07 水反
+室内暖光      4A-02 顶光     5B-05 商业
+             4D-02 暖橙
+清晨          4B-01 清晨     5B-03 胶片
+             4C-01 体积光
+
+
+========================================================
+第 11 章  组合公式
+========================================================
+
+【标准组合 · 60 词】
+人物 + 衣着 + 姿态 + 光线 + 构图 + 画风
+
+示例：
+cel-shaded anime illustration, a girl with long silver hair,
+wearing a light blue jacket over a very thin pale gauze layer,
+leaning back against a wall, one hand on her own shoulder,
+soft side light from the left, composition framed from the waist up,
+cool blue tones, high contrast, sharp highlights
+
+【加长组合 · 100 词】
+在上面基础上加：环境细节 + 镜头参数 + 质感词
+
+示例：
+cel-shaded anime illustration, a girl with long silver hair,
+wearing a light blue jacket over a very thin pale gauze layer,
+leaning back against a wall in a dark room, one hand on her own
+shoulder, the other hanging loose, soft side light from the left,
+the far side of the room falling into shadow, composition framed
+from the waist up, three-quarter view, cool blue tones, high contrast,
+sharp specular highlights on the hair, clean linework,
+fine grain, shallow depth of field
+
+【极简组合 · 30 词】
+只留最关键的四项，其余交给模型
+
+示例：
+anime girl, silver hair, thin gauze layer, side light,
+waist-up framing, cel-shaded
+
+
+========================================================
+第 12 章  常见问题速查
+========================================================
+
+问：出图总被自动打码怎么办
+答：换词，别换需求。看第 9 章第一退的词表。
+
+问：衣服改不动，出来还是原样
+答：改图模式的重绘幅度太低。调到 0.6–0.7。
+   或者改用 Inpainting 只框衣服那一块。
+
+问：脸被改得不像了
+答：重绘幅度太高，或者用了纯文生图。
+   改图模式下调到 0.5 以下，或者用面部锁定。
+
+问：手总是畸形
+答：负面里加 bad hands, extra fingers, fused fingers。
+   或者构图裁掉手，framed from the shoulders up。
+
+问：出来的图和想的不一样
+答：提示词太长了，重点被稀释。压到 60 词以内。
+   或者把最关键的一项提到句首。
+
+问：颜色总是不对
+答：加一条明确的氛围色（见 4D）。
+   模型对 palette 这个词反应很明显。
+
+问：一次出四张全是废图
+答：不是运气问题。是提示词里矛盾项太多。
+   一次只解决一个问题（见 0-2）。
+
+问：中文提示词行不行
+答：能行但效果差。同一个意思，英文能精确到镜头，
+   中文只能到大概。
+
+
+========================================================
+END · 全书共 12 章
+========================================================

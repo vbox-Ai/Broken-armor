@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/tokens.dart';
@@ -33,6 +35,13 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
   bool _translating = false;
   String? _translated;
   String _translatedLang = '';
+  Timer? _toastTimer;
+
+  @override
+  void dispose() {
+    _toastTimer?.cancel();
+    super.dispose();
+  }
 
   /// 顶部翻译键：第一次点翻成设置里的目标语言，再点回到原文。
   Future<void> _toggleTranslate(String source) async {
@@ -79,20 +88,35 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
   }
 
   /// 统一的浮动提示；[retry] 非空时挂「重试」动作，提示 10 秒后自动消失。
+  ///
+  /// Flutter 的 SnackBar 带 `action` 时不会自己超时（duration 被忽略）→ 自己起 Timer
+  /// 拿 controller 到点 close()，跟提示词详情页同一套。
   void _toast(String message, {VoidCallback? retry}) {
     if (!mounted) return;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(
+    _toastTimer?.cancel();
+    final int seconds = retry == null ? 3 : 10;
+    final ScaffoldFeatureController<SnackBar, SnackBarClosedReason> ctrl =
+        messenger.showSnackBar(
       SnackBar(
         content: Text(message, maxLines: 3, overflow: TextOverflow.ellipsis),
         behavior: SnackBarBehavior.floating,
-        duration: Duration(seconds: retry == null ? 3 : 10),
+        duration: Duration(seconds: seconds),
         action: retry == null
             ? null
-            : SnackBarAction(label: '重试', onPressed: retry),
+            : SnackBarAction(
+                label: '重试',
+                onPressed: () {
+                  _toastTimer?.cancel();
+                  retry();
+                },
+              ),
       ),
     );
+    _toastTimer = Timer(Duration(seconds: seconds), () {
+      ctrl.close();
+    });
   }
 
   @override

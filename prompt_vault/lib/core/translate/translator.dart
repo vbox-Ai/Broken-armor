@@ -262,6 +262,9 @@ class Translator {
   DateTime _lastMyMemoryAt = DateTime.fromMillisecondsSinceEpoch(0);
   int _myMemoryFails = 0;
 
+  /// 本轮已收到 429（免费额度用尽 / 被限流）：后面的单元直接跳过 MyMemory，别再空转。
+  bool _myMemoryBlocked = false;
+
   /// 上一次整篇翻译的体检结果，详情页点完就直接读这个。
   TranslateReport _report = const TranslateReport();
 
@@ -321,6 +324,7 @@ class Translator {
     _reason = '';
     _channels.clear();
     _myMemoryFails = 0;
+    _myMemoryBlocked = false;
     if (text.trim().isEmpty) {
       _report = const TranslateReport();
       return text;
@@ -496,6 +500,8 @@ class Translator {
         : exc.toString().replaceFirst(RegExp(r'^[A-Za-z]*Exception:\s*'), '');
     final String flat = raw.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (flat.isEmpty) return '不可达';
+    // 429 是 MyMemory 免费接口的「今日额度 / 频率」限制，给一句能看懂的话。
+    if (flat.contains('429')) return '限流 429（免费额度用尽，稍后再试）';
     return flat.length <= 40 ? flat : '${flat.substring(0, 39)}…';
   }
 
@@ -546,15 +552,21 @@ class Translator {
   static const List<int> _myMemoryBackoffMs = <int>[250, 700, 1500];
 
   Future<String?> _viaMyMemorySafe(String text, TranslateLang target) async {
-    if (_myMemoryFails >= _myMemoryBreakAt) return null;
+    if (_myMemoryFails >= _myMemoryBreakAt || _myMemoryBlocked) return null;
     Object? last;
     for (int attempt = 0; attempt <= _myMemoryBackoffMs.length; attempt++) {
       try {
         final String out = await _viaMyMemory(text, target);
         _myMemoryFails = 0;
+        _myMemoryBlocked = false;
         return out;
       } catch (exc) {
         last = exc;
+        // 429 = 免费额度用尽 / 被限流：再等也是白等，本轮剩余单元直接走「保留原文」。
+        if (_isRateLimited(exc)) {
+          _myMemoryBlocked = true;
+          break;
+        }
       }
       if (attempt < _myMemoryBackoffMs.length) {
         await Future<void>.delayed(
@@ -565,6 +577,11 @@ class Translator {
     _myMemoryFails++;
     _reason = 'MyMemory ${_brief(last ?? '失败')}';
     return null;
+  }
+
+  /// 是不是 429（免费接口限流 / 每日额度用尽）。
+  static bool _isRateLimited(Object exc) {
+    return exc is TranslationException && exc.message.contains('429');
   }
 
   /// 相邻两次 MyMemory 请求之间留 [_myMemoryGapMs]，避免并发单元瞬间打爆免费接口（429）。

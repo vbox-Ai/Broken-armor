@@ -57,7 +57,11 @@ class _BodyMarkdownState extends State<BodyMarkdown> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final s = context.s;
-    final String full = widget.bodyOverride ?? widget.entry.body;
+    final String raw0 = widget.bodyOverride ?? widget.entry.body;
+    // v1.9.3：把 U+2028 / U+2029（部分语料拿它们当换行，如 AMAZON 那条）先归一成 \n。
+    // 否则「以 ## 开头、行尾带 U+2028」的行：标题正则 `$` 不认这种行终止符 → 落进段落分支，
+    // 而段落分支又被同一个 `^#{1,3}\s` 挡住不消费该行 → while 原地打转，主线程卡死。
+    final String full = raw0.replaceAll('\u2028', '\n').replaceAll('\u2029', '\n');
 
     String visible = full;
     bool cut = false;
@@ -133,7 +137,7 @@ class _BodyMarkdownState extends State<BodyMarkdown> {
       }
 
       // 标题
-      final h = RegExp(r'^(#{1,3})\s+(.*)$').firstMatch(line);
+      final h = RegExp(r'^(#{1,3})\s+([\s\S]*)$').firstMatch(line);
       if (h != null) {
         final level = h.group(1)!.length;
         final text = h.group(2)!;
@@ -202,6 +206,11 @@ class _BodyMarkdownState extends State<BodyMarkdown> {
           RegExp(r'^#{1,3}\s').firstMatch(lines[i]) == null) {
         para.add(lines[i]);
         i++;
+      }
+      if (para.isEmpty) {
+        // 理论上到不了（能进来就至少会消费一行）；兜底：绝不原地打转卡死主线程。
+        i++;
+        continue;
       }
       blocks.add(Padding(
         padding: EdgeInsetsDirectional.only(top: 10 * s),
