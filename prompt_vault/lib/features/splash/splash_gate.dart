@@ -263,7 +263,7 @@ class _MarkPainter extends CustomPainter {
         ..lineTo(50 * k, 64 * k)
         ..lineTo(39 * k, 72 * k)
         ..close();
-      final List<ui.PathMetric> metrics = p.computeMetrics();
+      final Iterable<ui.PathMetric> metrics = p.computeMetrics();
       final Paint glyphPaint = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.4 * k

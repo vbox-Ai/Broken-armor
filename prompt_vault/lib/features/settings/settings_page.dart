@@ -171,7 +171,6 @@ class _SettingsPageState extends State<SettingsPage> {
     if (_syncing) return '同步中…';
     final String catalog = repo.lastSync;
     final String news = repo.newsUpdatedAt;
-    final UpdateInfo? availUpdate = UpdateCenter.instance.available;
     return news.compareTo(catalog) > 0 ? news : catalog;
   }
 
@@ -200,6 +199,8 @@ class _SettingsPageState extends State<SettingsPage> {
     final theme = ThemeScope.of(context);
     final fontScale = FontScaleScope.of(context);
     final versionLine = l.settingsVersionLine(kAppVersion, kAppBuild);
+    // 启动自动检查 / 手动检查发现的新版本：检查更新行红色高亮。
+    final UpdateInfo? availUpdate = UpdateCenter.instance.available;
 
     return CustomScrollView(
       slivers: <Widget>[
