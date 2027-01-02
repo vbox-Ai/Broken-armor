@@ -19,6 +19,7 @@ Widget _app(SharedPreferences prefs) => App(
       fontScaleController:
           FontScaleController(prefs.getDouble(FontScaleController.prefsKey)),
       repository: PromptRepository(),
+      splash: false,
     );
 
 Widget _gateHarness({

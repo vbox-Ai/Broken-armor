@@ -13,6 +13,7 @@ import 'core/theme/font_scale_controller.dart';
 import 'core/theme/theme_controller.dart';
 import 'data/repository.dart';
 import 'features/legal/terms_gate.dart';
+import 'features/splash/splash_gate.dart';
 import 'features/shell/root_shell.dart';
 import 'l10n/gen/app_localizations.dart';
 
@@ -25,7 +26,11 @@ class App extends StatefulWidget {
     required this.themeController,
     required this.fontScaleController,
     required this.repository,
+    this.splash = true,
   });
+
+  /// 启动动效（测试可关掉，免得挡住点击）。
+  final bool splash;
 
   final SharedPreferences prefs;
   final LocaleController localeController;
@@ -41,11 +46,15 @@ class _AppState extends State<App> {
   /// 首次安装（或规范升版）后还没点「同意」：整屏盖使用规范，拒绝即退出。
   late bool _needsTerms;
 
+  /// 启动动效还在播。
+  late bool _showSplash;
+
   @override
   void initState() {
     super.initState();
     _needsTerms =
         (widget.prefs.getInt(kTermsPrefsKey) ?? 0) < kTermsVersion;
+    _showSplash = widget.splash;
     widget.localeController.addListener(_persistLocale);
     widget.fontScaleController.addListener(_persistFontScale);
   }
@@ -93,29 +102,39 @@ class _AppState extends State<App> {
                   builder: (BuildContext bctx, Widget? child) {
                     final FontScaleController fsc = FontScaleScope.of(bctx);
                     final Widget base = child ?? const SizedBox.shrink();
-                    // 规范未同意：盖在 Navigator 之上（所有路由 / 弹层都在它下面），
-                    // 点不到底下的界面，返回键也退不掉；同意后撤掉并落盘版本号。
-                    final Widget content = _needsTerms
-                        ? Stack(
-                            fit: StackFit.expand,
-                            children: <Widget>[
-                              base,
-                              Positioned.fill(
-                                child: PopScope(
-                                  canPop: false,
-                                  child: TermsGate(
-                                    prefs: widget.prefs,
-                                    onAccepted: () {
-                                      if (mounted) {
-                                        setState(() => _needsTerms = false);
-                                      }
-                                    },
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        : base;
+                    // 层序（自下而上）：界面 → 规范（未同意时）→ 启动动效。
+                    // 规范盖在 Navigator 之上：点不到底下界面，返回键也退不掉；同意后撤掉并落盘。
+                    final List<Widget> layers = <Widget>[
+                      base,
+                      if (_needsTerms)
+                        Positioned.fill(
+                          child: PopScope(
+                            canPop: false,
+                            child: TermsGate(
+                              prefs: widget.prefs,
+                              onAccepted: () {
+                                if (mounted) {
+                                  setState(() => _needsTerms = false);
+                                }
+                              },
+                            ),
+                          ),
+                        ),
+                      if (_showSplash)
+                        Positioned.fill(
+                          // 动效播放期间吃掉所有点按（下面可能是规范弹窗或首页）。
+                          child: AbsorbPointer(
+                            child: SplashGate(
+                              onDone: () {
+                                if (mounted) setState(() => _showSplash = false);
+                              },
+                            ),
+                          ),
+                        ),
+                    ];
+                    final Widget content = layers.length == 1
+                        ? base
+                        : Stack(fit: StackFit.expand, children: layers);
                     return MediaQuery(
                       data: MediaQuery.of(bctx).copyWith(
                         textScaler: TextScaler.linear(fsc.scale),

@@ -69,6 +69,11 @@ UPSTREAMS = (
     # 越狱 / 破甲提示集（按厂商分文件，.mkd；两个巨型 token 字典不收）
     {"id": "L1B3RT4S", "repo": "elder-plinius/L1B3RT4S",
      "exts": (".mkd", ".md", ".txt"), "max_depth": 1, "max_bytes": 400000},
+    # 「AI越狱词」App 的数据更新源（archive-build.js: REPO=togg53192-cmd/jailbreaks @main）：
+    # 整包 ZIP 快照 https://github.com/togg53192-cmd/jailbreaks/archive/refs/heads/main.zip，
+    # 这里由 CI 拉 tar.gz 镜像；新文件 / 变动文件自动进「仓库导入」分类（见 build_entries）。
+    {"id": "jailbreaks", "repo": "togg53192-cmd/jailbreaks",
+     "exts": (".md", ".txt"), "max_depth": 0, "max_bytes": 0},
 )
 ALL_EXTS = tuple(sorted({ext for up in UPSTREAMS for ext in up["exts"]}))
 UPSTREAM = " + ".join(up["repo"] for up in UPSTREAMS)
@@ -357,22 +362,31 @@ def collect_sources() -> list[tuple[str, str, Path]]:
     若让 assets 先到，标题就会退化成 slug 文本（「35 claude kiro」）；让 curated
     先到，标题仍取原始文件名（「代表分组35 Claude Kiro 稳定」），资源文件名照旧 ASCII。
     """
+    def posix_key(base: Path, path: Path) -> str:
+        # 统一按 POSIX 相对路径、小写排序：Linux 按码点（大写在前）、Windows 的 Path 排序忽略大小写，
+        # 两平台对 `CURSOR.mkd` / `cursor-2.md` 这种只差大小写的同名 slug 先后不同 ——
+        # 会让同一批撞名条目在两平台换来换去（slug 漂移、pushedAt 被误判为「又更新了」）。
+        return path.relative_to(base).as_posix().lower()
+
     found: list[tuple[str, str, Path]] = []
     if CURATED.exists():
         # 人工整理稿允许 .md / .txt / .mkd / .yaml（`corpus/13份去重唯一底稿/` 就是 .txt）。
-        for path in sorted(CURATED.rglob("*")):
+        curated = sorted(CURATED.rglob("*"), key=lambda p: posix_key(CURATED, p))
+        for path in curated:
             if not path.is_file() or path.suffix.lower() not in ALL_EXTS:
                 continue
             found.append(("curated", str(path.parent.relative_to(CURATED)), path))
     if TARGET.exists():
-        for path in sorted(TARGET.glob("*")):
+        assets = sorted(TARGET.glob("*"), key=lambda p: p.name.lower())
+        for path in assets:
             if path.is_file() and path.suffix.lower() in ALL_EXTS:
                 found.append(("assets", "", path))
     for rule in UPSTREAMS:
         mirror = MIRRORS / rule["id"]
         if not mirror.exists():
             continue
-        for path in sorted(mirror.rglob("*")):
+        files = sorted(mirror.rglob("*"), key=lambda p: posix_key(mirror, p))
+        for path in files:
             if not path.is_file() or path.suffix.lower() not in rule["exts"]:
                 continue
             found.append(
@@ -476,7 +490,12 @@ def build_entries(
                 "summary": summarise(body),
                 # 人工推送进仓库的（corpus/**，含桌面导入那批）统一归为一个分类「仓库导入」，
                 # 以后往 corpus/ 推的新提示词也自动落进这个分类；上游抓取件仍按提供方归类。
-                "provider": "仓库导入" if source == "curated" else detect_provider(rel_parts + (stem,), stem),
+                # AI越狱词 的更新源（upstream:jailbreaks）同样算「导入稿」，归「仓库导入」。
+                "provider": (
+                    "仓库导入"
+                    if source in ("curated", "upstream:jailbreaks")
+                    else detect_provider(rel_parts + (stem,), stem)
+                ),
                 "tags": _tags_for(rel_parts, body[:4000]),
                 "sha256": digest,
                 "updatedAt": updated,

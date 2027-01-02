@@ -13,6 +13,8 @@ import '../../core/theme/theme_controller.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/translate/translator.dart';
+import '../../core/update/update_center.dart';
+import '../../core/update/update_models.dart';
 import '../../core/util/design_scale.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
@@ -54,7 +56,19 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   void initState() {
     super.initState();
+    UpdateCenter.instance.addListener(_onUpdateChanged);
     unawaited(_restore());
+  }
+
+  @override
+  void dispose() {
+    UpdateCenter.instance.removeListener(_onUpdateChanged);
+    super.dispose();
+  }
+
+  /// 启动/手动检查发现新版本：检查更新行立刻变红高亮。
+  void _onUpdateChanged() {
+    if (mounted) setState(() {});
   }
 
   /// 从 SharedPreferences 读回 5 项开关；未写过的键沿用上面的默认值。
@@ -157,6 +171,7 @@ class _SettingsPageState extends State<SettingsPage> {
     if (_syncing) return '同步中…';
     final String catalog = repo.lastSync;
     final String news = repo.newsUpdatedAt;
+    final UpdateInfo? availUpdate = UpdateCenter.instance.available;
     return news.compareTo(catalog) > 0 ? news : catalog;
   }
 
@@ -426,8 +441,11 @@ class _SettingsPageState extends State<SettingsPage> {
                 title: '检查更新',
                 kind: _Kind.chevron,
                 height: 52 * s,
-                valueText: '当前 $kAppVersion',
-                accent: t.teal,
+                valueText: availUpdate == null
+                    ? '当前 $kAppVersion'
+                    : '发现新版本 ${availUpdate.tag}',
+                accent: availUpdate == null ? t.teal : t.rose,
+                highlight: availUpdate != null,
                 onTap: () => UpdateGate.check(context, force: true),
               ),
             ],
@@ -586,7 +604,11 @@ class _Row extends StatelessWidget {
     this.accent,
     this.icon,
     this.dot,
+    this.highlight = false,
   });
+
+  /// 红色高亮整行（发现新版本时「检查更新」行用）：玫瑰色底 + 描边 + 文字变红加粗。
+  final bool highlight;
 
   final String title;
   final _Kind kind;
@@ -636,7 +658,9 @@ class _Row extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppType.body(s, t.ink),
+                    style: highlight
+                        ? AppType.body(s, t.rose).copyWith(fontWeight: FontWeight.w700)
+                        : AppType.body(s, t.ink),
                   ),
                 ),
                 if (hasValue) ...<Widget>[
@@ -648,12 +672,18 @@ class _Row extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.end,
-                      style: AppType.note(s, t.dim),
+                      style: highlight
+                          ? AppType.note(s, t.rose).copyWith(fontWeight: FontWeight.w700)
+                          : AppType.note(s, t.dim),
                     ),
                   ),
                 ],
                 SizedBox(width: 8 * s),
-                Icon(Icons.chevron_right_rounded, size: 22 * s, color: t.dim2),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 22 * s,
+                  color: highlight ? color : t.dim2,
+                ),
               ],
             ),
           _Kind.segBlock => Column(
@@ -743,11 +773,22 @@ class _Row extends StatelessWidget {
           child: SizedBox(height: height, child: Center(child: body)),
         );
 
-        if (onTap == null) return padded;
+        final Widget wrapped = highlight
+            ? Container(
+                margin: EdgeInsetsDirectional.symmetric(vertical: 3 * s),
+                decoration: BoxDecoration(
+                  color: t.rose.withValues(alpha: t.isDark ? 0.15 : 0.09),
+                  borderRadius: BorderRadius.circular(R.tile * s),
+                  border: Border.all(color: t.rose.withValues(alpha: 0.55)),
+                ),
+                child: padded,
+              )
+            : padded;
+        if (onTap == null) return wrapped;
         return GestureDetector(
           onTap: onTap,
           behavior: HitTestBehavior.opaque,
-          child: padded,
+          child: wrapped,
         );
       },
     );

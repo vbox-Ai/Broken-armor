@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/motion/haptics.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
+import '../../core/update/update_center.dart';
+import '../../core/update/update_models.dart';
 import '../../core/util/design_scale.dart';
 import '../../data/repository.dart';
 import '../../glass/sheet_scaffold.dart';
@@ -12,6 +15,7 @@ import '../home/home_page.dart';
 import '../news/news_page.dart';
 import '../search/search_overlay.dart';
 import '../settings/settings_page.dart';
+import '../update/update_float.dart';
 import '../update/update_gate.dart';
 import 'shell_bar.dart';
 
@@ -29,20 +33,37 @@ class _RootShellState extends State<RootShell> with SingleTickerProviderStateMix
   late int _index = widget.initialIndex.clamp(0, 3);
   bool _searchOpen = false;
 
+  /// 本次启动里用户已点过「稍后更新」/ 已切到设置页：收起顶部浮窗（下次冷启动有新版还会再弹）。
+  bool _updateBannerDismissed = false;
+
+  void _onUpdateChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
-    // 首帧之后再查更新：此时 Overlay / ScaffoldMessenger 已挂好，
-    // 有新版会直接弹层；无网或已是最新则什么都不发生。
+    UpdateCenter.instance.addListener(_onUpdateChanged);
+    // 首帧之后再查更新（每次冷启动都查）：有新版本 → UpdateCenter 更新 → 顶部小悬浮窗。
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(UpdateGate.check(context));
     });
   }
 
+  @override
+  void dispose() {
+    UpdateCenter.instance.removeListener(_onUpdateChanged);
+    super.dispose();
+  }
+
   void _select(int i) {
     if (i == _index) return;
-    setState(() => _index = i);
+    setState(() {
+      _index = i;
+      // 到了设置页：检查更新行本身有红色高亮，浮窗让位。
+      if (i == 3) _updateBannerDismissed = true;
+    });
   }
 
   void _openSearch() => setState(() => _searchOpen = true);
@@ -51,6 +72,8 @@ class _RootShellState extends State<RootShell> with SingleTickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final double s = context.s;
+    final UpdateInfo? update = UpdateCenter.instance.available;
 
     // 让 4 个页面都能读到仓库（RepoScope 在 app 层已挂，这里只取用统计）。
     final PromptRepository repo = RepoScope.of(context);
@@ -93,6 +116,28 @@ class _RootShellState extends State<RootShell> with SingleTickerProviderStateMix
               showUnreadDot: repo.totalUnread > 0,
             ),
           ),
+          // 启动检测到仓库有新版本：顶部滑下小悬浮窗（不挡操作），
+          // 「稍后更新」关掉，「马上更新」切到设置页（检查更新行红色高亮）。
+          if (update != null && !_updateBannerDismissed && _index != 3 && !_searchOpen)
+            PositionedDirectional(
+              top: MediaQuery.paddingOf(context).top + 10 * s,
+              start: 18 * s,
+              end: 18 * s,
+              child: UpdateFloatCard(
+                info: update,
+                onLater: () {
+                  Haptics.instance.tap();
+                  setState(() => _updateBannerDismissed = true);
+                },
+                onNow: () {
+                  Haptics.instance.confirm();
+                  setState(() {
+                    _index = 3;
+                    _updateBannerDismissed = true;
+                  });
+                },
+              ),
+            ),
           if (_searchOpen) SearchOverlay(onClose: _closeSearch),
         ],
       ),
