@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'dart:io' show HttpClient, HttpStatus;
+import 'dart:io'
+    show HttpClient, HttpClientRequest, HttpClientResponse, HttpStatus;
 
 import 'package:flutter/services.dart' show AssetBundle;
 
