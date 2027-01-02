@@ -382,15 +382,14 @@ void main() {
       }
     });
 
-    test('默认地址表：fork 优先，其次上游，最后 ghproxy 反代', () {
-      // v1.9：sync-news 在 fork 上跑，feed 先从 fork 取，再回落上游。
-      expect(kNewsFeedUrls, hasLength(5));
-      expect(kNewsFeedUrls[0], startsWith('https://cdn.jsdelivr.net/gh/hf805864818/'));
-      expect(kNewsFeedUrls[1], startsWith('https://raw.githubusercontent.com/hf805864818/'));
-      expect(kNewsFeedUrls[2], startsWith('https://cdn.jsdelivr.net/gh/vbox-Ai/'));
-      expect(kNewsFeedUrls[3], startsWith('https://raw.githubusercontent.com/vbox-Ai/'));
-      expect(kNewsFeedUrls[4], startsWith('https://ghproxy.net/'));
+    test('默认地址表：只保留上游 vbox-Ai 的 jsDelivr / raw / ghproxy 三条', () {
+      // v1.9.1：同步与发版全部回到上游 vbox-Ai/Broken-armor，不再引用 hf805864818 fork。
+      expect(kNewsFeedUrls, hasLength(3));
+      expect(kNewsFeedUrls[0], startsWith('https://cdn.jsdelivr.net/gh/vbox-Ai/'));
+      expect(kNewsFeedUrls[1], startsWith('https://raw.githubusercontent.com/vbox-Ai/'));
+      expect(kNewsFeedUrls[2], startsWith('https://ghproxy.net/'));
       for (final String url in kNewsFeedUrls) {
+        expect(url.contains('hf805864818'), isFalse);
         expect(url, endsWith(NewsFeedLoader.feedPath));
       }
     });

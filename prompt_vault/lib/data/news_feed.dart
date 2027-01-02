@@ -14,19 +14,18 @@ import 'models.dart';
 
 /// 远程快照地址，按「国内可达性」排序：
 ///
-/// 1. 自己 fork 的 jsDelivr `@main` 镜像：sync-news 在 fork 上跑，这份最新；
-/// 2. 自己 fork 的 raw：最新，但国内常被墙；
-/// 3. 上游 jsDelivr / raw：fork 还没合并时的兜底；
-/// 4. ghproxy 反代 fork raw：前几条都不通时的最后一条。
+/// 1. 上游 `vbox-Ai/Broken-armor` 的 jsDelivr `@main` 镜像：国内可直连，缓存约 12 小时；
+/// 2. 上游 raw：最新，但国内常被墙；
+/// 3. ghproxy 反代上游 raw：前两条都不通时的最后一条。
 ///
+/// v1.9.1：代码、定时同步、发版全部收回到上游 `vbox-Ai/Broken-armor`（不再用
+/// hf805864818 那个 fork），所以地址表只保留上游三条。
 /// 三条都是同一份 `prompt_vault/assets/news/feed.json`，谁先响应谁生效，
 /// 全部失败时调用方回落打包进 App 的 asset 副本。
 const List<String> kNewsFeedUrls = <String>[
-  'https://cdn.jsdelivr.net/gh/hf805864818/Broken-armor@main/prompt_vault/assets/news/feed.json',
-  'https://raw.githubusercontent.com/hf805864818/Broken-armor/main/prompt_vault/assets/news/feed.json',
   'https://cdn.jsdelivr.net/gh/vbox-Ai/Broken-armor@main/prompt_vault/assets/news/feed.json',
   'https://raw.githubusercontent.com/vbox-Ai/Broken-armor/main/prompt_vault/assets/news/feed.json',
-  'https://ghproxy.net/https://raw.githubusercontent.com/hf805864818/Broken-armor/main/prompt_vault/assets/news/feed.json',
+  'https://ghproxy.net/https://raw.githubusercontent.com/vbox-Ai/Broken-armor/main/prompt_vault/assets/news/feed.json',
 ];
 
 /// 动态快照：`assets/news/feed.json` 的频道表 + 三源条目。
