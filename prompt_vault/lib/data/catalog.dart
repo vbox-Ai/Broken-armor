@@ -244,7 +244,7 @@ abstract final class CatalogLoader {
   }
 
   /// 依次尝试若干 URL，返回第一个非空响应；全失败返回空串。
-  static String _getTextAny(List<String> urls) async {
+  static Future<String> _getTextAny(List<String> urls) async {
     for (final String url in urls) {
       final String text = await _getText(url);
       if (text.isNotEmpty) return text;
