@@ -95,8 +95,10 @@ void main() {
 
     final Text valueText = tester.widget<Text>(find.text('发现新版本 v1.3.0+99'));
     final Text titleText = tester.widget<Text>(find.text('检查更新'));
-    expect(valueText.style?.color, AppTokens.dark.rose);
-    expect(titleText.style?.color, AppTokens.dark.rose);
+    // 跟随当前主题令牌（测试环境平台亮度可能是浅色，取上下文里的 rose）
+    final AppTokens tk = tester.element(find.text('检查更新')).tokens;
+    expect(valueText.style?.color, tk.rose);
+    expect(titleText.style?.color, tk.rose);
     expect(tester.takeException(), isNull);
   });
 
