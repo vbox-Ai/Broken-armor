@@ -418,10 +418,14 @@ class Translator {
   /// 翻一个单元并还原 markdown 结构；服务端把多行合并时退回逐行翻。
   Future<String> _runJob(_UnitJob job, TranslateLang target) async {
     if (job.prefix != null) {
-      return job.prefix! + await _unit(job.src, target);
+      return job.prefix! + (await _unit(job.src, target)).trim();
     }
     final List<String> lines = job.src.split('\n');
-    if (lines.length == 1) return _unit(job.src, target);
+    if (lines.length == 1) {
+      // 与旧版 flush 的 buf.length == 1 分支等价：_withPrefix 会 trim 掉回落通道
+      // 末尾带的换行（MyMemory 按行切块，每个 piece 都带一个 \n）。
+      return _withPrefix(job.src, await _unit(job.src, target));
+    }
     final String dst = await _unit(job.src, target);
     final List<String> got = dst.split('\n');
     if (got.length == lines.length) {
