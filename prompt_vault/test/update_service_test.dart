@@ -369,11 +369,12 @@ void main() {
       final HttpServer server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
       server.listen((HttpRequest req) async {
+        // 走 chunked（不声明 contentLength）：总长由 info.apkBytes 给出；只发前 8000 字节就正常结束
+        // ——对客户端来说就是「连接提前断开，包不完整」。
         req.response.statusCode = HttpStatus.ok;
-        req.response.contentLength = data.length; // 声明整包长度
         req.response.add(data.sublist(0, 8000)); // 只发一小段
         await req.response.flush();
-        await req.response.close(); // 提前关连接
+        await req.response.close();
       });
 
       final UpdateInfo info = infoFor(
